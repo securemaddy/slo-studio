@@ -1,2 +1,84 @@
-# slo-studio
-An interactive, open-source SRE learning and design tool to explore SLIs, SLOs, SLAs, error budgets, and burn rates through guided calculations, realistic industry use cases, and incident simulations. Built for the SRE community.
+# SLO Studio v2.4 · Learn, design and simulate
+
+Design several objectives for one service, compare an SLA, investigate incidents and export a review for the owning team. Everything runs client-side. Open index.html or use a static web server. No runtime dependencies or analytics.
+
+## Start here
+
+- **Learn with pizza** opens the original “Reliability by the slice” illustration and an interactive lesson. Select the illustration to enlarge it. Move the slider or try 2, 3, 5 and 6 late orders. The poster stays fixed at the original three late deliveries. The exercise recalculates the SLI, target status, remaining allowance and credit outcome without changing your project. The 95% promise and remedy are fictional. Exactly 95% meets the promise.
+- **Try the Checkout API** opens the technical example. From a different service, you can open checkout in a temporary practice session. Training measurements are labelled in the workspace and exports. Renaming a training service keeps it in training mode. Start your own design to save review snapshots.
+- **Design a service** starts a new local draft. Export your previous draft first. Choose a first indicator, enter the measurement definition, then set a target and rolling period. Counts, history, evidence and SLA start empty. Alert settings, policy text and incident parameters are editable planning defaults.
+- **Project → Validate JSON** opens a saved project in Design review. Imported measurements return to unconfirmed status. Older files may contain illustrative values. Check their origin before reuse. Prior review entries remain available as history.
+
+- **Show calculation** opens the arithmetic for the current objective. Change a value and reopen it to compare. In Incident lab the same button uses the projection whenever the scenario has sufficient data. Otherwise the card and calculation use the baseline.
+- **Common myths** explores six misconceptions about targets, success codes, downtime, customer commitments, release policy and recovery.
+- **Quiz** offers five scenarios with an explanation of every option. Review questions after scoring or try again. Refreshing the page clears quiz progress.
+- **Simulate an incident** takes the selected objective into Incident lab. Try a shorter detection time and compare the budget and modelled alert timing.
+
+## Practice with six services
+
+Select **Service examples** to start a temporary session with fictional data. Export changes before switching examples, reloading or selecting **Return to draft**. Practice never overwrites the active project. Exported practice projects retain the example label.
+
+| Example | Exercise | Expected result with the supplied inputs |
+| --- | --- | --- |
+| Checkout API | Try Checkout replay and shorten response time | The replay spends 110% of the budget. With 1 minute of detection and 7 minutes of mitigation, it spends 95%. |
+| Bank transfers | Increase the target to 99.999% | The allowance falls from 50 transfers to 5. Twelve bad transfers breach it. Investigate each discrepancy regardless of budget. |
+| Kubernetes platform | Add 14 failed minutes and then try 15 instead | Six existing failures plus 14 use all 20 whole minutes. One more breaches the 99.95% target. |
+| Kafka streaming | Double the affected traffic share from 20% to 40% | The model adds 16,200 and 32,400 late events respectively. |
+| EMR / Spark pipeline | Raise the freshness target from 99.5% to 99.9% | At 720 hourly checks, the whole allowance falls from 3 to 0. Sparse traffic limits short-window projections. |
+| AI inference | Change the target from 99.5% to 99.9% | Peak burn rises from 40× to 200× at the same 20% bad ratio. Check answer quality separately. |
+
+### Which dates should I use?
+
+Any complete historical window is useful for practice. Under Target, choose the last included day in UTC. Studio shows the inclusive start and end dates. For example, 28 days ending 29 December 2026 span 2–29 December. For a current proposal, prefer the latest complete, representative period with finalised telemetry. Move the end earlier if logs arrive late. Include traffic peaks, quiet periods and incidents. Examine changes in architecture or customer mix.
+
+The default guidance is recent through 7 days, check for changes through 30 days, historical baseline through 90 days and historical analysis thereafter. Edit these project-level cutoffs under Date guidance. They are teaching choices. Leaving dates blank, using old windows or supplying hypothetical counts still permits simulation. Future dates cannot be confirmed as observations.
+
+### Optional evidence and design snapshots
+
+The calculator uses manually entered inputs. Confirm the source only after checking a referenced dashboard or query. Changing the measurement definition, service, journey or period retires old measurements. Switching indicator or method preserves separate drafts. Previous counts may be viewed for reference.
+
+Mark design as reviewed stores a local snapshot of the objective, service details, target, period, evidence, alert settings, contract assumptions and policy. Historical records imported from previous versions may have only metadata. The default review reminder is 90 days, separate from measurement age. Editing counts or material settings returns the design to Draft. Simulating different incidents does not change the review. All policy outcomes are exercises. The tool has no live telemetry, identity checks, deployment controls or authority to determine contractual compliance.
+
+## Try the checkout incident
+
+1. Start with Availability. The example counts each valid checkout request once. It records 250 bad events in one million requests over 30 days. A 99.9% target allows 1,000.
+2. Open Incident lab. A 10-minute event at 10 requests/s with 25% affected and half of those failing produces 750 extra failures. The SLO holds at its exact boundary.
+3. Select Checkout replay. Linear recovery over another 2.667 minutes adds approximately 100 more failures. The SLI falls to 99.89%, budget consumption reaches 110% and the comparable 99.8% example SLA holds.
+4. Reduce detection to one minute. Compare how much damage that avoids and whether it prevents a breach. Try a faster mitigation too.
+5. Open Design review. Inspect historical misses for Latency and sparse alert evidence for Correctness. In Designer → Alerts → Backtest minute counts, try the sample or paste your own counts.
+6. Export Markdown for discussion and JSON for editing. Project → Create new service replaces the one local draft. Export before replacing it. On file URLs, browser storage availability varies. Import Studio 2.x JSON. Reconfirm SLA alignment before comparing. V2.4 uses a separate local draft. When available on the same origin, it reads a v2.3 draft on first launch and leaves the older copy intact. Both exports include review history. JSON also includes inactive drafts. Inspect exports for sensitive details.
+
+## Review changes
+
+See [CHANGES.md](CHANGES.md) for reproducible cases. Studio includes the following planning safeguards.
+
+- Set a minimum event count under Alerts. The default of ten is an editable modelling choice. The incident and the short lookback must each meet it. Each simulated lookback needs at least one expected failure before reporting a threshold crossing. A historical backtest uses actual counts independently of this simulation floor.
+- Measurement type and accounting method have separate drafts. New combinations require explicit inputs. Evidence checks catch likely inconsistencies using template comparisons and text heuristics. They cannot verify the underlying signal.
+- SLA alignment must be reconfirmed after a measurement boundary changes. Different windows require independent evidence.
+- Fractional allowance applies when no whole failure remains but the exact allowance is positive. Policy defaults to review, with an optional conservative pause.
+
+## Measurement assumptions
+
+- Use real telemetry and historical windows with matching scope before adopting any target. Template values, policies, thresholds and commitments are examples. Missing telemetry must be handled outside this planning tool.
+- An event ratio counts good eligible outcomes. A good-minute ratio weights each minute equally. Continuous time uses unavailable seconds. All windows here are rolling. No request-to-downtime conversion is implied.
+- Whole failures round down. Signed remaining budget uses the unrounded allowance. A positive fractional allowance can still leave no room for another whole failure. Finite display precision may round a ratio at the boundary. Compliance uses scaled integer comparisons.
+- The lab holds the denominator fixed and reclassifies good outcomes. It assumes constant traffic during detection and mitigation followed by linear recovery. It estimates peak burn and constant-peak exhaustion, not time to recover the rolling budget. A real recovery forecast requires expiring event history and future traffic. The simulator models one objective at a time. No inference about other indicators or safe release approval follows.
+- The sample paging and ticket windows start at 60, 360 and 4320 minutes. Each long window is capped at floor(period minutes × selected budget share) so its burn threshold stays at least 1×. The short window is about one twelfth. This adaptation is specific to Studio. Budget-share estimates assume steady volume. A single sparse outcome can distort alerts.
+- Lab signals assume healthy pre-incident lookbacks and constant event rate, evaluated each minute. When incident plus full lookback does not fit the available volume, the result says Check volume. Historical backtesting uses actual ratios over paired complete windows, counts matching minutes before suppression, and marks empty pairs unknown. Provide contiguous rows without missing minutes. Data stays in the dialog.
+- Contract comparison requires identical accounting, dates, exclusions and scope. The credit calculator is hypothetical and does not determine eligibility. Review language with responsible stakeholders.
+- The automated review is a collection of field and numerical checks. It cannot establish that an indicator is instrumented correctly. Markdown and JSON contain user-entered text. Review before sharing and avoid sensitive data.
+
+## Develop and publish
+
+Edit shell.html, model.js and view.js. Practice cases, explanations and the quiz live in learning.js and learning.css. The lesson uses pizza.html, pizza.css, pizza.js and reliability-by-the-slice.png. The build embeds the original PNG into index.html for offline use. Run `node build.mjs` to regenerate index.html and `node test.mjs` for simulated UI and calculation checks. Node 22+ recommended. For optional browser tests install Playwright for Python, run `python -m playwright install chromium`, then `python browser-test.py`. The included GitHub Actions workflow runs both test suites on pushes and pull requests.
+
+To publish, unpack at repository root including the hidden .github directory. Commit the built index.html to main. Select Settings → Pages → Deploy from a branch → main → /(root). Only index.html is required for the live app. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Choose licensing terms before distributing for community reuse.
+
+## Further reading
+
+- [Google SRE Workbook — Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+- [Google SRE Workbook — Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
+- [Google SRE Workbook — Error budget policy](https://sre.google/workbook/error-budget-policy/)
+- [Google SRE Workbook — Canarying releases](https://sre.google/workbook/canarying-releases/)
+- [LinkedIn Engineering — Overload handling](https://www.linkedin.com/blog/engineering/infrastructure/hodor-overload-scenarios-and-the-evolution-of-their-detection-a)
+- [AWS — Service level objectives](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html)

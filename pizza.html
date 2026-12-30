@@ -1,0 +1,20 @@
+<dialog id="pizza" aria-labelledby="pizzaTitle">
+ <div class="row pizzaHead"><h2 id="pizzaTitle">Reliability by the slice</h2><button type="button" data-action="pizzaClose" class="ghost" aria-label="Close pizza lesson">✕</button></div>
+ <div class="pizzaGrid">
+  <figure>
+   <button class="poster" data-action="pizzaZoom" aria-label="Toggle large illustration" aria-pressed="false" type="button"><img id="sliceArt" width="1122" height="1402" src="data:image/png;base64,ARTWORK_BASE64" alt="Pizza example. Of 100 deliveries, 97 arrived within 30 minutes. Three late deliveries exceed the 98% objective's budget of two. The 95% customer promise still holds."></button>
+   <figcaption>Original example · 3 late orders · Click to enlarge</figcaption>
+  </figure>
+  <div class="pizzaLab">
+   <div class="line"><span class="tag">Try it yourself</span><small>100 deliveries this month</small></div>
+   <h3>How many pizzas arrived late?</h3>
+   <p>A delivery counts as on time if it arrives within 30 minutes. Change the number of late orders and compare the two targets.</p>
+   <div class="row space"><label for="lateCount">Late deliveries</label><output for="lateCount" id="lateValue">3 / 100</output></div>
+   <input id="lateCount" type="range" min="0" max="100" value="3" step="1">
+   <div class="chips" aria-label="Example late counts"><button data-action="late2">2 late</button><button data-action="late3">3 late</button><button data-action="late5">5 late</button><button data-action="late6">6 late</button></div>
+   <div id="pizzaResult" aria-live="polite" aria-atomic="true"></div>
+   <div class="row divider wrap"><button data-action="pizzaReset" class="link">Reset to poster</button><button data-action="pizzaCheckout" class="primary">Try the Checkout API →</button></div>
+   <p class="sub">This exercise leaves your service draft unchanged.</p>
+  </div>
+ </div>
+</dialog>
