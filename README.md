@@ -12,7 +12,13 @@ Open the link in a modern browser. No installation, account or backend is requir
 
 **Offline:** [Download the source ZIP](https://github.com/securemaddy/slo-studio/archive/refs/heads/main.zip), extract it and open `index.html` in your browser. Node.js and Python are only needed for development and automated tests.
 
-For your first session, follow the [complete eight-step usage guide](USER-GUIDE.md), which explains every workspace and includes a worked Checkout API incident. The application also includes **How to use** in the main toolbar.
+The Home screen offers three starting points.
+
+- **Learn reliability engineering** — pizza analogy, common misconceptions and quiz.
+- **Design my SLO** — create a service and follow the clickable Design path from measurement through review.
+- **Experiment with reliability** — six service examples and an isolated incident lab.
+
+For your first session, follow the [complete eight-step usage guide](USER-GUIDE.md), which includes a worked Checkout API incident. Select **How to use** in the workspace toolbar for the shorter guide. The top navigation lets you jump directly to Designer, Incident lab or Design review. Home preserves the current draft; the resume button returns to it.
 
 Quick start:
 

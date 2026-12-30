@@ -16,3 +16,26 @@
 @media(max-width:600px){.caseGrid{grid-template-columns:1fr}#practiceBar{flex-wrap:wrap}#practiceBar .grow{flex-basis:100%}#start .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .line button{font-size:12px;white-space:normal;padding:9px 6px;text-align:left;justify-content:flex-start}#start .line button:last-child{justify-content:center}.case{gap:6px}.dark .cta{font-size:14px}}
 .scope{background:#f1efff;color:#433998;padding:8px 14px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
 .scope p{color:inherit;margin:4px 0}.case:focus-visible,.choice:focus-visible,.myth summary:focus-visible{outline:3px solid #796be4;outline-offset:2px}
+
+/* Intent-led entry and the shared design path. */
+[hidden]{display:none!important}
+#home{padding:30px 0 16px}
+.welcome{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:32px;padding:36px;background:linear-gradient(120deg,#fff 10%,#f0edff);border:1px solid #dedaef;border-radius:20px}
+.welcome h1{font-size:clamp(28px,3.2vw,44px);line-height:1.16;letter-spacing:-1.5px;max-width:730px;margin:0;color:#27234e}
+.welcomeCopy>p{max-width:660px;font-size:16px;margin:16px 0 0;color:#47506a;line-height:1.58}
+.welcomeNote{border-left:1px solid #d4cdec;padding:8px 0 8px 25px;color:#423986}.welcomeNote p{font-size:14px;margin-top:7px;line-height:1.6}
+.intentHeading{margin:26px 0 14px;font-size:20px}
+.intentGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.intent{display:flex;flex-direction:column;gap:11px;padding:24px;min-height:280px;border-radius:15px;box-shadow:0 4px 12px #1b254009}
+.intentIcon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#eeebff;color:#5848df}.intentIcon svg{width:25px;height:25px}
+.designIntent .intentIcon{background:#dcf6ef;color:#15786c}.labIntent .intentIcon{background:#fff1d9;color:#a05c14}
+.intent h3{font-size:19px;line-height:1.28;letter-spacing:-.4px;margin:2px 0 0}.intent p{line-height:1.6;margin:0;font-size:14px}
+.intentActions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:13px}.intentActions>.primary{width:100%;justify-content:space-between}.intentActions>.link{padding:7px 5px;font-size:13px}
+.resumePanel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin-top:18px;gap:12px}.resumePanel>div:first-child{min-width:0;flex:1;overflow-wrap:anywhere}.resumePanel p{margin-top:4px;font-size:13px}
+.homeLinks{margin-top:12px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:13px}.homeLinks a,.homeLinks button{color:#57508e;text-decoration:none}.homeLinks a:hover{text-decoration:underline}
+#designPath{background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:18px;padding:13px 16px}.pathHead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.pathHead small{color:var(--muted);font-size:12px}
+.designSteps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.designSteps button{border:1px solid #e2e5ef;border-radius:8px;padding:8px 6px;height:auto;display:flex;justify-content:flex-start;align-items:center;gap:6px;background:#fff;color:#46516c;min-width:0;white-space:normal;box-shadow:none;text-align:left}.designSteps b{font-size:12px;line-height:1.3;overflow-wrap:anywhere}.designSteps span{background:#edf0f6;border-radius:50%;display:grid;place-items:center;min-width:23px;height:23px;font-size:11px;font-weight:700;color:#58647f}.designSteps button.current{border-color:#8273ed;background:#f0eeff;color:#3c2eaf}.designSteps button.current span{background:#5848df;color:white}
+.intentActions button:focus-visible,.designSteps button:focus-visible,.homeLinks a:focus-visible{outline:3px solid #8273ed;outline-offset:2px}
+@media(max-width:1000px){.intent{padding:20px}.designSteps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#home{padding-top:19px}.welcome{grid-template-columns:1fr;padding:25px;gap:18px}.welcomeNote{border-left:0;border-top:1px solid #d4cdec;padding:14px 0 0}.intentGrid{grid-template-columns:1fr;gap:12px}.intent{min-height:0;padding:20px}.intentActions{padding-top:5px}.intentActions>.primary{width:auto;min-width: min(100%,200px)}.resumePanel>div:first-child{flex-basis:100%}}
+@media(max-width:450px){.welcome{padding:20px}.welcome h1{font-size:30px}.welcomeCopy>p{font-size:14px}.intent h3{font-size:17px}.intentActions>.primary{width:100%}.designSteps button{flex-direction:column;text-align:center;justify-content:center;padding:6px 3px;gap:4px;min-height:58px}.designSteps b{font-size:11px}.designSteps span{height:19px;min-width:19px}.pathHead small{font-size:11px}#designPath{padding:10px}.homeLinks{gap:8px 12px}.head nav button{font-size:11px}.head nav button svg{display:none}}

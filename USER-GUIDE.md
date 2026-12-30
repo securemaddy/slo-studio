@@ -4,6 +4,16 @@
 
 SLO Studio helps SREs, developers, platform engineers and service owners learn how to define reliability objectives and compare trade-offs before applying them to a service. It runs in your browser. All examples are fictional. You can also enter representative historical measurements or hypothetical counts from your own service.
 
+## Choose a starting point
+
+When you open the application, Home offers **Learn reliability engineering**, **Design my SLO** and **Experiment with reliability**.
+
+- New to SRE? Start with Learn with pizza, then explore the worked examples and Quiz.
+- Already have a service in mind? Select Design a service or resume your current draft.
+- Testing a scenario? Use Browse service examples or Try the incident lab. The latter opens a temporary Checkout API practice session without replacing your draft.
+
+In the workspace, follow the **Design path** from Service details to Define SLI, SLO & budget, SLA, Alerts, Policy, Simulate and Review. The highlighted step shows your current location. You can jump between steps, leave the SLA blank if it does not apply, and return to Home without clearing your work.
+
 ## 1. Learn the four concepts
 
 Select **Learn with pizza**. Move the slider or try the preset numbers of late deliveries.

@@ -7,6 +7,7 @@ const bt=(action,label,ico='',cl='')=>`<button type="button" data-action="${acti
 const note=(s,c='')=>`<div class="note ${c}">${s}</div>`;
 const key='slo-studio.v2.4';
 let validateNext=false;
+let landing=true;
 let state=sample(),index=0,page=0,tab='Target',o,report='',draft;
 function validate(x,imported=false){
  const m=make();
@@ -56,12 +57,36 @@ const pair=(a,b)=>`<div class="pair">${a}${b}</div>`;
 const trio=(...a)=>`<div class="trio">${a.join('')}</div>`;
 const n=(k,label)=>field(k,label,'n');
 const heading=(h,s)=>`<div><h2>${h}</h2><p>${s}</p></div>`;
+function homeMarkup(){
+ const active=(practice?'Practice · ':state.sample?'Example · ':'Your draft · ')+esc(state.service||'Untitled service');
+ return `<div class="welcome">
+ <div class="welcomeCopy"><h1>Learn reliability. Design objectives. Simulate failure.</h1><p>Go from the first SLI to a defensible SLO with guided calculations, six realistic practice cases and an incident lab.</p></div>
+ <div class="welcomeNote"><b>Free, open-source and browser-based</b><p>Use illustrative or historical data to explore decisions. Your work stays in your browser.</p></div>
+ </div>
+ <h2 class="intentHeading">What would you like to do?</h2>
+ <div class="intentGrid">
+  <section class="intent learnIntent"><div class="intentIcon">${icon('book')}</div><h3>Learn reliability engineering</h3><p>Understand SLI, SLO, error budget and SLA through a simple pizza analogy, worked examples and a five-question quiz.</p><div class="intentActions">${bt('homeLearn','Learn with pizza','arrow','primary')}${bt('homeMyths','Common myths','','link')}${bt('homeQuiz','Take the quiz','','link')}</div></section>
+  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>Define a customer outcome, choose a measurable indicator, set a target and window, and work through alerts, policy and review.</p><div class="intentActions">${bt('homeDesign','Design a service','arrow','primary')}${bt('homeGuide','Read the usage guide','','link')}</div></section>
+  <section class="intent labIntent"><div class="intentIcon">${icon('lab')}</div><h3>Experiment with reliability</h3><p>Explore checkout, banking, Kubernetes, Kafka, Spark or AI inference. Change failures and response times to see their effect on the budget.</p><div class="intentActions">${bt('homeExamples','Browse service examples','arrow','primary')}${bt('homeLab','Try the incident lab','','link')}</div></section>
+ </div>
+ <div class="resumePanel row wrap"><div><b>${active}</b><p>${practice?'Resume your exercise or return to your original draft.':state.sample?'Open the supplied example, or create your own service.':'Continue working on your saved service design.'}</p></div><div class="line wrap">${practice?bt('homeReturn','Return to draft','','ghost'):''}${bt('resumeWork',practice?'Continue practice':state.sample?'Open workspace':'Resume my design','arrow','primary')}</div></div>
+ <nav class="homeLinks" aria-label="Resources">${bt('homeGuide','Usage guide','book','link')}<a href="https://github.com/securemaddy/slo-studio/blob/main/USER-GUIDE.md" target="_blank" rel="noopener">Full guide</a><a href="https://github.com/securemaddy/slo-studio" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/securemaddy/slo-studio/issues" target="_blank" rel="noopener">Feedback</a></nav>`
+}
+const designSteps=[['Service','Service details'],['Measurement','Define SLI'],['Target','SLO & budget'],['SLA','SLA'],['Alerts','Alerts'],['Policy','Policy'],['Incident','Simulate'],['Review','Review']];
+function designPath(){
+ const current=page===1?'Incident':page===2?'Review':tab;
+ return '<div class="pathHead"><b>Design path</b><small>Choose any step · optional SLA</small></div><nav class="designSteps" aria-label="Design steps">'+designSteps.map(([k,label],i)=>'<button type="button" data-action="step-'+k+'" class="'+(k===current?'current':'')+'" '+(k===current?'aria-current="step"':'')+'><span>'+(i+1)+'</span><b>'+label+'</b></button>').join('')+'</nav>'
+}
 function renderHeader(){
+ $('home').hidden=!landing;
+ $('studio').hidden=landing;
+ $('home').innerHTML=landing?homeMarkup():'';
+ $('designPath').innerHTML=designPath();
  $('start').innerHTML='<div class="line wrap">'+bt('guide','How to use','book','primary')+bt('learn','Learn with pizza','book','ghost')+bt('examples','Service examples','folder','ghost')+bt('myths','Common myths','target','ghost')+bt('quiz','Quiz · 5 questions','check','ghost')+(practice?bt('returnDraft','Return to draft','arrow','primary'):bt('blank','Design a service','plus','ghost'))+'</div><p>Learn, design and simulate. All policy outcomes are examples.</p>';
  $('exercise').innerHTML=practice?'<div class="row" id="practiceBar"><div class="grow"><b>Practice · '+scenarios[practice.i].task+'</b><p>'+scenarios[practice.i].tryIt+'</p></div>'+bt('examples','Switch example','folder')+'</div>':'';
  const total=state.items.reduce((s,x)=>s+review(state,x).length,0);
- $('pages').innerHTML=['Designer','Incident lab','Design review'].map((t,i)=>bt('page'+i,t+(i===2&&total?` <span class="badge">${total}</span>`:''),['design','lab','review'][i],i===page?'on':'')).join('');
- $('actions').innerHTML=bt('export','Export','download','primary');
+ $('pages').innerHTML=bt('home','Home','',landing?'on':'')+['Designer','Incident lab','Design review'].map((t,i)=>bt('page'+i,t+(i===2&&total?` <span class="badge">${total}</span>`:''),['design','lab','review'][i],!landing&&i===page?'on':'')).join('');
+ $('actions').innerHTML=landing?bt('homeGuideHeader','Guide','book','ghost'):bt('export','Export','download','primary');
  $('intro').innerHTML=`<div class="intro row"><div><div class="line"><h1>${esc(state.service||'Untitled service')}</h1><button aria-label="Edit service" data-action="service" class="ghost">${icon('edit')}</button>${state.sample?'<span class="tag">Example</span>':''}</div><p>${esc(state.team||'Owner missing')} · ${esc(state.journey||'Define a user journey')}</p></div><div class="line">${bt('files','Project','folder')}${bt('new','Add objective','plus','primary')}</div></div>`;
  $('cards').innerHTML=state.items.map((a,i)=>{
  const c=kinds.indexOf(a.kind);
@@ -107,7 +132,7 @@ function editor(){
  if(tab==='SLA')body=heading('Customer agreement','Optional. Compare only when the indicator, clock, scope and exclusions match.')+n('sla','External target (%) · leave blank for none')+field('contract','Scope, region, calendar, maintenance and measurement source','area')+field('alignment','Measurement basis · confirm after editing scope',align)+field('terms','Agreed remedy and escalation','area')+pair(n('fees','Eligible fees (currency units)'),n('credit','Illustrative credit (%)'))+'<div id="contractResult"></div>';
  if(tab==='Alerts')body=heading('Multi-window burn rates','Set the share of the total budget each long window may consume.')+trio(n('fast','Fast page (%)'),n('slow','Slow page (%)'),n('ticket','Ticket (%)'))+(o.mode==='Events'?n('minSample','Minimum events for incident timing estimates'):'')+'<div id="ruleTable"></div>'+note('Each pair requires both bad ratios above threshold. Either page pair can trigger. Group alerts by service and objective, suppress tickets while paging and check telemetry gaps separately.')+bt('page1','Test an incident','lab')+(o.mode==='Events'?bt('backtest','Backtest minute counts','clock'):'');
  if(tab==='Policy')body=heading('Release policy','Agree actions with product and on-call owners. Always check canary and control health, active incidents and rollback readiness.')+n('warn','Extra review at or below (%)')+field('sparsePolicy','Positive budget below one whole failure',['Request review','Pause risky releases'])+field('caution','Low budget action','area')+field('stop','At limit or breached · exceptions','area')+field('resume','Conditions for resuming releases','area')+'<div id="decision"></div>';
- return `<section><nav aria-label="Objective settings">${tabs.map(t=>bt('tab'+t,t,'',t===tab?'on':'')).join('')}</nav><div class="fields">${lesson(tab)}${body}</div><div class="row divider">${bt('guide','How it works','book','link')}${bt(tab==='Policy'?'page2':'tab'+tabs[(tabs.indexOf(tab)+1)%5],tab==='Policy'?'Review design →':'Next · '+tabs[(tabs.indexOf(tab)+1)%5]+' →','','primary')}</div></section>`;
+ return `<section><nav aria-label="Objective settings">${tabs.map(t=>bt('tab'+t,t,'',t===tab?'on':'')).join('')}</nav><div class="fields">${lesson(tab)}${body}</div><div class="row divider">${bt('guide','How it works','book','link')}${bt(tab==='Policy'?'page1':'tab'+tabs[(tabs.indexOf(tab)+1)%5],tab==='Policy'?'Next · Simulate →':'Next · '+tabs[(tabs.indexOf(tab)+1)%5]+' →','','primary')}</div></section>`;
 }
 function decision(a,b){
  if(b.error)return 'Correct the inputs before applying policy.';
@@ -198,7 +223,7 @@ function simulate(b){
  ${table(['Measure','Before','After'],[['Bad '+b.unit,b.show(b.bad),z.show(z.bad)],['SLI',sliLabel(b),sliLabel(z)],['SLO',b.status,z.status]])}</div>
  ${b.event?`<div class="divider"><h3>Modelled alert timing</h3>${table(['Route','Both windows','First signal'],rules(o).map(r=>r.error?[r.error]:[r.action,span(r.long)+' + '+span(r.short),firstSignal(o,x,r)]))}
  <p>Both incident volume and each short window must meet your sample minimum. Both windows must contain at least one expected failure at evaluation time. Estimate at one-minute intervals during the incident, with constant traffic and healthy lead-in windows. Prior failures fall outside those windows. “Check volume” means the assumed traffic plus a full lead-in cannot fit the eligible volume. No alert delivery delay is included. Validate with real traffic.</p></div>`:''}
- ${bt('page0','Return to designer','design')}`;
+ ${'<div class="line wrap">'+bt('page0','Return to designer','design')+bt('page2','Review design →','review','primary')+'</div>'}`;
  $('right').innerHTML=summary(z,true)+`<section><h2>Incident impact</h2><p>${z.show(x.added)} additional bad ${b.unit}</p>
  ${b.event?`<p>${num(x.traffic)} eligible events during the incident · ${num(x.burn,3)}× peak burn</p><p>Time to exhaust at constant peak load — ${isFinite(x.exhaust)?num(x.exhaust,3)+' min':'No burn'}</p>`:''}
  <p>Scenario · ${agreement(o,z)}</p>${note('Simulated policy outcome · '+esc(decision(o,z))+'<p>'+esc(dateText(state,o))+'</p>',z.left<=0?'bad':'')}
@@ -231,7 +256,7 @@ function choose(){
  show('Add an objective','<p>'+(state.sample&&state.service==='Checkout API'?'Training templates use illustrative inputs.':'Choose an indicator. Each objective starts with blank measurements and no SLA.')+'</p>'+kinds.map((k,i)=>bt('add'+i,k+' · '+(i===5?'Start blank':esc(state.sample&&state.service==='Checkout API'?examples[i][1]:proofLabels[k])),'plus','choice')).join(''));
 }
 function guide(){
- show('How to use SLO Studio',`<p>Follow these eight steps to turn a user journey into a reliability design. Start with the fictional checkout case and then try your own service.</p>
+ show('How to use SLO Studio',`<p>Choose Learn, Design or Experiment on Home. In the workspace, the Design path shows where you are and lets you jump directly to any step. Follow these eight instructions to turn a user journey into a reliability design.</p>
  <h3>1 · Learn the four concepts</h3><p>Select Learn with pizza. Try three late orders to compare the measured SLI, internal SLO, remaining budget and fictional customer SLA. Try six to see both targets missed.</p>
  <h3>2 · Explore a worked example</h3><p>Select Service examples → Checkout API → Availability. Open Designer → Target and Show calculation. At 99.9% over 30 days, 1,000,000 eligible requests and 250 bad requests allow 1,000 failures and leave 750 (75%). Return to draft restores your original work.</p>
  <h3>3 · Define your service and SLI</h3><p>Select Design a service. Enter the owner, critical user journey, dependencies and impact. Save the service. In Measurement, define good and eligible outcomes, a source, evidence, exclusions and gap handling. Choose events, good minutes or continuous time. Use Add objective for other outcomes. Export your current draft before replacing it.</p>
@@ -311,14 +336,26 @@ $('importer').onchange=async e=>{
  try{
  if(file.size>2e6)throw Error();
  const s=validate(JSON.parse(await file.text()),true);
- state=s;index=0;page=validateNext?2:0;validateNext=false;tab='Target';$('dialog').close();draw();
+ state=s;landing=false;index=0;page=validateNext?2:0;validateNext=false;tab='Target';$('dialog').close();draw();
  }catch{show('Import failed','<p>Choose a valid SLO Studio v2 JSON project under 2 MB.</p>')}
  e.target.value=''
 };
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-action]');if(!btn)return;
- const a=btn.dataset.action;
+ let a=btn.dataset.action;
  const close=()=>$('dialog').close();
+ if(a==='home'){landing=true;draw();return}
+ if(a==='resumeWork'){landing=false;draw();return}
+ if(a==='homeLab'){openPractice(0,1);return}
+ const entryActions={homeLearn:'learn',homeMyths:'myths',homeQuiz:'quiz',homeDesign:'blank',homeGuide:'guide',homeGuideHeader:'guide',homeExamples:'examples',homeReturn:'returnDraft'};
+ a=entryActions[a]||a;
+ if(a.startsWith('step-')){
+  const step=a.slice(5);landing=false;
+  if(step==='Service'){draw();return service(false)}
+  if(step==='Incident'||step==='Review'){page=step==='Incident'?1:2;draw();return}
+  page=0;tab=step;draw();return
+ }
+
  if(a==='close')return close();
  if(trainingAction(a)||pizzaAction(a))return;
  if(a==='validate')return show('Validate a saved design','<p>Import a Studio JSON file and open Design review. This replaces the local draft. Export first to keep a copy.</p>'+bt('validateFile','Choose JSON','folder','primary space'));
@@ -346,7 +383,7 @@ document.addEventListener('click',e=>{
  (o.records??=[]).push({owners:o.owners.trim()||'Self-review',revision:o.revision,date:o.reviewed,objective:o.name,confirmed:o.confirmed,snapshot:snapshot(state,o)});
  draw();return
  }
- if(a==='inspect'){close();page=2;draw();return}
+ if(a==='inspect'){close();landing=false;page=2;draw();return}
  if(a==='backtest')return backtestDialog();
  if(a==='sampleTest'||a==='runTest'){
  if(a==='sampleTest')$('series').value=Array.from({length:4500},(_,i)=>i<4480?'100,0':'100,10').join('\n');
@@ -365,11 +402,11 @@ document.addEventListener('click',e=>{
  if(a==='md')return download('reliability-review.md',report,'text/markdown');
  if(a==='json')return download('slo-studio-v2.4.json',JSON.stringify(state,null,2),'application/json');
  if(a==='reset'||a==='remove')return show(a==='reset'?'Replace this draft?':'Remove this objective?',a==='remove'&&state.items.length===1?'<p>Add a second objective before removing this one.</p>':'<p>This cannot be undone. Export first to keep a copy.</p>'+bt(a==='reset'?'restore':'delete','Confirm','','primary space'));
- if(a==='restore'){state=sample();index=page=0;tab='Target';close()}
+ if(a==='restore'){landing=false;state=sample();index=page=0;tab='Target';close()}
  else if(a==='delete'){state.items.splice(index,1);index=0;close()}
  else if(a==='create'||a==='apply'){
  if(!draft.service.trim()){ $('content').querySelector('input').focus();return }
- if(a==='create'){const {firstKind,...serviceData}=draft;state={...serviceData,version:2,sample:false,items:[cleanObjective(kinds.indexOf(firstKind))]};index=page=0;tab='Measurement'}
+ if(a==='create'){landing=false;const {firstKind,...serviceData}=draft;state={...serviceData,version:2,sample:false,items:[cleanObjective(kinds.indexOf(firstKind))]};index=page=0;tab='Measurement'}
  else {
  const changed=['team','service','journey','impact','deps'].filter(k=>draft[k]!==state[k]);
  if(changed.length)state.items.forEach(item=>{
@@ -383,8 +420,8 @@ document.addEventListener('click',e=>{
  }
  else if(a.startsWith('add')){const obj=state.sample&&state.service==='Checkout API'&&a!=='add5'?make(+a.slice(3)):cleanObjective(+a.slice(3));if(state.sample)obj.origin='Example';index=state.items.push(obj)-1;page=0;tab='Measurement';close()}
  else if(a.startsWith('pick')){index=+a.slice(4);if(page===2)page=0}
- else if(a.startsWith('page'))page=+a.slice(4);
- else if(a.startsWith('tab'))tab=a.slice(3);
+ else if(a.startsWith('page')){landing=false;page=+a.slice(4)}
+ else if(a.startsWith('tab')){landing=false;page=0;tab=a.slice(3)}
  else if(a.startsWith('set')){if(o.target!==a.slice(3))invalidate(o,false);o.target=a.slice(3)}
  else if(a.startsWith('fix')){
  const [i,t]=a.slice(3).split('-');index=+i;page=0;

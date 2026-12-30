@@ -1,3 +1,10 @@
+# Studio 2.4 — Guided entry update
+
+- Added an accessible Home screen with Learn, Design and Experiment starting points.
+- Added a clickable eight-step Design path, direct access to the incident lab from Policy, and review from the lab.
+- Home and isolated practice preserve the current local draft. Existing project exports and calculation logic are unchanged.
+- Extended the usage guide and regression tests for the new navigation.
+
 # Studio 2.4
 
 - Explore six fictional services without replacing a saved draft. Return to the previous objective, tab and page after practice.

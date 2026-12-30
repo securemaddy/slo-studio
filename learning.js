@@ -25,11 +25,12 @@ function exampleProject(i){
 }
 function openPractice(i,which=0){
  const home=practice?.home||{state,index,page,tab};
+ landing=false;
  practice={home,i};state=exampleProject(i);index=0;page=which;tab='Target';draw();
 }
 function leavePractice(){
  if(!practice)return;
- ({state,index,page,tab}=practice.home);practice=null;draw()
+ ({state,index,page,tab}=practice.home);practice=null;landing=false;draw()
 }
 function listExamples(){
  show('Service examples','<p>Try a fictional service in the designer. Practice changes last until you return to your draft or switch examples. Export a copy to keep them.</p><div class="caseGrid">'+scenarios.map((s,i)=>{
