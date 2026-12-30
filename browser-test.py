@@ -83,7 +83,7 @@ with sync_playwright() as pw:
         with page.expect_file_chooser() as c:
             click('import')
         c.value.set_files(d.value.path())
-        page.locator('dialog').wait_for(state='hidden')
+        page.locator('#dialog').wait_for(state='hidden')
         click('tabSLA')
         assert 'Comparison paused' in page.locator('#contractResult').inner_text()
         click('page1')
@@ -166,5 +166,6 @@ with sync_playwright() as pw:
         assert page.locator('[data-field="used"]').input_value()==''
         fits()
         assert not errors,errors
+        print(f'PASS regression browser journey {width}px',flush=True)
         page.close()
     browser.close()
