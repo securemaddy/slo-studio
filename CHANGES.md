@@ -1,5 +1,7 @@
 # Studio 2.5 — Guided reliability design
 
+Community update: creator attribution, contributor links, contribution guidelines, code of conduct and governance. Calculation behavior and draft storage are unchanged.
+
 - Guided walkthrough, step-specific instructions and previous/next controls.
 - Contextual field examples and data selection guidance; no synthetic measurements prefilled in custom drafts.
 - Pizza leads to the Checkout baseline, then simulation.

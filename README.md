@@ -1,8 +1,19 @@
-# SLO Studio v2.5 · Guided reliability design, design and simulate
+# SLO Studio v2.5 · Guided reliability design
 
 [**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
 SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
+
+## Open-source community
+
+SLO Studio was created by [Mathavan Sundharamoorthy](https://github.com/securemaddy). It is an independent open-source initiative for the SRE community. Everyone is welcome to use it, improve it, or adapt it for their team under the MIT License.
+
+- [Contribution guidelines](CONTRIBUTING.md) — report issues, propose improvements, and submit pull requests.
+- [Code of conduct](CODE_OF_CONDUCT.md) — respectful and constructive participation.
+- [Governance](GOVERNANCE.md) — maintainership, review responsibilities and project decisions.
+- [Contributors](https://github.com/securemaddy/slo-studio/graphs/contributors) — recognize the people who help the project evolve.
+
+Participation does not require affiliation with the creator or any employer. The project is not an official Google or LinkedIn product.
 
 ## Access SLO Studio
 
