@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLO Studio 2.4 · Reliability workspace</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLO Studio 2.5 · Reliability workspace</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#192036;font:14px/1.55 Inter,"Segoe UI",Arial,sans-serif;--ink:#1c223c;--brand:#5848df;--muted:#626d86;--line:#dfe3ed;--mint:#67e4cb;font-variant-numeric:tabular-nums}
 header{background:white;border-bottom:1px solid var(--line)}main,.head{width:min(1190px,93%);margin:auto}.head,.row,.line,button,h2,nav,.logo,.tag{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.head{height:72px;gap:38px}.logo{font-size:21px;letter-spacing:-.9px;font-weight:750;white-space:nowrap}.logo svg{width:34px;height:34px}svg{width:18px;height:18px;flex:none;vertical-align:middle}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d6dbe7;background:white;padding:10px 12px;border-radius:9px;min-width:0}button{cursor:pointer;justify-content:center;font-weight:600;font-size:13px;padding:10px 15px;line-height:1.45;gap:7px;transition:background .15s}button:hover{background:#f2f1ff;border-color:#aca8e8}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #bcb7ff;outline-offset:1px}.primary{background:var(--brand);border-color:var(--brand);color:white}.primary:hover{background:#4032ba}.ghost,nav button,.link{border:none;background:none;color:var(--muted);padding:8px}.link,a{color:var(--brand)}nav{height:100%;gap:20px}nav button{padding:0 4px;height:100%;border-radius:0;white-space:nowrap}nav button.on{color:var(--brand);box-shadow:inset 0 -3px var(--brand)}.right{margin-left:auto}.badge,.tag{border-radius:6px;background:#edebff;color:#5243c9;font-size:12px;font-weight:600;padding:4px 9px;white-space:nowrap}.badge{padding:1px 6px}.intro{padding:29px 0 21px}.intro button.ghost{padding:6px}h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.35;letter-spacing:-1.1px}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:15px}p,small,.sub,footer{color:var(--muted)}p{font-size:13px;margin-top:6px}small,.sub,footer{font-size:12px}b,strong{font-weight:650}.intro p{margin-top:4px;font-size:14px}
@@ -70,13 +70,31 @@ header{background:white;border-bottom:1px solid var(--line)}main,.head{width:min
 @media(max-width:760px){#home{padding-top:19px}.welcome{grid-template-columns:1fr;padding:25px;gap:18px}.welcomeNote{border-left:0;border-top:1px solid #d4cdec;padding:14px 0 0}.intentGrid{grid-template-columns:1fr;gap:12px}.intent{min-height:0;padding:20px}.intentActions{padding-top:5px}.intentActions>.primary{width:auto;min-width: min(100%,200px)}.resumePanel>div:first-child{flex-basis:100%}}
 @media(max-width:450px){.welcome{padding:20px}.welcome h1{font-size:30px}.welcomeCopy>p{font-size:14px}.intent h3{font-size:17px}.intentActions>.primary{width:100%}.designSteps button{flex-direction:column;text-align:center;justify-content:center;padding:6px 3px;gap:4px;min-height:58px}.designSteps b{font-size:11px}.designSteps span{height:19px;min-width:19px}.pathHead small{font-size:11px}#designPath{padding:10px}.homeLinks{gap:8px 12px}.head nav button{font-size:11px}.head nav button svg{display:none}}
 
+
+/* v2.5: progressive disclosure, contextual guidance and compact navigation. */
+.fieldHint{display:block;font-size:12px;line-height:1.45;font-weight:400;color:#505b73;margin:3px 0 0}
+.dataGuide{background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:#394260}
+.dataGuide summary,.learningMenu summary,#practiceBar summary{font-weight:650;cursor:pointer;color:#453ba4}
+.dataGuide p{margin:7px 0;line-height:1.5}
+#start{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#start .startMain{display:flex;flex-wrap:wrap}
+.learningMenu{max-width:70%;min-width:0}.learningMenu summary{font-size:13px;padding:8px}
+.learningMenu .line{padding:5px 0;display:flex;flex-wrap:wrap}
+#practiceBar{padding:8px 13px;margin-top:10px}#practiceBar>div{padding:8px 0 3px}
+.stepCoach{display:flex;align-items:center;justify-content:space-between;gap:13px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.stepCoach p{margin:4px 0;font-size:13px;line-height:1.4}.stepCoach .line{flex-shrink:0}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7363e6;outline-offset:2px}
+@media(max-width:600px){#start{flex-wrap:wrap;padding:10px 0}.learningMenu{max-width:100%;flex-basis:100%}.learningMenu .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .startMain button{white-space:normal}.stepCoach{align-items:flex-start;flex-direction:column;gap:5px}.stepCoach .line{width:100%;justify-content:flex-end}.stepCoach p{font-size:12px}.designSteps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 7px}.designSteps button{flex:0 0 78px;min-height:46px;scroll-snap-align:start}.designSteps button.current{flex-basis:88px}.pathHead{margin-bottom:6px}.dataGuide{padding:10px}.fieldHint{font-size:11.5px}}
+
+.mobileBudget{display:none}@media(max-width:600px){.mobileBudget{display:block;background:#f3f2ff;border:1px solid #ded9fc;color:#453ba4;padding:8px 10px;font-size:12px;font-weight:600;border-radius:8px;margin-top:5px}}
+
 </style></head>
 <body><header><div class="head">
 <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5848df"/><path d="M5 19h7l4-10 5 18 4-10h6" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.6"/></svg>SLO Studio</div>
 <nav id="pages" aria-label="Workspace"></nav><div class="right line" id="actions"></div></div></header>
 <main><div id="home"></div><div id="studio" hidden><div id="start" class="space"></div><div id="exercise"></div><div id="intro"></div><div id="designPath"></div><div id="cards" class="cards"></div><div id="workspace"></div></div>
-<footer class="row"><span>V2.4 · Built for the SRE community by <a href="https://github.com/securemaddy">Mathavan Sundharamoorthy</a></span><span id="saved"></span></footer></main>
-<dialog id="dialog"><div class="row"><h2 id="title"></h2><button class="ghost" data-action="close" aria-label="Close">✕</button></div><div id="content"></div></dialog>
+<footer class="row"><span>V2.5 · Built for the SRE community by <a href="https://github.com/securemaddy">Mathavan Sundharamoorthy</a></span><span id="saved"></span></footer></main>
+<dialog id="dialog" aria-labelledby="title"><div class="row"><h2 id="title" tabindex="-1"></h2><button class="ghost" data-action="close" aria-label="Close">✕</button></div><div id="content"></div></dialog>
 <input type="file" id="importer" accept=".json" hidden>
 <dialog id="pizza" aria-labelledby="pizzaTitle">
  <div class="row pizzaHead"><h2 id="pizzaTitle">Reliability by the slice</h2><button type="button" data-action="pizzaClose" class="ghost" aria-label="Close pizza lesson">✕</button></div>
@@ -93,11 +111,12 @@ header{background:white;border-bottom:1px solid var(--line)}main,.head{width:min
    <input id="lateCount" type="range" min="0" max="100" value="3" step="1">
    <div class="chips" aria-label="Example late counts"><button data-action="late2">2 late</button><button data-action="late3">3 late</button><button data-action="late5">5 late</button><button data-action="late6">6 late</button></div>
    <div id="pizzaResult" aria-live="polite" aria-atomic="true"></div>
-   <div class="row divider wrap"><button data-action="pizzaReset" class="link">Reset to poster</button><button data-action="pizzaCheckout" class="primary">Try the Checkout API →</button></div>
+   <div class="row divider wrap"><button data-action="pizzaReset" class="link">Reset to poster</button><button data-action="pizzaCheckout" class="primary">Explore Checkout calculation →</button></div>
    <p class="sub">This exercise leaves your service draft unchanged.</p>
   </div>
  </div>
 </dialog>
+
 
 <script>
 'use strict';
@@ -522,13 +541,14 @@ function trainingAction(a){
 }
 
 
+
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const paths={design:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z',lab:'M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M7 15h10',review:'M5 4h14v18H5zM9 2h6v4H9zM8 13l3 3 5-6',book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',download:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',plus:'M4 12h16M12 4v16',pulse:'M2 12h5l3-9 4 18 3-9h5',clock:'M12 2a10 10 0 1 0 .01 0M12 6v6l4 2',check:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',folder:'M2 5h8l2 3h10v12H2z',target:'M12 2a10 10 0 1 0 .01 0M12 6a6 6 0 1 0 .01 0M12 11a1 1 0 1 0 .01 0',pie:'M10 3A9 9 0 1 0 21 14H10zM14 2v8h8a9 9 0 0 0-8-8',arrow:'M4 12h16m-6-6 6 6-6 6'};
 const icon=k=>k?`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[k]}"/></svg>`:'';
 const bt=(action,label,ico='',cl='')=>`<button type="button" data-action="${action}" class="${cl}">${icon(ico)}${label}</button>`;
 const note=(s,c='')=>`<div class="note ${c}">${s}</div>`;
-const key='slo-studio.v2.4';
+const key='slo-studio.v2.5';
 let validateNext=false;
 let landing=true;
 let state=sample(),index=0,page=0,tab='Target',o,report='',draft;
@@ -566,15 +586,37 @@ function validate(x,imported=false){
  return x
 }
 const align=['Same scope and window','Calendar month','Different scope or exclusions','Independent measurement',pending];
-try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
+try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.4')||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
 function save(){
  if(practice){$('saved').textContent='Practice only · Your original draft is preserved';return}
  try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Saved in this browser · No telemetry'}catch{$('saved').textContent='Session only · Export to keep changes'}
 }
+// Examples are deliberately hints, never prefilled observations.
+const fieldHints={
+ service:'Example: Checkout API',team:'Example: Payments team',journey:'Example: Customer completes payment without duplicate charge',
+ deps:'Example: Payment provider; queue pending transactions on timeout',impact:'Example: Customers cannot place paid orders',
+ name:'Example: Checkout success',good:'Example: A valid checkout completes successfully within the defined scope.',
+ total:'Example: Every eligible attempt, including timeouts and failures.',source:'Example: Edge request logs, Prometheus counters or OpenTelemetry traces.',
+ proof:'Define the observable test for success; use the same population and one count per outcome.',
+ exclude:'Example: Exclude synthetic tests; define retries and malformed requests explicitly.',
+ gaps:'Example: Mark missing intervals unknown; compare with independent traffic counts.',
+ target:'Justify from user needs and observed performance, not a default number of nines.',
+ volume:'Total eligible events across the entire selected window (including bad events).',
+ used:'Failures within the same window; for time methods use the indicated unit.',
+ history:'Example: 99.94, 99.91, 99.97 from comparable complete windows.',
+ asOf:'Use the last included complete UTC day; allow for telemetry ingestion delay.',
+ reference:'Example: Grafana dashboard or query identifier. Avoid secrets.',
+ rationale:'Explain the user impact, historical baseline and achievable improvement plan.',
+ contract:'Example: Calendar month, regions, exclusions, measurement and remedy eligibility.',
+ terms:'Example: Service credit review under the agreed contract.',
+ caution:'Example: Require owner review and stronger canary checks.',
+ stop:'Example: Pause risky changes; document emergency exceptions.',
+ resume:'Example: Owner confirms recovery, corrective actions and rollback readiness.'
+};
 function field(k,label,type='text',a=o){
  const val=esc(a[k]),attr=`data-field="${k}"`;
  const ctrl=Array.isArray(type)?`<select ${attr}>${type.map(v=>`<option ${v===a[k]?'selected':''}>${esc(v)}</option>`).join('')}</select>`:type==='area'?`<textarea ${attr} rows="2">${val}</textarea>`:`<input ${attr} value="${val}" maxlength="2000" ${type==='date'?'type="date"':''} ${type==='n'?'inputmode="decimal"':''}>`;
- return `<label>${label}${ctrl}</label>`;
+ return `<label>${label}${ctrl}${fieldHints[k]?'<small class="fieldHint">'+esc(fieldHints[k])+'</small>':''}</label>`;
 }
 const pair=(a,b)=>`<div class="pair">${a}${b}</div>`;
 const trio=(...a)=>`<div class="trio">${a.join('')}</div>`;
@@ -588,25 +630,40 @@ function homeMarkup(){
  </div>
  <h2 class="intentHeading">What would you like to do?</h2>
  <div class="intentGrid">
-  <section class="intent learnIntent"><div class="intentIcon">${icon('book')}</div><h3>Learn reliability engineering</h3><p>Understand SLI, SLO, error budget and SLA through a simple pizza analogy, worked examples and a five-question quiz.</p><div class="intentActions">${bt('homeLearn','Learn with pizza','arrow','primary')}${bt('homeMyths','Common myths','','link')}${bt('homeQuiz','Take the quiz','','link')}</div></section>
-  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>Define a customer outcome, choose a measurable indicator, set a target and window, and work through alerts, policy and review.</p><div class="intentActions">${bt('homeDesign','Design a service','arrow','primary')}${bt('homeGuide','Read the usage guide','','link')}</div></section>
+  <section class="intent learnIntent"><div class="intentIcon">${icon('book')}</div><h3>Learn reliability engineering</h3><p>Understand SLI, SLO, error budget and SLA through a simple pizza analogy, worked examples and a five-question quiz.</p><div class="intentActions">${bt('homeLearn','Learn with pizza','arrow','primary')}${bt('homeWorked','Walk through Checkout','','link')}${bt('homeMyths','Common myths','','link')}${bt('homeQuiz','Take the quiz','','link')}</div></section>
+  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>Define a customer outcome, choose a measurable indicator, set a target and window, and work through alerts, policy and review.</p><div class="intentActions">${bt('homeDesign','Design a service','arrow','primary')}${bt('homeGuide','Read the usage guide','','link')}${bt('homeWalkthrough','Guided walkthrough','','link')}</div></section>
   <section class="intent labIntent"><div class="intentIcon">${icon('lab')}</div><h3>Experiment with reliability</h3><p>Explore checkout, banking, Kubernetes, Kafka, Spark or AI inference. Change failures and response times to see their effect on the budget.</p><div class="intentActions">${bt('homeExamples','Browse service examples','arrow','primary')}${bt('homeLab','Try the incident lab','','link')}</div></section>
  </div>
  <div class="resumePanel row wrap"><div><b>${active}</b><p>${practice?'Resume your exercise or return to your original draft.':state.sample?'Open the supplied example, or create your own service.':'Continue working on your saved service design.'}</p></div><div class="line wrap">${practice?bt('homeReturn','Return to draft','','ghost'):''}${bt('resumeWork',practice?'Continue practice':state.sample?'Open workspace':'Resume my design','arrow','primary')}</div></div>
  <nav class="homeLinks" aria-label="Resources">${bt('homeGuide','Usage guide','book','link')}<a href="https://github.com/securemaddy/slo-studio/blob/main/USER-GUIDE.md" target="_blank" rel="noopener">Full guide</a><a href="https://github.com/securemaddy/slo-studio" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/securemaddy/slo-studio/issues" target="_blank" rel="noopener">Feedback</a></nav>`
 }
+const stepHelp={
+ Service:['Define the customer outcome','Name the service, owner, critical journey, dependencies and impact.'],
+ Measurement:['Define what counts as good','Choose the accounting method, eligible population, success test and telemetry source.'],
+ Target:['Set a defendable target','Use one complete representative window and justify the target from evidence and user needs.'],
+ SLA:['Compare the customer promise (optional)','Only compare equivalent measurement scope, timing and exclusions. Leave blank when no SLA applies.'],
+ Alerts:['Explore alert candidates','Check paired burn-rate windows with representative traffic and missing-data handling.'],
+ Policy:['Agree the response','Document low or exhausted budget actions, exceptions and recovery conditions.'],
+ Incident:['Test reliability trade-offs','Change duration, failure fraction or response time and inspect projected budget and alert signals.'],
+ Review:['Review and take away','Resolve automated findings, review assumptions with service owners and export your design.']
+};
 const designSteps=[['Service','Service details'],['Measurement','Define SLI'],['Target','SLO & budget'],['SLA','SLA'],['Alerts','Alerts'],['Policy','Policy'],['Incident','Simulate'],['Review','Review']];
 function designPath(){
  const current=page===1?'Incident':page===2?'Review':tab;
- return '<div class="pathHead"><b>Design path</b><small>Choose any step · optional SLA</small></div><nav class="designSteps" aria-label="Design steps">'+designSteps.map(([k,label],i)=>'<button type="button" data-action="step-'+k+'" class="'+(k===current?'current':'')+'" '+(k===current?'aria-current="step"':'')+'><span>'+(i+1)+'</span><b>'+label+'</b></button>').join('')+'</nav>'
+ const pos=Math.max(0,designSteps.findIndex(([k])=>k===current));
+ const [title,tip]=stepHelp[current]||stepHelp.Target;
+ const b=budget(o);const mobileBudget=b.error?'Enter valid target and matching measurements to calculate the budget.':'Baseline SLI '+sliLabel(b)+' · '+signedPct(b.remaining)+' budget remaining';
+ return '<div class="pathHead"><b>Design path</b><small>Step '+(pos+1)+' of 8 · optional SLA</small></div><nav class="designSteps" aria-label="Design steps">'+designSteps.map(([k,label],i)=>'<button type="button" data-action="step-'+k+'" class="'+(k===current?'current':'')+'" '+(k===current?'aria-current="step"':'')+'><span>'+(i+1)+'</span><b>'+label+'</b></button>').join('')+'</nav><div class="mobileBudget">'+esc(mobileBudget)+'</div><div class="stepCoach"><div><b>'+title+'</b><p>'+tip+'</p></div><div class="line wrap">'+(pos>0?bt('step-'+designSteps[pos-1][0],'Previous','','ghost'):'')+(pos<7?bt('step-'+designSteps[pos+1][0],current==='SLA'?'Next / skip SLA':'Next step','arrow','primary'):bt('export','Export design','download','primary'))+'</div></div>'
 }
 function renderHeader(){
  $('home').hidden=!landing;
  $('studio').hidden=landing;
  $('home').innerHTML=landing?homeMarkup():'';
  $('designPath').innerHTML=designPath();
- $('start').innerHTML='<div class="line wrap">'+bt('guide','How to use','book','primary')+bt('learn','Learn with pizza','book','ghost')+bt('examples','Service examples','folder','ghost')+bt('myths','Common myths','target','ghost')+bt('quiz','Quiz · 5 questions','check','ghost')+(practice?bt('returnDraft','Return to draft','arrow','primary'):bt('blank','Design a service','plus','ghost'))+'</div><p>Learn, design and simulate. All policy outcomes are examples.</p>';
- $('exercise').innerHTML=practice?'<div class="row" id="practiceBar"><div class="grow"><b>Practice · '+scenarios[practice.i].task+'</b><p>'+scenarios[practice.i].tryIt+'</p></div>'+bt('examples','Switch example','folder')+'</div>':'';
+ const pathNav=$('designPath').querySelector('.designSteps'),activeStep=pathNav?.querySelector('.current');
+ if(activeStep&&pathNav.scrollWidth>pathNav.clientWidth)pathNav.scrollLeft=activeStep.offsetLeft-pathNav.offsetLeft;
+ $('start').innerHTML='<div class="line wrap startMain">'+bt('guide','How to use','book','ghost')+(practice?bt('returnDraft','Return to draft','arrow','primary'):bt('blank','Design a service','plus','ghost'))+'</div><details class="learningMenu"><summary>Learning resources</summary><div class="line wrap">'+bt('learn','Learn with pizza','book','ghost')+bt('examples','Service examples','folder','ghost')+bt('myths','Common myths','target','ghost')+bt('quiz','Quiz · 5 questions','check','ghost')+'</div></details>';
+ $('exercise').innerHTML=practice?'<details id="practiceBar"><summary>Practice · '+esc(scenarios[practice.i].service)+'</summary><div class="row wrap"><div class="grow"><b>'+scenarios[practice.i].task+'</b><p>'+scenarios[practice.i].tryIt+'</p></div>'+bt('examples','Switch example','folder')+'</div></details>':'';
  const total=state.items.reduce((s,x)=>s+review(state,x).length,0);
  $('pages').innerHTML=bt('home','Home','',landing?'on':'')+['Designer','Incident lab','Design review'].map((t,i)=>bt('page'+i,t+(i===2&&total?` <span class="badge">${total}</span>`:''),['design','lab','review'][i],!landing&&i===page?'on':'')).join('');
  $('actions').innerHTML=landing?bt('homeGuideHeader','Guide','book','ghost'):bt('export','Export','download','primary');
@@ -622,7 +679,7 @@ function ring(b){
  return `<div class="ring"><svg viewBox="0 0 160 160" aria-hidden="true">${Array.from({length:80},(_,i)=>`<path d="M80 6v12" stroke-width="3.3" stroke="${i<f*.8?color:'#ffffff26'}" transform="rotate(${i*4.5} 80 80)"/>`).join('')}</svg><div><b style="color:${color};font-size:${value.length>8?16:value.length>5?22:30}px">${esc(value)}</b><small>remaining</small></div></div>`;
 }
 function summary(b,sim=false,baseline=false){
- if(b.error)return note(esc(b.error),'warn');
+ if(b.error)return note('<b>Budget calculation pending</b><p>'+esc(b.error)+'</p><p>Open SLO &amp; budget and enter a justified target and complete measurements.</p>','warn');
  const stat=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
  return `<section class="dark"><div class="row"><h2>${icon('pie')}${baseline?'Baseline budget':sim?'Projected budget':'Error budget'}</h2><span class="tag ${b.left<0?'bad':b.left===0?'warn':''}">${b.status}</span></div>
  <div class="line space">${ring(b)}<div><small>${b.time?'Downtime':'Bad '+b.unit} allowed</small><b class="big">${b.show(b.cap)}</b><p>per ${o.days} days</p><p>${b.show(Math.abs(b.left))} ${b.left<0?'over budget':'left'}</p></div></div>
@@ -640,6 +697,7 @@ function editor(){
  let body='';
  if(tab==='Target')body=heading('Reliability target','Choose a target and a rolling period. Changing the period sets previous measurements aside.')+
  pair(n('target','SLO target (%)'),field('days','Rolling window (days)',daysList))+
+ '<details class="dataGuide" open><summary>Which data should I use?</summary><p><b>Observed:</b> aggregate matching good and eligible events from the same scope and completed UTC window. Use logs, metrics, traces or synthetic checks appropriate to your SLI.</p><p><b>Historical:</b> use complete representative windows for trend and feasibility. Avoid mixing different definitions, windows or duplicate retries.</p><p><b>Illustrative:</b> enter realistic assumed counts to explore trade-offs. Do not confirm hypothetical data or treat results as production status.</p></details>'+
  `<div class="chips">${['99','99.5','99.9','99.95','99.99','99.999'].map(t=>bt('set'+t,t+'%','',+o.target===+t?'on':'')).join('')}</div>`+
  `<div class="divider"><h3>Window measurements</h3><p>${o.mode==='Events'?'Include all eligible events, including failures.':o.mode==='Good minutes'?'Each one-minute interval receives one vote.':'Use elapsed unavailable seconds, including fractions.'}</p></div>`+
  pair(o.mode==='Events'?n('volume','Eligible events'):`<label>Window size<input disabled value="${num(o.days*(o.mode==='Good minutes'?1440:86400))} ${o.mode==='Good minutes'?'minutes':'seconds'}"></label>`,n('used',o.mode==='Events'?'Bad events':o.mode==='Good minutes'?'Bad minutes':'Downtime (seconds)'))+
@@ -649,7 +707,8 @@ function editor(){
  field('rationale','Why this target? Include any improvement plan.','area')+(state.sample||o.origin==='Example'?bt('blank','Start a new design','plus','primary'):'<div class="divider"><h3>Review notes</h3><p>Optional local snapshot. It records what you reviewed and grants no release permission.</p></div>'+pair(field('owners','Reviewer (optional)'),n('expiry','Review reminder (days)'))+'<div id="signoff"></div>'+bt('approve','Mark design as reviewed','check','primary'));
  if(tab==='Measurement')body=heading('Define the indicator','Count each eligible outcome once. Make the success condition observable.')+
  pair(field('name','Objective name'),field('kind','Indicator type',kinds))+field('mode','Accounting method',models)+
- field('good','Good outcome · numerator','area')+field('total','Eligible population · denominator','area')+field('source','Telemetry source')+field('proof',proofLabels[o.kind],'area')+field('exclude','Exclusions and retries','area')+field('gaps','Missing data and empty intervals','area')+
+ field('good','Good outcome · numerator','area')+field('total','Eligible population · denominator','area')+field('source','Telemetry source')+field('proof',proofLabels[o.kind],'area')+
+ '<details class="dataGuide"><summary>Examples by indicator type</summary><p><b>Availability:</b> successful eligible requests / all eligible requests.</p><p><b>Latency:</b> eligible requests satisfying the latency threshold / all eligible requests, with an explicit failure rule.</p><p><b>Correctness:</b> validated correct outcomes / eligible outcomes. Define the independent evidence.</p><p><b>Freshness:</b> eligible checks meeting a freshness threshold / all eligible checks.</p><p><b>Composite:</b> eligible outcomes satisfying the full joint condition / all eligible outcomes.</p></details>'+field('exclude','Exclusions and retries','area')+field('gaps','Missing data and empty intervals','area')+
  note('Each indicator type and accounting method keeps a separate draft. Editing the definition sets previous counts aside. Enter fresh measurements under Target.')+
  bt('remove','Remove this objective','','ghost');
  if(tab==='SLA')body=heading('Customer agreement','Optional. Compare only when the indicator, clock, scope and exclusions match.')+n('sla','External target (%) · leave blank for none')+field('contract','Scope, region, calendar, maintenance and measurement source','area')+field('alignment','Measurement basis · confirm after editing scope',align)+field('terms','Agreed remedy and escalation','area')+pair(n('fees','Eligible fees (currency units)'),n('credit','Illustrative credit (%)'))+'<div id="contractResult"></div>';
@@ -768,12 +827,13 @@ function show(title,html){
  $('title').textContent=title;$('content').innerHTML=html;
  if(!$('dialog').open)$('dialog').showModal();
  $('dialog').scrollTop=0;
+ $('title').focus?.();
 }
-function service(create){
- draft=create?{firstKind:'Availability',service:'',team:'',journey:'',deps:'',impact:''}:{...state};
+function service(create,keep=false){
+ if(!keep)draft=create?{firstKind:'Availability',service:'',team:'',journey:'',deps:'',impact:''}:{...state};
  show(create?'New service':'Service details',`<div class="fields space">${pair(field('service','Service name','text',draft),field('team','Owner','text',draft))}${field('journey','Critical user journey','text',draft)}${field('deps','Dependencies and fallback behaviour','area',draft)}${field('impact','Business impact of failure','area',draft)}
- ${create?field('firstKind','First objective',kinds,draft)+note('This replaces your local draft. Export a copy first if you need it.','warn'):''}
- ${bt(create?'create':'apply','Save service','','primary')}</div>`);
+ ${create?field('firstKind','First objective',kinds,draft)+note(state.sample?'You can use historical or illustrative measurements. Start without production access.':'One local draft is saved in this browser. Starting a new service replaces '+esc(state.service)+'. Export a copy first.','warn'):''}
+ <div class="line wrap">${create&&!state.sample?bt('backupDraft','Export existing JSON','download'):''}${bt('close','Cancel','','ghost')}${bt(create?'create':'apply',create?'Continue to SLI':'Save service','','primary')}</div></div>`);
 }
 function choose(){
  show('Add an objective','<p>'+(state.sample&&state.service==='Checkout API'?'Training templates use illustrative inputs.':'Choose an indicator. Each objective starts with blank measurements and no SLA.')+'</p>'+kinds.map((k,i)=>bt('add'+i,k+' · '+(i===5?'Start blank':esc(state.sample&&state.service==='Checkout API'?examples[i][1]:proofLabels[k])),'plus','choice')).join(''));
@@ -870,6 +930,9 @@ document.addEventListener('click',e=>{
  if(a==='home'){landing=true;draw();return}
  if(a==='resumeWork'){landing=false;draw();return}
  if(a==='homeLab'){openPractice(0,1);return}
+ if(a==='homeWorked'){openPractice(0,0);return}
+ if(a==='homeWalkthrough'){return show('Design your first SLO','<p>Begin with a real user journey, or use fictional representative data to practice. No production connection is required.</p><ol><li>Define service and customer outcome.</li><li>Choose good and eligible outcomes and a measurement source.</li><li>Enter a justified target, window and matching measurements.</li><li>Compare an optional SLA; explore alerts and policy.</li><li>Simulate a failure, review assumptions and export.</li></ol><p>Each step includes examples and the next action. You can skip optional sections and jump to any step.</p>'+bt('blank','Start guided design','arrow','primary')+bt('walkthroughExample','Explore worked Checkout','design','choice'))}
+ if(a==='walkthroughExample'){close();openPractice(0,0);return}
  const entryActions={homeLearn:'learn',homeMyths:'myths',homeQuiz:'quiz',homeDesign:'blank',homeGuide:'guide',homeGuideHeader:'guide',homeExamples:'examples',homeReturn:'returnDraft'};
  a=entryActions[a]||a;
  if(a.startsWith('step-')){
@@ -881,7 +944,7 @@ document.addEventListener('click',e=>{
 
  if(a==='close')return close();
  if(trainingAction(a)||pizzaAction(a))return;
- if(a==='validate')return show('Validate a saved design','<p>Import a Studio JSON file and open Design review. This replaces the local draft. Export first to keep a copy.</p>'+bt('validateFile','Choose JSON','folder','primary space'));
+ if(a==='validate')return show('Validate a saved design','<p>Import a Studio JSON file and open Design review. This replaces the local draft.</p>'+(!state.sample?bt('backupDraft','Export existing JSON','download','choice'):'')+bt('validateFile','Choose JSON and replace','folder','primary space'));
  if(a==='validateFile'){validateNext=true;return $('importer').click()}
  if(a==='confirmCounts'){
  const reason=requirements(state,o);
@@ -918,18 +981,22 @@ document.addEventListener('click',e=>{
  if(a==='service'||a==='blank')return service(a==='blank');
  if(a==='files')return project();
  if(a==='new')return state.items.length>=24?show('Project limit','<p>Export and start another project for more than 24 objectives.</p>'):choose();
- if(a==='import'){validateNext=false;return $('importer').click()}
+ if(a==='import'){validateNext=false;if(!state.sample)return show('Replace this draft?','<p>Importing JSON replaces '+esc(state.service)+'. Export the existing draft first if you need it.</p>'+bt('backupDraft','Export existing JSON','download','choice')+bt('chooseImport','Choose JSON and replace','folder','primary space')+bt('close','Cancel','','ghost'));return $('importer').click()}
+ if(a==='chooseImport'){validateNext=false;return $('importer').click()}
+ if(a==='backupDraft')return download('slo-studio-backup.json',JSON.stringify(state,null,2),'application/json');
+ if(a==='backToService')return service(true,true);
  if(a==='export'){
  report=markdown(state);return show('Export design',`<p>Markdown includes scenarios and archived reviews. JSON also includes inactive drafts. Check for private information before sharing.</p><pre>${esc(report)}</pre><div class="line wrap">${bt('md','Markdown','download','primary')+bt('json','Project JSON','download')}</div>`)
  }
  if(a==='md')return download('reliability-review.md',report,'text/markdown');
- if(a==='json')return download('slo-studio-v2.4.json',JSON.stringify(state,null,2),'application/json');
- if(a==='reset'||a==='remove')return show(a==='reset'?'Replace this draft?':'Remove this objective?',a==='remove'&&state.items.length===1?'<p>Add a second objective before removing this one.</p>':'<p>This cannot be undone. Export first to keep a copy.</p>'+bt(a==='reset'?'restore':'delete','Confirm','','primary space'));
+ if(a==='json')return download('slo-studio-v2.5.json',JSON.stringify(state,null,2),'application/json');
+ if(a==='reset'||a==='remove')return show(a==='reset'?'Replace this draft?':'Remove this objective?',a==='remove'&&state.items.length===1?'<p>Add a second objective before removing this one.</p>':'<p>This cannot be undone. Export first to keep a copy.</p>'+(!state.sample?bt('backupDraft','Export existing JSON','download','choice'):'')+bt(a==='reset'?'restore':'delete','Confirm','','primary space')+bt('close','Cancel','','ghost'));
  if(a==='restore'){landing=false;state=sample();index=page=0;tab='Target';close()}
  else if(a==='delete'){state.items.splice(index,1);index=0;close()}
- else if(a==='create'||a==='apply'){
+ else if(a==='create'||a==='replaceService'||a==='apply'){
  if(!draft.service.trim()){ $('content').querySelector('input').focus();return }
- if(a==='create'){landing=false;const {firstKind,...serviceData}=draft;state={...serviceData,version:2,sample:false,items:[cleanObjective(kinds.indexOf(firstKind))]};index=page=0;tab='Measurement'}
+ if(a==='create'&&!state.sample){return show('Replace existing draft?','<p>This replaces '+esc(state.service)+' with '+esc(draft.service)+'. Your saved measurements and review snapshots will be removed from the active draft.</p>'+bt('backupDraft','Export existing JSON','download','choice')+'<div class="line wrap">'+bt('backToService','Back to form')+bt('replaceService','Replace and continue','arrow','primary')+'</div>')}
+ if(a==='create'||a==='replaceService'){landing=false;const {firstKind,...serviceData}=draft;state={...serviceData,version:2,sample:false,items:[cleanObjective(kinds.indexOf(firstKind))]};index=page=0;tab='Measurement'}
  else {
  const changed=['team','service','journey','impact','deps'].filter(k=>draft[k]!==state[k]);
  if(changed.length)state.items.forEach(item=>{
@@ -998,6 +1065,7 @@ function budgetLesson(a,b){
 
 draw();
 
+
 // This lesson never writes to the designer's state or browser storage.
 function pizzaMetrics(late){
  if(!Number.isInteger(late)||late<0||late>100)throw RangeError('Use 0–100 late deliveries.');
@@ -1034,14 +1102,11 @@ function pizzaAction(action){
  if(action==='pizzaClose'||action==='pizzaCheckout'){
   $('pizza').close();
   if(action==='pizzaCheckout'){
-   if(landing){openPractice(0,1);return true}
-   if(state.sample&&state.service==='Checkout API'&&state.items[0].kind==='Availability'){
-    index=0;page=1;draw();
-   }else show('Try checkout training?', '<p>Explore the API example in a practice session. Your original draft is preserved.</p>'+bt('tryCheckout','Start checkout exercise','lab','choice'));
+   openPractice(0,0);return true
   }
   return true
  }
- if(action==='tryCheckout'){$('dialog').close();openPractice(0,1);return true}
+ if(action==='tryCheckout'){$('dialog').close();openPractice(0,0);return true}
  if(action==='checkoutReplace'){
   $('dialog').close();state=sample();index=0;page=1;tab='Target';draw();return true
  }
@@ -1052,4 +1117,6 @@ $('pizza').onclose=()=>{
  if($('pizza').classList.contains('zoom'))pizzaAction('pizzaZoom')
 };
 
+
 </script></body></html>
+

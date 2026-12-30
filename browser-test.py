@@ -1,8 +1,9 @@
 """Optional browser test. Run after building index.html."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
     for width in [1366, 390]:
         page = browser.new_page(viewport={'width':width,'height':900})
         errors = []
@@ -10,7 +11,10 @@ with sync_playwright() as pw:
         page.goto(Path('index.html').resolve().as_uri())
         def click(action):
             root = page.locator('dialog[open]') if page.locator('dialog[open]').count() else page
-            root.locator(f'[data-action="{action}"]').first.click(timeout=5000)
+            locator=root.locator(f'[data-action="{action}"]').first
+            if not locator.is_visible() and page.locator('.learningMenu').is_visible():
+                page.locator('.learningMenu summary').click()
+            locator.click(timeout=5000)
         def fits():
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         fits()
@@ -39,7 +43,7 @@ with sync_playwright() as pw:
         click('home')
         click('resumeWork')
         assert '75%' in page.locator('#right').inner_text()
-        assert page.locator('#designPath button').count() == 8
+        assert page.locator('#designPath .designSteps button').count() == 8
         click('step-Measurement')
         assert page.locator('[data-field="good"]').is_visible()
         click('step-Target')
@@ -57,10 +61,13 @@ with sync_playwright() as pw:
         click('pizzaReset')
         assert page.locator('#lateCount').input_value() == '3'
         click('pizzaCheckout')
+        assert '75%' in page.locator('#right').inner_text()
+        click('step-Incident')
         click('tail')
         assert '99.89%' in page.locator('#projection').inner_text()
         assert '-10%' in page.locator('#right').inner_text()
         fits()
+        click('returnDraft')
         click('page0')
         click('tabMeasurement')
         page.locator('[data-field="mode"]').select_option(label='Continuous time')
@@ -77,7 +84,7 @@ with sync_playwright() as pw:
         click('export')
         with page.expect_download() as d:
             click('json')
-        assert d.value.suggested_filename == 'slo-studio-v2.4.json'
+        assert d.value.suggested_filename == 'slo-studio-v2.5.json'
         click('close')
         click('files')
         with page.expect_file_chooser() as c:
@@ -169,3 +176,4 @@ with sync_playwright() as pw:
         print(f'PASS regression browser journey {width}px',flush=True)
         page.close()
     browser.close()
+

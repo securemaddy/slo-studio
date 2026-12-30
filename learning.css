@@ -39,3 +39,21 @@
 @media(max-width:1000px){.intent{padding:20px}.designSteps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){#home{padding-top:19px}.welcome{grid-template-columns:1fr;padding:25px;gap:18px}.welcomeNote{border-left:0;border-top:1px solid #d4cdec;padding:14px 0 0}.intentGrid{grid-template-columns:1fr;gap:12px}.intent{min-height:0;padding:20px}.intentActions{padding-top:5px}.intentActions>.primary{width:auto;min-width: min(100%,200px)}.resumePanel>div:first-child{flex-basis:100%}}
 @media(max-width:450px){.welcome{padding:20px}.welcome h1{font-size:30px}.welcomeCopy>p{font-size:14px}.intent h3{font-size:17px}.intentActions>.primary{width:100%}.designSteps button{flex-direction:column;text-align:center;justify-content:center;padding:6px 3px;gap:4px;min-height:58px}.designSteps b{font-size:11px}.designSteps span{height:19px;min-width:19px}.pathHead small{font-size:11px}#designPath{padding:10px}.homeLinks{gap:8px 12px}.head nav button{font-size:11px}.head nav button svg{display:none}}
+
+
+/* v2.5: progressive disclosure, contextual guidance and compact navigation. */
+.fieldHint{display:block;font-size:12px;line-height:1.45;font-weight:400;color:#505b73;margin:3px 0 0}
+.dataGuide{background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:#394260}
+.dataGuide summary,.learningMenu summary,#practiceBar summary{font-weight:650;cursor:pointer;color:#453ba4}
+.dataGuide p{margin:7px 0;line-height:1.5}
+#start{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#start .startMain{display:flex;flex-wrap:wrap}
+.learningMenu{max-width:70%;min-width:0}.learningMenu summary{font-size:13px;padding:8px}
+.learningMenu .line{padding:5px 0;display:flex;flex-wrap:wrap}
+#practiceBar{padding:8px 13px;margin-top:10px}#practiceBar>div{padding:8px 0 3px}
+.stepCoach{display:flex;align-items:center;justify-content:space-between;gap:13px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.stepCoach p{margin:4px 0;font-size:13px;line-height:1.4}.stepCoach .line{flex-shrink:0}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7363e6;outline-offset:2px}
+@media(max-width:600px){#start{flex-wrap:wrap;padding:10px 0}.learningMenu{max-width:100%;flex-basis:100%}.learningMenu .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .startMain button{white-space:normal}.stepCoach{align-items:flex-start;flex-direction:column;gap:5px}.stepCoach .line{width:100%;justify-content:flex-end}.stepCoach p{font-size:12px}.designSteps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 7px}.designSteps button{flex:0 0 78px;min-height:46px;scroll-snap-align:start}.designSteps button.current{flex-basis:88px}.pathHead{margin-bottom:6px}.dataGuide{padding:10px}.fieldHint{font-size:11.5px}}
+
+.mobileBudget{display:none}@media(max-width:600px){.mobileBudget{display:block;background:#f3f2ff;border:1px solid #ded9fc;color:#453ba4;padding:8px 10px;font-size:12px;font-weight:600;border-radius:8px;margin-top:5px}}

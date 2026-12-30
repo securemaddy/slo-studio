@@ -8,11 +8,13 @@ SLO Studio helps SREs, developers, platform engineers and service owners learn h
 
 When you open the application, Home offers **Learn reliability engineering**, **Design my SLO** and **Experiment with reliability**.
 
-- New to SRE? Start with Learn with pizza, then explore the worked examples and Quiz.
+- New to SRE? Start with Learn with pizza, then select Explore Checkout calculation to inspect the baseline error budget before simulating an incident. Take the quiz when ready.
 - Already have a service in mind? Select Design a service or resume your current draft.
 - Testing a scenario? Use Browse service examples or Try the incident lab. The latter opens a temporary Checkout API practice session without replacing your draft.
 
-In the workspace, follow the **Design path** from Service details to Define SLI, SLO & budget, SLA, Alerts, Policy, Simulate and Review. The highlighted step shows your current location. You can jump between steps, leave the SLA blank if it does not apply, and return to Home without clearing your work.
+In the workspace, follow the **Design path** from Service details to Define SLI, SLO & budget, SLA, Alerts, Policy, Simulate and Review. The highlighted step shows your current location. Previous and Next step controls describe what you should achieve. Field-level examples are hints, not measured values. You can jump between steps, leave the SLA blank if it does not apply, and return to Home without clearing your work.
+
+On Home, Guided walkthrough introduces the complete design sequence. The Target section explains observed, historical and illustrative inputs. Existing custom drafts can be backed up directly before confirming replacement.
 
 ## 1. Learn the four concepts
 
@@ -144,3 +146,4 @@ The browser keeps one local project draft when local storage is available. Expor
 - Take the five-question **Quiz** and review the explanation of each choice.
 
 The goal is to leave with a defensible SLI definition, a justified SLO, an understood error budget, candidate alerts and a proposed response policy for stakeholder discussion. Review the [SRE references and measurement assumptions](README.md#measurement-assumptions) before using the results in a production design.
+

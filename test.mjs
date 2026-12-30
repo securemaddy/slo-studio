@@ -99,7 +99,7 @@ check('budget(o).status','Breached');check('sliLabel(budget(o))','99.8999999999%
 function newService(){
  click('blank');
  for(const [k,v] of Object.entries({service:'Search API',team:'Discovery',journey:'Find a product',impact:'Lost conversions',deps:'Index with cached fallback'}))input(k,v);
- click('create');
+ click('create');if(run('state.service')!=='Search API'||nodes.dialog.open)click('replaceService');
 }
 function enterEvidence(){
  for(const [k,v] of Object.entries({target:'99.9',volume:'1000000',used:'100',history:'99.98,99.99',asOf:'2025-10-30',reference:'Search query #10'}))input(k,v);
@@ -209,15 +209,15 @@ click('late2');assert.match(nodes.pizzaResult.innerHTML,/Exactly at limit/);
 click('late5');assert.match(nodes.pizzaResult.innerHTML,/No credit is due/);
 click('late6');assert.match(nodes.pizzaResult.innerHTML,/Credit due/);
 click('pizzaReset');assert.equal(nodes.lateCount.value,'3');
-click('pizzaCheckout');assert.equal(nodes.dialog.open,true);click('close');
+click('pizzaCheckout');check('[practice.i,page]',[0,0]);click('returnDraft');
 assert.equal(run('JSON.stringify(state)'),before);
-click('restore');click('learn');click('pizzaCheckout');check('page',1);
+click('restore');click('learn');click('pizzaCheckout');check('page',0);click('returnDraft');
 console.log('Pizza illustration, 101 delivery cases, navigation and draft isolation passed');
 // Studio 2.4 lessons and draft isolation. Exercise the same buttons as the UI.
 const localDrafts=new Map();
 context.localStorage={setItem:(k,v)=>localDrafts.set(k,v),getItem:k=>localDrafts.get(k)};
 newService();input('name','My unpublished objective');click('tabPolicy');
-const home24=run('JSON.stringify([state,index,page,tab])'),stored24=localDrafts.get('slo-studio.v2.4');
+const home24=run('JSON.stringify([state,index,page,tab])'),stored24=localDrafts.get('slo-studio.v2.5');
 assert.ok(stored24.includes('My unpublished objective'));
 const lessonHas=text=>assert.ok(nodes.content.innerHTML.includes(text),'Missing lesson text '+text);
 click('examples');
@@ -248,9 +248,9 @@ for(const [i,cap,added] of [[0,1000,750],[1,50,42],[2,20,14],[3,30000,16200],[4,
  click('page2');click('examples');
 }
 click('close');click('files');click('import');lessonHas('Your original draft is safe');click('close');
-assert.ok(stored24===localDrafts.get('slo-studio.v2.4'));
+assert.ok(stored24===localDrafts.get('slo-studio.v2.5'));
 click('returnDraft');assert.ok(home24===run('JSON.stringify([state,index,page,tab])'));
-click('learn');click('pizzaCheckout');click('tryCheckout');check('[practice.i,page]',[0,1]);
+click('learn');click('pizzaCheckout');check('[practice.i,page]',[0,0]);
 click('returnDraft');assert.ok(home24===run('JSON.stringify([state,index,page,tab])'));
 click('myths');assert.equal(nodes.content.innerHTML.match(/<details class="myth"/g).length,6);
 click('quiz');lessonHas('Choose one answer');
@@ -292,7 +292,7 @@ assert.equal(nodes.studio.hidden,true);
 for (const action of ['homeLearn','homeDesign','homeExamples','homeLab','resumeWork','homeGuide','homeQuiz','homeMyths']) assert.ok(nodes.home.innerHTML.includes('data-action="'+action+'"'),action);
 assert.ok(run('JSON.stringify(state)')===savedHome);
 click('homeLearn');assert.ok(nodes.pizza.open);
-click('pizzaCheckout');check('[landing,page,practice.i]',[false,1,0]);
+click('pizzaCheckout');check('[landing,page,practice.i]',[false,0,0]);click('step-Incident');
 assert.equal(nodes.studio.hidden,false);
 click('tail');check('incident(o,budget(o)).after.remaining',-10);
 click('returnDraft');assert.equal(run('JSON.stringify(state)'),savedHome);
@@ -318,3 +318,15 @@ click('home');click('resumeWork');check('[landing,page]',[false,2]);
 click('step-Measurement');check('[page,tab]',[0,'Measurement']);
 assert.ok(nodes.designPath.innerHTML.includes('data-action="step-Service"'));
 console.log('Home paths, design navigation, incident practice, custom draft preservation passed');
+
+
+// v2.5: explicitly confirm replacing custom drafts; cancellation retains the original.
+click('home');click('homeDesign');input('service','Replacement API');click('create');
+check('state.service','Inventory API');lessonHas('Replace and continue');
+click('backToService');check('draft.service','Replacement API');click('close');
+check('state.service','Inventory API');
+click('homeDesign');input('service','Replacement API');click('create');click('replaceService');check('state.service','Replacement API');
+click('step-Target');assert.ok(nodes.workspace.innerHTML.includes('Which data should I use?'));
+click('home');click('homeWalkthrough');lessonHas('Start guided design');click('close');
+click('homeWorked');check('[practice.i,page]',[0,0]);click('returnDraft');check('state.service','Replacement API');
+console.log('2.5 guided journey, contextual evidence and safe draft replacement passed');

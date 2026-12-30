@@ -1,4 +1,4 @@
-# SLO Studio v2.4 · Learn, design and simulate
+# SLO Studio v2.5 · Guided reliability design, design and simulate
 
 [**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
@@ -15,7 +15,7 @@ Open the link in a modern browser. No installation, account or backend is requir
 The Home screen offers three starting points.
 
 - **Learn reliability engineering** — pizza analogy, common misconceptions and quiz.
-- **Design my SLO** — create a service and follow the clickable Design path from measurement through review.
+- **Design my SLO** — create a service and follow the clickable Design path with contextual examples and step-by-step guidance.
 - **Experiment with reliability** — six service examples and an isolated incident lab.
 
 For your first session, follow the [complete eight-step usage guide](USER-GUIDE.md), which includes a worked Checkout API incident. Select **How to use** in the workspace toolbar for the shorter guide. The top navigation lets you jump directly to Designer, Incident lab or Design review. Home preserves the current draft; the resume button returns to it.
@@ -23,7 +23,7 @@ For your first session, follow the [complete eight-step usage guide](USER-GUIDE.
 Quick start:
 
 1. Select **Learn with pizza** to understand the four reliability concepts.
-2. Select **Service examples** and choose Checkout API, Kubernetes, Kafka or another practice case.
+2. Select **Walk through Checkout** or **Service examples** and choose Checkout API, Kubernetes, Kafka or another practice case.
 3. Adjust the SLO target and select **Show calculation** to see the error budget arithmetic.
 4. Open **Incident lab** to explore the impact of an outage and different response times.
 5. Select **Design a service** to create your own objective, then export JSON or Markdown to retain your work.
@@ -36,7 +36,7 @@ Design several objectives for one service, compare an SLA, investigate incidents
 
 - **Learn with pizza** opens the original “Reliability by the slice” illustration and an interactive lesson. Select the illustration to enlarge it. Move the slider or try 2, 3, 5 and 6 late orders. The poster stays fixed at the original three late deliveries. The exercise recalculates the SLI, target status, remaining allowance and credit outcome without changing your project. The 95% promise and remedy are fictional. Exactly 95% meets the promise.
 - **Service examples → Checkout API** opens the technical example. From a different service, you can open checkout in a temporary practice session. Training measurements are labelled in the workspace and exports. Renaming a training service keeps it in training mode. Start your own design to save review snapshots.
-- **Design a service** starts a new local draft. Export your previous draft first. Choose a first indicator, enter the measurement definition, then set a target and rolling period. Counts, history, evidence and SLA start empty. Alert settings, policy text and incident parameters are editable planning defaults.
+- **Design a service** starts a new local draft. If a custom draft exists, use the direct JSON backup and explicitly confirm replacement. Choose a first indicator, enter the measurement definition, then set a target and rolling period. Counts, history, evidence and SLA start empty. Alert settings, policy text and incident parameters are editable planning defaults.
 - **Project → Validate JSON** opens a saved project in Design review. Imported measurements return to unconfirmed status. Older files may contain illustrative values. Check their origin before reuse. Prior review entries remain available as history.
 
 - **Show calculation** opens the arithmetic for the current objective. Change a value and reopen it to compare. In Incident lab the same button uses the projection whenever the scenario has sufficient data. Otherwise the card and calculation use the baseline.
@@ -76,7 +76,7 @@ Mark design as reviewed stores a local snapshot of the objective, service detail
 3. Select Checkout replay. Linear recovery over another 2.667 minutes adds approximately 100 more failures. The SLI falls to 99.89%, budget consumption reaches 110% and the comparable 99.8% example SLA holds.
 4. Reduce detection to one minute. Compare how much damage that avoids and whether it prevents a breach. Try a faster mitigation too.
 5. Open Design review. Inspect historical misses for Latency and sparse alert evidence for Correctness. In Designer → Alerts → Backtest minute counts, try the sample or paste your own counts.
-6. Export Markdown for discussion and JSON for editing. Project → Create new service replaces the one local draft. Export before replacing it. On file URLs, browser storage availability varies. Import Studio 2.x JSON. Reconfirm SLA alignment before comparing. V2.4 uses a separate local draft. When available on the same origin, it reads a v2.3 draft on first launch and leaves the older copy intact. Both exports include review history. JSON also includes inactive drafts. Inspect exports for sensitive details.
+6. Export Markdown for discussion and JSON for editing. Project → Create new service replaces the one local draft. Export before replacing it. On file URLs, browser storage availability varies. Import Studio 2.x JSON. Reconfirm SLA alignment before comparing. V2.5 uses a separate local draft. When available on the same origin, it reads a v2.4 or v2.3 draft on first launch and leaves the older copy intact. Both exports include review history. JSON also includes inactive drafts. Inspect exports for sensitive details.
 
 ## Review changes
 
@@ -112,3 +112,4 @@ To publish, unpack at repository root including the hidden .github directory. Co
 - [Google SRE Workbook — Canarying releases](https://sre.google/workbook/canarying-releases/)
 - [LinkedIn Engineering — Overload handling](https://www.linkedin.com/blog/engineering/infrastructure/hodor-overload-scenarios-and-the-evolution-of-their-detection-a)
 - [AWS — Service level objectives](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html)
+

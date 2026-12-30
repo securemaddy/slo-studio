@@ -1,6 +1,7 @@
 """First-time user and practitioner acceptance tests. Synthetic inputs only."""
 from pathlib import Path
 import json
+import os
 import re
 import traceback
 from playwright.sync_api import sync_playwright, expect
@@ -11,7 +12,10 @@ URL=Path("index.html").resolve().as_uri()
 failures=[]
 
 def action(page,key):
-    page.locator(f'[data-action="{key}"]:visible').first.click(timeout=5000)
+    locator=page.locator(f'[data-action="{key}"]:visible').first
+    if locator.count()==0 and page.locator('.learningMenu').is_visible():
+        page.locator('.learningMenu summary').click()
+    locator.click(timeout=5000)
 
 def fill(page,key,value):
     page.locator(f'[data-field="{key}"]:visible').fill(str(value))
@@ -44,7 +48,11 @@ def learner(page,width):
     expect(page.locator('#pizzaResult')).to_contain_text('Credit due')
     fit(page,'pizza')
     screenshot(page,'pizza-'+suffix)
-    action(page,'pizzaClose')
+    action(page,'pizzaCheckout')
+    expect(page.locator('#right')).to_contain_text('75%')
+    expect(page.locator('#designPath [aria-current=step]')).to_contain_text('SLO & budget')
+    action(page,'returnDraft')
+    action(page,'home')
     page.get_by_role("button",name="Browse service examples",exact=True).click()
     assert page.locator('#dialog .case').count()==6
     fit(page,'examples')
@@ -136,9 +144,31 @@ def practitioner(page,width):
     action(page,'step-Target')
     expect(page.locator('[data-field="used"]:visible')).to_have_value('250')
     fit(page,'resume')
+    action(page,'home')
+    action(page,'homeDesign')
+    fill(page,'service','Replacement API')
+    action(page,'create')
+    expect(page.locator('#dialog')).to_have_accessible_name('Replace existing draft?')
+    fit(page,'replace confirmation')
+    with page.expect_download() as backup:
+        action(page,'backupDraft')
+    assert json.loads(Path(backup.value.path()).read_text())['service']=='Inventory API'
+    action(page,'backToService')
+    expect(page.locator('[data-field=service]')).to_have_value('Replacement API')
+    action(page,'close')
+    expect(page.locator('#home')).to_contain_text('Inventory API')
+    action(page,'homeDesign')
+    fill(page,'service','Replacement API')
+    action(page,'create')
+    action(page,'replaceService')
+    expect(page.locator('#intro')).to_contain_text('Replacement API')
+    action(page,'step-Target')
+    expect(page.locator('.dataGuide')).to_contain_text('Illustrative')
+    expect(page.locator('[data-field=volume]')).to_have_value('')
+    fit(page,'replacement')
 
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
     for width in [1366,390,320]:
         for name,journey in [('learner',learner),('practitioner',practitioner)]:
             ctx=browser.new_context(viewport={'width':width,'height':900},accept_downloads=True)
@@ -170,3 +200,4 @@ with sync_playwright() as p:
     browser.close()
 if failures:
     raise AssertionError('User journeys failed: '+', '.join(failures))
+

@@ -34,14 +34,11 @@ function pizzaAction(action){
  if(action==='pizzaClose'||action==='pizzaCheckout'){
   $('pizza').close();
   if(action==='pizzaCheckout'){
-   if(landing){openPractice(0,1);return true}
-   if(state.sample&&state.service==='Checkout API'&&state.items[0].kind==='Availability'){
-    index=0;page=1;draw();
-   }else show('Try checkout training?', '<p>Explore the API example in a practice session. Your original draft is preserved.</p>'+bt('tryCheckout','Start checkout exercise','lab','choice'));
+   openPractice(0,0);return true
   }
   return true
  }
- if(action==='tryCheckout'){$('dialog').close();openPractice(0,1);return true}
+ if(action==='tryCheckout'){$('dialog').close();openPractice(0,0);return true}
  if(action==='checkoutReplace'){
   $('dialog').close();state=sample();index=0;page=1;tab='Target';draw();return true
  }
@@ -51,3 +48,4 @@ $('lateCount').oninput=e=>renderPizza(Number(e.target.value));
 $('pizza').onclose=()=>{
  if($('pizza').classList.contains('zoom'))pizzaAction('pizzaZoom')
 };
+

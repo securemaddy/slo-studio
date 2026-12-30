@@ -1,3 +1,13 @@
+# Studio 2.5 — Guided reliability design
+
+- Guided walkthrough, step-specific instructions and previous/next controls.
+- Contextual field examples and data selection guidance; no synthetic measurements prefilled in custom drafts.
+- Pizza leads to the Checkout baseline, then simulation.
+- Direct JSON backup, explicit custom-draft replacement confirmation and cancel/back navigation.
+- Collapsible resources and practice instructions, compact mobile step navigation, named dialog and keyboard focus styling.
+- Local v2.4 draft migration; unchanged accounting model and JSON schema.
+- Added user journey acceptance coverage.
+
 # Studio 2.4 — Guided entry update
 
 - Added an accessible Home screen with Learn, Design and Experiment starting points.
@@ -50,3 +60,4 @@ Independent AI review and local regression tests. This is a planning tool. No th
 | Checkout replay | Availability, Incident lab, Checkout replay | 850 additional failures, 99.89% SLI, −10% remaining and fast page estimate at minute 7 |
 
 The local Node suite includes simulated UI handlers and calculations. Browser tests in the repository require Playwright Chromium. No browser pass is claimed in this release.
+
