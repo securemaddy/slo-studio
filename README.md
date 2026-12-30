@@ -1,6 +1,6 @@
 # SLO Studio v2.6 · Guided API reliability design
 
-[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
+[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Wiki field guide**](https://github.com/securemaddy/slo-studio/wiki/SLO-Studio-Guide) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
 SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
 
