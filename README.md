@@ -1,4 +1,4 @@
-# SLO Studio v2.5 · Guided reliability design
+# SLO Studio v2.6 · Guided API reliability design
 
 [**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
@@ -26,7 +26,7 @@ Open the link in a modern browser. No installation, account or backend is requir
 The Home screen offers three starting points.
 
 - **Learn reliability engineering** — pizza analogy, common misconceptions and quiz.
-- **Design my SLO** — create a service and follow the clickable Design path with contextual examples and step-by-step guidance.
+- **Design my SLO** — start the five-step API assistant, or open the advanced designer for any supported service type.
 - **Experiment with reliability** — six service examples and an isolated incident lab.
 
 For your first session, follow the [complete eight-step usage guide](USER-GUIDE.md), which includes a worked Checkout API incident. Select **How to use** in the workspace toolbar for the shorter guide. The top navigation lets you jump directly to Designer, Incident lab or Design review. Home preserves the current draft; the resume button returns to it.
@@ -42,6 +42,16 @@ Quick start:
 Studio uses hypothetical or manually supplied measurements for education, planning and discussion. It does not connect to production telemetry or control deployments.
 
 Design several objectives for one service, compare an SLA, investigate incidents and export a review for the owning team. Everything runs client-side. Open index.html or use a static web server. No runtime dependencies or analytics.
+
+## New: guided API service design
+
+1. Choose **Guide me through my first SLO** and describe your service and user journey.
+2. Define the eligible attempts, successful outcomes and failures. For latency, set a threshold and boundary.
+3. Choose a telemetry source or mark it as not instrumented. Describe verification, exclusions and missing-data handling.
+4. Choose no measurements, fictional counts or observed counts. Observed calculations require a completed UTC window and explicitly complete coverage. Explore candidate targets; none is automatically recommended.
+5. Review the measurement plan and open it in the advanced designer. Continue with alerting, policy, incident simulation and export.
+
+No-data proposals intentionally have no calculated SLI or error budget. Other service types still use the advanced designer and existing practice examples. Self-reviewed drafts are not production approval. Existing local v2.5 drafts migrate; reconfirm observed evidence with the new coverage checks.
 
 ## Start here
 

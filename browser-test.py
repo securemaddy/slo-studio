@@ -84,7 +84,7 @@ with sync_playwright() as pw:
         click('export')
         with page.expect_download() as d:
             click('json')
-        assert d.value.suggested_filename == 'slo-studio-v2.5.json'
+        assert d.value.suggested_filename == 'slo-studio-v2.6.json'
         click('close')
         click('files')
         with page.expect_file_chooser() as c:
@@ -117,12 +117,14 @@ with sync_playwright() as pw:
         click('tabTarget')
         for k in ['volume','used','history','target']:
             assert page.locator(f'[data-field="{k}"]').input_value()==''
+        page.locator('[data-field=evidenceMode]').select_option(label='Observed')
         for k,v in {'target':'99','volume':'1000000','used':'100','asOf':'2020-01-01','reference':'Query A','owners':'Discovery','rationale':'Product search speed'}.items():
             fill(k,v)
         assert 'Historical analysis' in page.locator('#datePanel').inner_text()
+        page.locator('[data-field=coverage]').select_option(label='Complete')
         click('confirmCounts')
         click('approve')
-        assert 'Reviewed' in page.locator('#signoff').inner_text()
+        assert 'Self-reviewed draft' in page.locator('#signoff').inner_text()
         click('tabPolicy')
         assert 'Simulated policy outcome' in page.locator('#decision').inner_text()
         click('tabMeasurement')

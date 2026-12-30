@@ -1,3 +1,12 @@
+# Studio 2.6 — Guided API design
+
+- Five-step API assistant for first-time service owners, with a reusable measurement specification.
+- Explicit no-measurements, illustrative and observed evidence paths; no-data designs remain uncalculated.
+- Observed calculations require complete telemetry coverage and a completed UTC day. Evidence confirmation stays manual.
+- Show candidate target comparisons without recommending a production target. Label recorded reviews as self-reviewed drafts.
+- Migrate previous local drafts; reconfirm historical observed evidence under the new coverage rules.
+- Advanced designer, six practice cases and existing JSON schema remain available.
+
 # Studio 2.5 — Guided reliability design
 
 Community update: creator attribution, contributor links, contribution guidelines, code of conduct and governance. Calculation behavior and draft storage are unchanged.

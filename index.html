@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLO Studio 2.5 · Reliability workspace</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLO Studio 2.6 · Reliability workspace</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#192036;font:14px/1.55 Inter,"Segoe UI",Arial,sans-serif;--ink:#1c223c;--brand:#5848df;--muted:#626d86;--line:#dfe3ed;--mint:#67e4cb;font-variant-numeric:tabular-nums}
 header{background:white;border-bottom:1px solid var(--line)}main,.head{width:min(1190px,93%);margin:auto}.head,.row,.line,button,h2,nav,.logo,.tag{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.head{height:72px;gap:38px}.logo{font-size:21px;letter-spacing:-.9px;font-weight:750;white-space:nowrap}.logo svg{width:34px;height:34px}svg{width:18px;height:18px;flex:none;vertical-align:middle}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d6dbe7;background:white;padding:10px 12px;border-radius:9px;min-width:0}button{cursor:pointer;justify-content:center;font-weight:600;font-size:13px;padding:10px 15px;line-height:1.45;gap:7px;transition:background .15s}button:hover{background:#f2f1ff;border-color:#aca8e8}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #bcb7ff;outline-offset:1px}.primary{background:var(--brand);border-color:var(--brand);color:white}.primary:hover{background:#4032ba}.ghost,nav button,.link{border:none;background:none;color:var(--muted);padding:8px}.link,a{color:var(--brand)}nav{height:100%;gap:20px}nav button{padding:0 4px;height:100%;border-radius:0;white-space:nowrap}nav button.on{color:var(--brand);box-shadow:inset 0 -3px var(--brand)}.right{margin-left:auto}.badge,.tag{border-radius:6px;background:#edebff;color:#5243c9;font-size:12px;font-weight:600;padding:4px 9px;white-space:nowrap}.badge{padding:1px 6px}.intro{padding:29px 0 21px}.intro button.ghost{padding:6px}h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.35;letter-spacing:-1.1px}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:15px}p,small,.sub,footer{color:var(--muted)}p{font-size:13px;margin-top:6px}small,.sub,footer{font-size:12px}b,strong{font-weight:650}.intro p{margin-top:4px;font-size:14px}
@@ -87,13 +87,31 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,t
 @media(max-width:600px){#start{flex-wrap:wrap;padding:10px 0}.learningMenu{max-width:100%;flex-basis:100%}.learningMenu .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .startMain button{white-space:normal}.stepCoach{align-items:flex-start;flex-direction:column;gap:5px}.stepCoach .line{width:100%;justify-content:flex-end}.stepCoach p{font-size:12px}.designSteps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 7px}.designSteps button{flex:0 0 78px;min-height:46px;scroll-snap-align:start}.designSteps button.current{flex-basis:88px}.pathHead{margin-bottom:6px}.dataGuide{padding:10px}.fieldHint{font-size:11.5px}}
 
 .mobileBudget{display:none}@media(max-width:600px){.mobileBudget{display:block;background:#f3f2ff;border:1px solid #ded9fc;color:#453ba4;padding:8px 10px;font-size:12px;font-weight:600;border-radius:8px;margin-top:5px}}
+/* v2.6 guided modal: single task per step, clear selected evidence mode. */
+.wizard{min-width:0}
+.wizardProgress{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.wizardProgress span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eef0f7;color:#536078;font-weight:700;font-size:13px}
+.wizardProgress .on{background:#5d49e1;color:#fff}
+.wizardProgress .done{background:#e0f3ed;color:#19734d}
+.wizardProgress small{margin-left:auto;color:#526078}
+.wizard h2{margin:6px 0}
+.wizardHint{margin:-9px 0 0;font-size:12px;color:#526078}
+.wizardChoices{display:grid;gap:8px}
+.wizardChoice{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;padding:12px;gap:4px;border-radius:9px;border:1px solid #d8deee;background:white}
+.wizardChoice span{color:#58647c;font-size:12px;font-weight:400}
+.wizardChoice.on{background:#f0edff;border-color:#6d59ef}
+.wizardResult{background:#f6f7fb;border:1px solid #e1e5ef;border-radius:11px;padding:14px;overflow-wrap:anywhere}
+.wizardResult p{margin:8px 0}
+.wizardError{color:#b42318;font-weight:600;min-height:1em}
+.wizardNav{justify-content:flex-end;padding-top:8px}
+@media(max-width:500px){.wizardProgress small{margin-left:0}.wizardNav{flex-wrap:wrap}.wizard .pair{display:grid;grid-template-columns:minmax(0,1fr)}}
 
 </style></head>
 <body><header><div class="head">
 <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5848df"/><path d="M5 19h7l4-10 5 18 4-10h6" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.6"/></svg>SLO Studio</div>
 <nav id="pages" aria-label="Workspace"></nav><div class="right line" id="actions"></div></div></header>
 <main><div id="home"></div><div id="studio" hidden><div id="start" class="space"></div><div id="exercise"></div><div id="intro"></div><div id="designPath"></div><div id="cards" class="cards"></div><div id="workspace"></div></div>
-<footer class="row" style="flex-wrap:wrap;gap:8px"><div><span>V2.5 · An open-source initiative for the SRE community.</span><div>Created by <a href="https://github.com/securemaddy">Mathavan Sundharamoorthy</a> · <a href="https://github.com/securemaddy/slo-studio/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/securemaddy/slo-studio/graphs/contributors">Contributors</a> · <a href="https://github.com/securemaddy/slo-studio/blob/main/LICENSE">MIT License</a></div></div><span id="saved"></span></footer></main>
+<footer class="row" style="flex-wrap:wrap;gap:8px"><div><span>V2.6 · An open-source initiative for the SRE community.</span><div>Created by <a href="https://github.com/securemaddy">Mathavan Sundharamoorthy</a> · <a href="https://github.com/securemaddy/slo-studio/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/securemaddy/slo-studio/graphs/contributors">Contributors</a> · <a href="https://github.com/securemaddy/slo-studio/blob/main/LICENSE">MIT License</a></div></div><span id="saved"></span></footer></main>
 <dialog id="dialog" aria-labelledby="title"><div class="row"><h2 id="title" tabindex="-1"></h2><button class="ghost" data-action="close" aria-label="Close">✕</button></div><div id="content"></div></dialog>
 <input type="file" id="importer" accept=".json" hidden>
 <dialog id="pizza" aria-labelledby="pizzaTitle">
@@ -122,6 +140,8 @@ button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,t
 'use strict';
 // Model. Event and minute compliance uses integer arithmetic in 1/100000 percent.
 const models=['Events','Good minutes','Continuous time'];
+const evidenceModes=['Unspecified','Illustrative','Observed','Unavailable'];
+const coverageModes=['Not assessed','Complete','Incomplete'];
 const kinds=['Availability','Latency','Correctness','Freshness','Composite','Custom'];
 const examples=[
  ['Availability','Successful responses, including valid business declines','All valid checkout calls, including timeouts and overload rejections','Edge request log joined to application outcome','Exclude malformed and test calls. Count each request once.','99.9','1000000','250','99.94, 99.91, 99.97','99.8'],
@@ -133,7 +153,7 @@ const examples=[
 ];
 function make(i=0){
  const [name,good,total,source,exclude,target,volume,used,history,sla]=examples[i];
- return {origin:'Example',asOf:'',reference:'',confirmed:'',bound:'',previous:'',proof:proofs[i],owners:'',reviewed:'',revision:'1',signedRevision:'',expiry:'90',minSample:'10',sparsePolicy:'Request review',name,kind:kinds[i],mode:models[0],days:'30',good,total,source,exclude,target,volume,used,history,sla,
+ return {evidenceMode:'Illustrative',coverage:'Not assessed',origin:'Example',asOf:'',reference:'',confirmed:'',bound:'',previous:'',proof:proofs[i],owners:'',reviewed:'',revision:'1',signedRevision:'',expiry:'90',minSample:'10',sparsePolicy:'Request review',name,kind:kinds[i],mode:models[0],days:'30',good,total,source,exclude,target,volume,used,history,sla,
  gaps:i===5?'':'Check coverage against independent counts. Mark gaps unknown and alert the owner.',
  rationale:i<3?'Protect checkout completion during peak traffic.':'',approval:'Pending',alignment:sla?'Same scope and window':pending,
  terms:sla?'Review service credits for affected merchants.':'',contract:'',fees:'',credit:'',
@@ -152,7 +172,14 @@ function duration(sec){
  const sign=sec<0?'−':'',s=Math.abs(sec);
  return sign+[Math.floor(s/3600)+'h',Math.floor(s%3600/60)+'m',num(s%60,7)+'s'].filter(x=>!/^0[hms]$/.test(x)).join(' ')||'0s'
 }
+function completeWindow(a,now=Date.now()){
+ const end=Date.parse(a.asOf+'T00:00:00Z'),today=Math.floor(now/86400000)*86400000;
+ return /^\d{4}-\d{2}-\d{2}$/.test(a.asOf)&&Number.isFinite(end)&&end<today&&end>=Date.parse('0001-04-01T00:00:00Z')&&new Date(end).toISOString().slice(0,10)===a.asOf;
+}
 function budget(o){
+ if(o.evidenceMode==='Unavailable')return {error:'No measurements yet. Define the SLI and collect data, or explicitly choose illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&o.source?.startsWith('Not instrumented yet'))return {error:'No measurement source has been instrumented. Use an instrumentation plan or illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&(o.coverage!=='Complete'||!completeWindow(o)))return {error:'Observed full-window SLI requires a completed UTC window and complete telemetry coverage. Unknown data cannot be assumed healthy. Use illustrative mode for practice.'};
  const event=o.mode===models[0],minute=o.mode===models[1],time=o.mode===models[2];
  const n=event?+o.volume:o.days*(minute?1440:86400);
  if(!targetOK(o.target)||!daysList.includes(o.days)||!models.includes(o.mode))return {error:'Enter an SLO above 0 and below 100 with up to five decimals.'};
@@ -213,7 +240,9 @@ function review(s,o){
  const add=(tab,msg,level='Review')=>issues.push({tab,msg,level});
  const d=dateAdvice(s,o);
  if(d.band>0||d.age===0||d.label==='Check date')add('Target',d.label+' · '+d.tip);
- if(!s.sample&&!isConfirmed(s,o))add('Target','These inputs are hypothetical or unconfirmed. For observed data, record the window, source and counts.');
+ if(!s.sample&&!isConfirmed(s,o))add('Target','These inputs are hypothetical, unavailable or unconfirmed. For observed data, select Observed, check coverage and record a completed window, source and counts.');
+ if(o.evidenceMode==='Observed'&&o.source?.startsWith('Not instrumented yet'))return {error:'No measurement source has been instrumented. Use an instrumentation plan or illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&(o.coverage!=='Complete'||!completeWindow(o)))add('Target','Observed evidence is incomplete or the window is not complete. Do not treat unknown outcomes as good.','Fix');
  if(![s.team,s.service,s.journey,s.impact,s.deps].every(t=>t.trim()))add('Service','Document the owner, journey, business impact and dependencies.','Fix');
  if(![o.name,o.good,o.total,o.source,o.exclude,o.gaps].every(t=>t.trim()))add('Measurement','Complete the measurement definition, including exclusions and missing data.','Fix');
  const issue=evidenceIssue(o);
@@ -290,7 +319,7 @@ const proofs=['Count gateway timeouts, rejected overload and server failures.',
 'Compare event watermark with scheduled time. Maximum age 15 minutes.',
 'Join checkout ID to confirmed payment and verify elapsed time ≤ 5 s.',''];
 const scopeFields=['kind','mode','days','name','good','total','source','exclude','gaps','proof','contract','sla'];
-const designFields=['reference','asOf',...scopeFields,'alignment','target','rationale','history','terms','credit','fees','fast','slow','ticket','warn','caution','stop','resume','sparsePolicy','minSample','owners','expiry'];
+const designFields=['evidenceMode','coverage','reference','asOf',...scopeFields,'alignment','target','rationale','history','terms','credit','fees','fast','slow','ticket','warn','caution','stop','resume','sparsePolicy','minSample','owners','expiry'];
 function invalidate(a,scope){
  if(a.approval==='Reviewed')a.revision=String(+a.revision+1);
  a.approval='Pending';
@@ -328,27 +357,29 @@ const definitionKeys=['kind','mode','days','good','total','source','exclude','ga
 const observationKeys=['volume','used','history','asOf','reference'];
 function cleanObjective(i=5){
  const a=make(5);
- return {...a,name:i===5?'':kinds[i],kind:kinds[i],volume:'',used:'',origin:'Manual',target:'',alignment:pending}
+ return {...a,name:i===5?'':kinds[i],kind:kinds[i],volume:'',used:'',origin:'Manual',evidenceMode:'Unspecified',coverage:'Not assessed',target:'',alignment:pending}
 }
 function evidenceKey(s,a){
- return JSON.stringify([s.service,s.journey,...definitionKeys.map(k=>a[k]),...observationKeys.map(k=>a[k])])
+ return JSON.stringify([s.service,s.journey,a.evidenceMode,a.coverage,...definitionKeys.map(k=>a[k]),...observationKeys.map(k=>a[k])])
 }
 function isConfirmed(s,a){
- return !s.sample&&a.origin!=='Example'&&!!a.confirmed&&a.bound===evidenceKey(s,a)
+ return !s.sample&&a.origin!=='Example'&&a.evidenceMode==='Observed'&&a.coverage==='Complete'&&completeWindow(a)&&!!a.confirmed&&a.bound===evidenceKey(s,a)
 }
 function evidenceLabel(s,a){
  if(s.sample||a.origin==='Example')return 'Example · illustrative only';
- return a.origin+(isConfirmed(s,a)?' · confirmed by user':' · unconfirmed')
+ return (a.evidenceMode==='Unavailable'?'No measurements':a.evidenceMode==='Illustrative'?'Illustrative scenario':a.evidenceMode==='Observed'?'Observed inputs':'Unspecified scenario')+(isConfirmed(s,a)?' · self-confirmed':' · unconfirmed')
 }
 function requirements(s,a){
  if(s.sample||a.origin==='Example')return 'Examples are for training. Start a design to record your own measurements.';
+ if(a.evidenceMode!=='Observed'||a.coverage!=='Complete')return 'Select Observed data and explicitly confirm complete telemetry coverage. Do not confirm illustrative or unknown counts.';
+ if(!completeWindow(a))return 'Choose a completed UTC day before today. Partial days and future dates cannot be confirmed.';
  if(!s.service.trim()||!s.journey.trim())return 'Enter a service and critical user journey.';
  if(![a.good,a.total,a.source,a.proof,a.exclude,a.gaps].every(x=>x.trim())||evidenceIssue(a))return 'Finish the measurement definition and verification rule first.';
  if(budget(a).error)return budget(a).error;
  if(!priorResults(a))return 'Correct the historical percentages.';
  if(!a.reference.trim())return 'Enter a source reference for these counts, such as a dashboard or query name.';
  const date=new Date(a.asOf+'T00:00:00Z');
- if(dateAdvice(s,a).label==='Check date'||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==a.asOf||+date>Date.now())return 'Choose a valid UTC window end date no later than today.';
+ if(dateAdvice(s,a).label==='Check date'||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==a.asOf||!completeWindow(a))return 'Choose a completed UTC window end date before today.';
  return ''
 }
 function archiveEvidence(s,a){
@@ -358,7 +389,7 @@ function archiveEvidence(s,a){
  a.previous=view.join(' · ');
  }
  for(const k of observationKeys)a[k]='';
- a.confirmed='';a.bound='';
+ a.confirmed='';a.bound='';a.coverage='Not assessed';
 }
 
 // A selected date is the last included UTC calendar day. Thresholds are teaching defaults.
@@ -386,7 +417,7 @@ function dateText(s,a,now=Date.now()){
  return d.label+(d.period?' · '+d.period+' · '+d.age+' days old':'')+'. '+d.tip
 }
 function snapshot(s,a){
- const fields=['name','kind','mode','days','target','good','total','source','exclude','gaps','proof','volume','used','history','asOf','reference','origin','rationale','sla','alignment','contract','terms','fees','credit','fast','slow','ticket','minSample','warn','caution','sparsePolicy','stop','resume','expiry'];
+ const fields=['evidenceMode','coverage','name','kind','mode','days','target','good','total','source','exclude','gaps','proof','volume','used','history','asOf','reference','origin','rationale','sla','alignment','contract','terms','fees','credit','fast','slow','ticket','minSample','warn','caution','sparsePolicy','stop','resume','expiry'];
  return JSON.stringify({service:s.service,team:s.team,journey:s.journey,deps:s.deps,impact:s.impact,example:s.sample,windowAtReview:dateText(s,a),bands:s.bands||bandsDefault,...Object.fromEntries(fields.map(k=>[k,a[k]]))},null,2)
 }
 
@@ -540,6 +571,110 @@ function trainingAction(a){
  return false
 }
 
+// Deterministic guided API SLO draft. Never contacts a telemetry provider.
+const apiConcerns=['Successful service responses','Fast responses','Correct business outcomes','Correct and fast outcomes'];
+const apiSources=['Not instrumented yet','Application or gateway logs','Prometheus / OpenTelemetry','APM / CloudWatch / Datadog','Independent business records or probes','Other source'];
+const wizardTitles=['Describe your API','What matters to users?','Plan how to measure it','Explore a target','Review your draft'];
+const wizardNotes=['Start with your service and the task a user needs to accomplish.','Choose one measurable outcome. You can add more objectives later.','Choose a measurement boundary and identify the evidence you need.','Choose your evidence type before experimenting with target percentages.','Review the suggestion and open the advanced designer when ready.'];
+function newWizard(){
+ return {service:'',team:'',journey:'',deps:'',impact:'',concern:apiConcerns[0],eligible:'',success:'',failures:'',limit:'',measurement:apiSources[0],location:'',verification:'',exclude:'',gaps:'',dataMode:'Unavailable',coverage:'Not assessed',volume:'',used:'',days:'28',asOf:'',reference:'',history:'',target:'',rationale:''};
+}
+function wizardObjective(w){
+ const kind=['Availability','Latency','Correctness','Composite'][apiConcerns.indexOf(w.concern)]||'Custom',a=cleanObjective(kinds.indexOf(kind));
+ const timing=kind==='Latency'||kind==='Composite';
+ a.name=w.service.trim()+' · '+kind;
+ a.good='Eligible attempts that '+w.success.trim()+(timing?' within '+w.limit.trim()+' ms':'')+'.';
+ a.total=w.eligible.trim();
+ a.source=w.measurement+(w.location.trim()?' · '+w.location.trim():'');
+ a.proof=(w.verification.trim()||'Define and verify the observable success condition before adoption.')+' Failure rule: '+w.failures.trim()+(timing?' · Boundary: end-to-end elapsed '+w.limit.trim()+' ms.':'');
+ a.exclude=w.exclude.trim()||'Define invalid/test attempts and retry deduplication before adoption.';
+ a.gaps=w.gaps.trim()||'Compare with independent eligible counts; incomplete or unknown telemetry must not be considered healthy.';
+ a.evidenceMode=w.dataMode;a.coverage=w.dataMode==='Observed'?w.coverage:'Not assessed';a.days=w.days;a.target=w.target.trim();a.rationale=w.rationale.trim();
+ if(w.dataMode!=='Unavailable'){a.volume=w.volume.trim();a.used=w.used.trim();a.history=w.history.trim()}
+ if(w.dataMode==='Observed'){a.asOf=w.asOf;a.reference=w.reference.trim()}
+ return a
+}
+function wizardPilot(w){
+ return {version:2,sample:false,service:w.service.trim(),team:w.team.trim(),journey:w.journey.trim(),deps:w.deps.trim(),impact:w.impact.trim(),items:[wizardObjective(w)]}
+}
+function wizardControl(k,label,type='text',hint=''){
+ return field(k,label,type,wizard)+(hint?'<p class="wizardHint">'+esc(hint)+'</p>':'')
+}
+function wizardError(message){
+ const el=$('wizardError');if(el)el.textContent=message;
+}
+function wizardPage(){
+ draft=wizard;
+ const w=wizard, f=wizardControl;
+ let body='';
+ if(wizardStep===0)body=pair(f('service','Service name'),f('team','Owning team (recommended)'))+f('journey','What is the user trying to do?','area','Example: a shopper checks whether an item is in stock.')+f('impact','What happens when users cannot do this?','area')+f('deps','Important dependencies or fallback (optional)','area');
+ if(wizardStep===1)body=f('concern','Which outcome matters most?',apiConcerns)+f('eligible','Which attempts should count?','area','Example: all valid inventory lookups at the edge, including timeouts and overload rejections.')+f('success','How do you recognize a successful attempt?','area','Example: return accurate stock status, including correctly reported out-of-stock results.')+f('failures','What should count as a bad attempt?','area','Example: timeouts, overload rejects, server failures or wrong stock status. Do not count missing responses as success.')+f('limit','Time limit in milliseconds (required for fast outcomes)','n','For latency, define the timing boundary from a user-relevant starting point to completion.');
+ if(wizardStep===2)body=f('measurement','Where can you observe the outcome?',apiSources)+f('location','Boundary or data location','area','Example: ingress access logs plus application outcome, or client-to-server request tracing.')+f('verification','How will you check success and count every eligible attempt once?','area','For correctness, use an independent source of truth, such as a ledger or reconciliation check.')+f('exclude','Which requests are excluded? How are retries counted?','area')+f('gaps','How will you detect missing telemetry?','area')+note('Measurement plan: aggregate total and bad outcomes using the same scope and completed window. Confirm coverage against an independent count. Keep synthetic probes separate from real-user requests.','');
+ if(wizardStep===3){
+ body='<div class="wizardChoices">'+[['Unavailable','No measurements yet','Create an instrumentation plan without inventing counts.'],['Illustrative','Use fictional counts','Experiment with explicit example data.'],['Observed','I have historical counts','Use complete UTC windows and matching telemetry.']].map(([k,label,desc])=>'<button type="button" data-action="wizard-data-'+k+'" class="wizardChoice '+(w.dataMode===k?'on':'')+'" aria-pressed="'+(w.dataMode===k)+'"><b>'+label+'</b><span>'+desc+'</span></button>').join('')+'</div>';
+ body+=pair(f('days','Rolling window (days)',daysList),f('target','Candidate target % (optional)','n','Choose a candidate only. A strict target needs user and team agreement.'));
+ if(w.dataMode!=='Unavailable'){
+ body+=(w.dataMode==='Illustrative'?bt('wizard-example','Load fictional 100,000 attempts / 100 bad','design','ghost'):'')+pair(f('volume','Total eligible attempts','n'),f('used','Bad attempts','n'))+f('history','Prior comparable SLI percentages (optional)','text');
+ if(w.dataMode==='Observed')body+=f('coverage','Telemetry coverage',coverageModes)+f('asOf','Last included completed UTC day','date')+f('reference','Dashboard or query reference','text')+note('Observed calculations require explicitly complete telemetry and a completed UTC day. Missing or uncertain coverage is not healthy. Confirmation remains manual in the designer.','warn');
+ }
+ body+=f('rationale','Why would this target fit customer needs? (optional)','area')+note('You may leave the target and data blank. The proposal stays unconfirmed; no production SLO is selected automatically.');
+ }
+ if(wizardStep===4){
+ const a=wizardObjective(w),b=budget(a);
+ body='<div class="wizardResult"><h3>'+esc(a.name)+'</h3><p><b>SLI specification (what)</b><br>'+esc(a.good)+'</p><p><b>Eligible population</b><br>'+esc(a.total)+'</p><p><b>Implementation (how)</b><br>'+esc(a.source)+'<br>'+esc(a.proof)+'</p><p><b>Evidence mode</b> · '+esc(a.evidenceMode)+' · '+esc(a.coverage)+'</p><p><b>Candidate target</b> · '+(targetOK(a.target)?esc(a.target)+'% over '+esc(a.days)+' rolling days':'Not chosen')+'</p></div>';
+ if(!b.error)body+=note('Scenario SLI '+sliLabel(b)+' · '+b.show(b.cap)+' bad events allowed · '+signedPct(b.remaining)+' budget remaining. '+b.status+'. No production readiness evaluated.','ok');
+ else body+=note(esc(b.error)+' You can save a measurement plan without calculating an SLO.','warn');
+ if(w.dataMode!=='Unavailable'){
+ const rows=['99','99.9','99.95','99.99'].map(t=>{const q=budget({...a,target:t});return [t+'%',q.error?'—':q.show(q.cap),q.error?'Not evaluable':q.status]});
+ body+='<h3>Compare candidate targets</h3>'+table(['Target','Bad events allowed','Scenario result'],rows)+'<p>Comparison uses your selected data. It does not recommend a target. Check customer needs, feasibility and historical variation.</p>';
+ }
+ body+='<h3>Before production adoption</h3><ul><li>Instrument the agreed success and eligible outcomes with the same scope and retry rule.</li><li>Verify complete telemetry coverage and comparable windows.</li><li>Check customer expectations, existing commitments and historical feasibility.</li><li>Agree the target, alert ownership and budget policy with stakeholders.</li></ul>';
+ if(w.dataMode==='Unavailable')body+=note('No data yet: use this draft to implement the measurement plan. The designer will not show a healthy SLI or budget until you enter a valid scenario or observed data.');
+ body+=note('The design and any numeric results are draft proposals. This tool cannot verify telemetry, approve production changes or determine contractual compliance.');
+ }
+ const nav='<div class="line wrap wizardNav">'+bt('close','Cancel','','ghost')+(wizardStep>0?bt('wizard-back','Back','','ghost'):'')+(wizardStep<4?bt('wizard-next','Continue','arrow','primary'):bt('wizard-open','Open draft in designer','arrow','primary'))+'</div>';
+ show('Guide me through my first SLO','<div class="wizard"><div class="wizardProgress" aria-label="Step '+(wizardStep+1)+' of 5">'+wizardTitles.map((t,i)=>'<span class="'+(i===wizardStep?'on':i<wizardStep?'done':'')+'" '+(i===wizardStep?'aria-current="step"':'')+'>'+ (i+1) +'</span>').join('')+'<small>Step '+(wizardStep+1)+' of 5</small></div><h2>'+wizardTitles[wizardStep]+'</h2><p>'+wizardNotes[wizardStep]+'</p><div class="fields space">'+body+'</div><p id="wizardError" class="wizardError" role="alert"></p>'+nav+'</div>')
+}
+function wizardAction(action){
+ if(action==='homeAssistant'){
+ if(practice){show('Return to your saved draft first','<p>Return from practice before starting a new proposal. Your current draft will not be changed.</p>'+bt('close','Cancel','','ghost')+bt('wizard-leave','Return to draft','arrow','primary'));return true}
+ wizard=newWizard();wizardStep=0;wizardPage();return true
+ }
+ if(action==='wizard-leave'){$('dialog').close();leavePractice();return true}
+ if(!action.startsWith('wizard-'))return false;
+ if(!wizard)return true;
+ const w=wizard;
+ if(action==='wizard-back'){wizardStep=Math.max(0,wizardStep-1);wizardPage();return true}
+ if(action.startsWith('wizard-data-')){
+ const mode=action.slice(12);
+ if(['Unavailable','Illustrative','Observed'].includes(mode)&&mode!==w.dataMode){Object.assign(w,{dataMode:mode,coverage:'Not assessed',volume:'',used:'',history:'',asOf:'',reference:''})}
+ wizardPage();return true
+ }
+ if(action==='wizard-example'&&w.dataMode==='Illustrative'){w.volume='100000';w.used='100';w.history='';wizardPage();return true}
+ if(action==='wizard-next'){
+ if(wizardStep===0&&(!w.service.trim()||!w.journey.trim())){wizardError('Enter the service name and the user task.');return true}
+ if(wizardStep===1){
+ if(!w.eligible.trim()||!w.success.trim()||!w.failures.trim()){wizardError('Describe eligible attempts, successful outcomes and failures.');return true}
+ if([apiConcerns[1],apiConcerns[3]].includes(w.concern)&&!valid(w.limit,.001,1e9,3)){wizardError('Enter a positive time limit in milliseconds for this latency objective.');return true}
+ }
+ if(wizardStep===3){
+ if(w.dataMode==='Observed'&&w.measurement==='Not instrumented yet'){wizardError('Select an actual measurement source in step 3, or choose no measurements or fictional counts.');return true}
+ if(w.target&&!targetOK(w.target.trim())){wizardError('Enter a candidate target above 0 and below 100%, or leave it blank.');return true}
+ if(w.dataMode!=='Unavailable'&&(w.volume||w.used)&&(!valid(w.volume.trim(),1,1e12)||!valid(w.used.trim(),0,+w.volume))){wizardError('Provide matching whole event counts: bad attempts must not exceed total eligible attempts. Or leave both blank.');return true}
+ }
+ wizardStep=Math.min(4,wizardStep+1);wizardPage();return true
+ }
+ if(action==='wizard-open'){
+ if(!state.sample){show('Replace existing draft?','<p>The current saved service will be replaced only if you confirm. Export it first if you want to keep it.</p>'+bt('backupDraft','Export existing JSON','download','choice')+'<div class="line wrap">'+bt('wizard-return','Back to proposal')+bt('wizard-replace','Replace and open draft','arrow','primary')+'</div>');return true}
+ action='wizard-replace'
+ }
+ if(action==='wizard-return'){wizardPage();return true}
+ if(action==='wizard-replace'){
+ state=wizardPilot(w);index=page=0;tab='Target';landing=false;wizard=null;$('dialog').close();draw();return true
+ }
+ return true
+}
+
 
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -547,8 +682,9 @@ const paths={design:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z',lab:'M
 const icon=k=>k?`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[k]}"/></svg>`:'';
 const bt=(action,label,ico='',cl='')=>`<button type="button" data-action="${action}" class="${cl}">${icon(ico)}${label}</button>`;
 const note=(s,c='')=>`<div class="note ${c}">${s}</div>`;
-const key='slo-studio.v2.5';
+const key='slo-studio.v2.6';
 let validateNext=false;
+let wizard=null,wizardStep=0;
 let landing=true;
 let state=sample(),index=0,page=0,tab='Target',o,report='',draft;
 function validate(x,imported=false){
@@ -561,6 +697,9 @@ function validate(x,imported=false){
  for(const k of ['proof','owners','reviewed','revision','signedRevision','expiry','minSample','sparsePolicy'])if(a[k]===undefined)a[k]=k==='proof'?'':m[k];
  if(!valid(a.revision,1,1e9)||!['Request review','Pause risky releases'].includes(a.sparsePolicy))throw Error();
  for(const k of ['asOf','reference','confirmed','bound','previous'])if(a[k]===undefined)a[k]='';
+ if(a.evidenceMode===undefined)a.evidenceMode=x.sample?'Illustrative':'Unspecified';
+ if(a.coverage===undefined)a.coverage='Not assessed';
+ if(!evidenceModes.includes(a.evidenceMode)||!coverageModes.includes(a.coverage))throw Error();
  if(typeof a.origin==='undefined')a.origin=x.sample?'Example':'Legacy import';
  if(!['Example','Manual','Imported','Legacy import'].includes(a.origin))throw Error();
  if(!a.records)a.records=[];
@@ -572,7 +711,7 @@ function validate(x,imported=false){
  a.bound='';a.confirmed='';
  if(imported&&a.origin==='Manual')a.origin='Imported';
  }
- if(x.sample)a.origin='Example';
+ if(x.sample){a.origin='Example';a.evidenceMode='Illustrative';a.coverage='Not assessed'}
  if(a.drafts!==undefined){
  if(!a.drafts||typeof a.drafts!=='object'||Array.isArray(a.drafts))throw Error();
  for(const [method,d] of Object.entries(a.drafts)){
@@ -585,7 +724,7 @@ function validate(x,imported=false){
  return x
 }
 const align=['Same scope and window','Calendar month','Different scope or exclusions','Independent measurement',pending];
-try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.4')||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
+try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.5')||localStorage.getItem('slo-studio.v2.4')||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
 function save(){
  if(practice){$('saved').textContent='Practice only · Your original draft is preserved';return}
  try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Saved in this browser · No telemetry'}catch{$('saved').textContent='Session only · Export to keep changes'}
@@ -630,7 +769,7 @@ function homeMarkup(){
  <h2 class="intentHeading">What would you like to do?</h2>
  <div class="intentGrid">
   <section class="intent learnIntent"><div class="intentIcon">${icon('book')}</div><h3>Learn reliability engineering</h3><p>Understand SLI, SLO, error budget and SLA through a simple pizza analogy, worked examples and a five-question quiz.</p><div class="intentActions">${bt('homeLearn','Learn with pizza','arrow','primary')}${bt('homeWorked','Walk through Checkout','','link')}${bt('homeMyths','Common myths','','link')}${bt('homeQuiz','Take the quiz','','link')}</div></section>
-  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>Define a customer outcome, choose a measurable indicator, set a target and window, and work through alerts, policy and review.</p><div class="intentActions">${bt('homeDesign','Design a service','arrow','primary')}${bt('homeGuide','Read the usage guide','','link')}${bt('homeWalkthrough','Guided walkthrough','','link')}</div></section>
+  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>New to SRE? Describe an API in plain language and get a suggested measurement plan. Experienced users can open the advanced designer.</p><div class="intentActions">${bt('homeAssistant','Help me design my first SLO','arrow','primary')}${bt('homeDesign','Design a service','','link')}${bt('homeGuide','Read the usage guide','','link')}${bt('homeWalkthrough','Guided walkthrough','','link')}</div></section>
   <section class="intent labIntent"><div class="intentIcon">${icon('lab')}</div><h3>Experiment with reliability</h3><p>Explore checkout, banking, Kubernetes, Kafka, Spark or AI inference. Change failures and response times to see their effect on the budget.</p><div class="intentActions">${bt('homeExamples','Browse service examples','arrow','primary')}${bt('homeLab','Try the incident lab','','link')}</div></section>
  </div>
  <div class="resumePanel row wrap"><div><b>${active}</b><p>${practice?'Resume your exercise or return to your original draft.':state.sample?'Open the supplied example, or create your own service.':'Continue working on your saved service design.'}</p></div><div class="line wrap">${practice?bt('homeReturn','Return to draft','','ghost'):''}${bt('resumeWork',practice?'Continue practice':state.sample?'Open workspace':'Resume my design','arrow','primary')}</div></div>
@@ -681,7 +820,7 @@ function summary(b,sim=false,baseline=false){
  if(b.error)return note('<b>Budget calculation pending</b><p>'+esc(b.error)+'</p><p>Open SLO &amp; budget and enter a justified target and complete measurements.</p>','warn');
  const stat=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
  return `<section class="dark"><div class="row"><h2>${icon('pie')}${baseline?'Baseline budget':sim?'Projected budget':'Error budget'}</h2><span class="tag ${b.left<0?'bad':b.left===0?'warn':''}">${b.status}</span></div>
- <div class="line space">${ring(b)}<div><small>${b.time?'Downtime':'Bad '+b.unit} allowed</small><b class="big">${b.show(b.cap)}</b><p>per ${o.days} days</p><p>${b.show(Math.abs(b.left))} ${b.left<0?'over budget':'left'}</p></div></div>
+ <p><small>${esc(sim?'Fixed-window scenario · not live status':evidenceLabel(state,o))}</small></p><div class="line space">${ring(b)}<div><small>${b.time?'Downtime':'Bad '+b.unit} allowed</small><b class="big">${b.show(b.cap)}</b><p>per ${o.days} days</p><p>${b.show(Math.abs(b.left))} ${b.left<0?'over budget':'left'}</p></div></div>
  <div class="stats divider">${stat('SLI',sliLabel(b))}${stat('Used',b.show(b.bad))}${stat('Consumed',num(100-b.remaining,9)+'%')}</div>
  ${bt(sim&&!baseline?'mathLab':'math','Show calculation','design','cta')}${sim?'':bt('page1','Simulate an incident','lab','cta')}</section>`;
 }
@@ -696,14 +835,15 @@ function editor(){
  let body='';
  if(tab==='Target')body=heading('Reliability target','Choose a target and a rolling period. Changing the period sets previous measurements aside.')+
  pair(n('target','SLO target (%)'),field('days','Rolling window (days)',daysList))+
+ (!state.sample&&o.origin!=='Example'?pair(field('evidenceMode','Data mode',evidenceModes),field('coverage','Telemetry coverage',coverageModes)):'')+
  '<details class="dataGuide" open><summary>Which data should I use?</summary><p><b>Observed:</b> aggregate matching good and eligible events from the same scope and completed UTC window. Use logs, metrics, traces or synthetic checks appropriate to your SLI.</p><p><b>Historical:</b> use complete representative windows for trend and feasibility. Avoid mixing different definitions, windows or duplicate retries.</p><p><b>Illustrative:</b> enter realistic assumed counts to explore trade-offs. Do not confirm hypothetical data or treat results as production status.</p></details>'+
  `<div class="chips">${['99','99.5','99.9','99.95','99.99','99.999'].map(t=>bt('set'+t,t+'%','',+o.target===+t?'on':'')).join('')}</div>`+
  `<div class="divider"><h3>Window measurements</h3><p>${o.mode==='Events'?'Include all eligible events, including failures.':o.mode==='Good minutes'?'Each one-minute interval receives one vote.':'Use elapsed unavailable seconds, including fractions.'}</p></div>`+
  pair(o.mode==='Events'?n('volume','Eligible events'):`<label>Window size<input disabled value="${num(o.days*(o.mode==='Good minutes'?1440:86400))} ${o.mode==='Good minutes'?'minutes':'seconds'}"></label>`,n('used',o.mode==='Events'?'Bad events':o.mode==='Good minutes'?'Bad minutes':'Downtime (seconds)'))+
  field('history','Prior comparable windows (%) · comma separated')+'<div id="history"></div>'+
  field('asOf','Last included day (UTC, optional)','date')+'<div id="datePanel"></div><div class="line wrap">'+bt('yesterday','Use last complete day')+bt('bands','Date guidance','design','link')+'</div><div id="comparison"></div>'+
- (state.sample||o.origin==='Example'?note('Training data · Change the date or measurements to explore another scenario.'):field('reference','Dashboard or query reference (optional)')+'<div id="verification"></div>'+bt('confirmCounts','Confirm source (optional)','check')+'<p>Only confirm observed counts and history after checking the source. Hypothetical inputs work without confirmation.</p>')+
- field('rationale','Why this target? Include any improvement plan.','area')+(state.sample||o.origin==='Example'?bt('blank','Start a new design','plus','primary'):'<div class="divider"><h3>Review notes</h3><p>Optional local snapshot. It records what you reviewed and grants no release permission.</p></div>'+pair(field('owners','Reviewer (optional)'),n('expiry','Review reminder (days)'))+'<div id="signoff"></div>'+bt('approve','Mark design as reviewed','check','primary'));
+ (state.sample||o.origin==='Example'?note('Training data · Change the date or measurements to explore another scenario.'):field('reference','Dashboard or query reference (optional)')+'<div id="verification"></div>'+bt('confirmCounts','Confirm source (optional)','check')+'<p>Only self-confirm observed counts after checking a completed UTC window, source and complete coverage. Use Illustrative mode for hypothetical inputs.</p>')+
+ field('rationale','Why this target? Include any improvement plan.','area')+(state.sample||o.origin==='Example'?bt('blank','Start a new design','plus','primary'):'<div class="divider"><h3>Review notes</h3><p>Optional self-review snapshot. Production readiness is not evaluated; this does not signify stakeholder approval or release permission.</p></div>'+pair(field('owners','Reviewer (optional)'),n('expiry','Review reminder (days)'))+'<div id="signoff"></div>'+bt('approve','Record draft review','check','primary'));
  if(tab==='Measurement')body=heading('Define the indicator','Count each eligible outcome once. Make the success condition observable.')+
  pair(field('name','Objective name'),field('kind','Indicator type',kinds))+field('mode','Accounting method',models)+
  field('good','Good outcome · numerator','area')+field('total','Eligible population · denominator','area')+field('source','Telemetry source')+field('proof',proofLabels[o.kind],'area')+
@@ -737,12 +877,13 @@ function update(){
  if(tab==='Target'){
  const h=priorResults(o);
  const status=approvalStatus(o);
+ const displayStatus=status==='Reviewed'?'Self-reviewed draft':status;
  if(!state.sample&&o.origin!=='Example'){
  const prev=o.previous?'<details class="space"><summary>Previous measurement · excluded</summary><p>'+esc(o.previous)+'</p></details>':'';
- $('verification').innerHTML=note(esc(isConfirmed(state,o)?'Confirmed '+o.confirmed:'Hypothetical inputs are fine. To confirm observed data, check the source and enter its reference and end date.'),isConfirmed(state,o)?'ok':'warn')+prev;
+ $('verification').innerHTML=note(esc(isConfirmed(state,o)?'Self-confirmed '+o.confirmed+' · not independently verified':'Unconfirmed. Select Observed and check complete coverage, source and completed UTC end date. Illustrative data remains a scenario.'),isConfirmed(state,o)?'ok':'warn')+prev;
  }
  if(!state.sample&&o.origin!=='Example'){
- $('signoff').innerHTML=note('Revision '+esc(o.revision)+' · '+status+(o.reviewed?' · Last reviewed '+esc(o.reviewed.slice(0,10))+' UTC for revision '+esc(o.signedRevision):''),status==='Reviewed'?'ok':'');
+ $('signoff').innerHTML=note('Revision '+esc(o.revision)+' · '+displayStatus+(o.reviewed?' · Last reviewed '+esc(o.reviewed.slice(0,10))+' UTC for revision '+esc(o.signedRevision):''),status==='Reviewed'?'ok':'');
  if(o.records?.length)$('signoff').innerHTML+='<details class="space"><summary>Review snapshots ('+o.records.length+')</summary>'+o.records.map(r=>'<details class="space"><summary>'+esc(recordText(r))+'</summary><pre>'+esc(r.snapshot||'Earlier version · Full definition unavailable.')+'</pre></details>').join('')+'</details>';
  }
  $('datePanel').innerHTML=datePanel();$('comparison').innerHTML=budgetLesson(o,b);
@@ -813,7 +954,7 @@ function simulate(b){
 function reviews(){
  return `<div class="stack"><section>${heading('Service design review','All outcomes are simulated. They cannot verify instrument accuracy, contractual obligations or deployment safety.')}
  <div class="space">${table(['Objective','Target','SLI','Budget left','Checks to review'],state.items.map(a=>{const b=budget(a);return [a.name,targetOK(a.target)?percent(a.target):'—',b.error?'—':sliLabel(b),b.error?'—':signedPct(b.remaining),review(state,a).length]}))}</div></section>
- ${state.items.map((a,i)=>`<section><div class="row"><h2>${esc(a.name||a.kind)}</h2>${bt('fix'+i+'-Measurement','Edit','edit','link')}</div><p><b>${esc(evidenceLabel(state,a))}</b> · ${esc(approvalStatus(a))}</p><p>${esc(a.good)} / ${esc(a.total)}</p>${findings(a,i)}<p>${esc(dateText(state,a))}</p><p>Simulated policy outcome · ${esc(decision(a,budget(a)))}</p></section>`).join('')}</div>`;
+ ${state.items.map((a,i)=>`<section><div class="row"><h2>${esc(a.name||a.kind)}</h2>${bt('fix'+i+'-Measurement','Edit','edit','link')}</div><p><b>${esc(evidenceLabel(state,a))}</b> · ${esc(approvalStatus(a)==='Reviewed'?'Self-reviewed draft':approvalStatus(a))} · Production readiness not evaluated</p><p>${esc(a.good)} / ${esc(a.total)}</p>${findings(a,i)}<p>${esc(dateText(state,a))}</p><p>Simulated policy outcome · ${esc(decision(a,budget(a)))}</p></section>`).join('')}</div>`;
 }
 function draw(){
  o=state.items[index];
@@ -846,7 +987,7 @@ function guide(){
  <h3>5 · Compare an SLA if applicable</h3><p>In SLA, enter the customer promise, scope and remedy. Confirm whether the accounting rules and window match before comparing. A different contract window requires separate evidence.</p>
  <h3>6 · Explore alerts and policy</h3><p>In Alerts, inspect paired burn rates. Both windows must exceed a pair's threshold. Backtest event counts with representative data. In Policy, document actions at low or exhausted budget, exceptions and recovery requirements. Alert thresholds and release decisions here are simulated.</p>
  <h3>7 · Simulate an incident</h3><p>Try Checkout replay in Incident lab with the original Availability inputs. At 10 requests/s, 25% affected, and 50% failures among affected events, detection of 2 minutes, mitigation of 8 minutes and recovery of about 2.667 minutes spend 110% of the budget. Reduce detection to 1 minute and mitigation to 7; 5% remains. Open Show calculation to see why. Explore the other cases and sparse traffic too.</p>
- <h3>8 · Review and export</h3><p>Open Design review and follow the checks back to the settings. For your own design, use Mark design as reviewed under Target to keep a local snapshot. Export Markdown for discussion and JSON for re-import via Project → Validate JSON. Review exports for sensitive information. Try Common myths and Quiz to check your understanding.</p>
+ <h3>8 · Review and export</h3><p>Open Design review and follow the checks back to the settings. For your own design, use Record draft review under Target to keep a local snapshot. Export Markdown for discussion and JSON for re-import via Project → Validate JSON. Review exports for sensitive information. Try Common myths and Quiz to check your understanding.</p>
  <p><b>Expected outcome:</b> a meaningful indicator, justified objective, understood error budget, alert candidates and a policy proposal to review with stakeholders. This tool has no production telemetry or deployment authority.</p>
  <h3>References</h3><p><a href="https://sre.google/workbook/implementing-slos/" target="_blank" rel="noopener">Google · Implementing SLOs</a> · <a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Alerting</a> · <a href="https://sre.google/workbook/error-budget-policy/" target="_blank" rel="noopener">Example policy</a> · <a href="https://www.linkedin.com/blog/engineering/infrastructure/hodor-overload-scenarios-and-the-evolution-of-their-detection-a" target="_blank" rel="noopener">LinkedIn · Overload</a> · <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html" target="_blank" rel="noopener">AWS · SLO accounting</a></p><p>All templates and policies are illustrative. This independent tool runs locally. Avoid secrets and customer data.</p>`)
 }
@@ -855,7 +996,7 @@ function markdown(s){
  const lines=['# '+s.service+' — draft reliability review','Planning exercise only. No live monitoring, contractual determination or release authorisation.','Date bands in days · '+(s.bands||bandsDefault).join(' / '),s.sample?'Illustrative service. Replace example data before adoption.':'Validate inputs before adoption.','Owner — '+s.team,'Journey — '+s.journey,'Dependencies — '+s.deps,'Impact — '+s.impact];
  for(const a of s.items){
  const b=budget(a),x=incident(a,b);
- lines.push('## '+a.name+' · '+a.kind,'Evidence status — '+evidenceLabel(s,a),'Window end UTC — '+(a.asOf||'Unspecified')+' · Reference — '+(a.reference||'Unspecified')+' · Confirmed — '+(a.confirmed||'No'),dateText(s,a),'Method — '+a.mode,'Good — '+a.good,'Eligible — '+a.total,'Telemetry — '+a.source,'Evidence — '+a.proof,'Exclusions — '+a.exclude,'Gaps — '+a.gaps,'Target — '+a.target+'% over '+a.days+' rolling days','Historical windows (%) — '+a.history,'Rationale — '+a.rationale+' · '+approvalStatus(a),'Revision '+a.revision+' · Reviewer — '+a.owners+' · Last review — '+(a.reviewed||'Never')+' · Reviewed revision — '+a.signedRevision+' · Review interval — '+a.expiry+' days','Positive fractional budget policy — '+a.sparsePolicy,'Minimum incident sample — '+a.minSample);
+ lines.push('## '+a.name+' · '+a.kind,'Evidence status — '+evidenceLabel(s,a),'Coverage — '+a.coverage+' · Production readiness not evaluated','Measurement plan — Collect eligible and bad '+(a.mode==='Events'?'outcomes':'intervals or time')+' from the specified source; validate scope, missing telemetry and deduplication; review with the owner. Never mix synthetic and real-user counts silently.','Window end UTC — '+(a.asOf||'Unspecified')+' · Reference — '+(a.reference||'Unspecified')+' · Confirmed — '+(a.confirmed||'No'),dateText(s,a),'Method — '+a.mode,'Good — '+a.good,'Eligible — '+a.total,'Telemetry — '+a.source,'Evidence — '+a.proof,'Exclusions — '+a.exclude,'Gaps — '+a.gaps,'Target — '+a.target+'% over '+a.days+' rolling days','Historical windows (%) — '+a.history,'Rationale — '+a.rationale+' · '+(approvalStatus(a)==='Reviewed'?'Self-reviewed draft':approvalStatus(a)),'Revision '+a.revision+' · Reviewer — '+a.owners+' · Last review — '+(a.reviewed||'Never')+' · Reviewed revision — '+a.signedRevision+' · Review interval — '+a.expiry+' days','Positive fractional budget policy — '+a.sparsePolicy,'Minimum incident sample — '+a.minSample);
  if(b.error)lines.push(b.error);
  else lines.push('SLI '+sliLabel(b)+' · '+num(b.bad)+' bad of '+num(b.n)+' '+b.unit,'Allowed '+b.show(b.cap)+' · '+signedPct(b.remaining)+' left · '+b.status,'### Alert candidates · exceed both ratios',...alerts(a).map(r=>r.join(' / ')),'Validate with observed traffic, especially for sparse windows.');
  lines.push('SLA — '+(a.sla?a.sla+'% · '+a.alignment+' · '+a.contract+' · '+a.terms+' · '+agreement(a,b)+' '+credit(a):'None'),
@@ -879,7 +1020,7 @@ function project(){
  show('Project',`<p>One local draft. Export before replacing it. Import Studio 2.x JSON. Review the evidence and SLA scope again after import.</p>${bt('export','Export current design','download','choice')+bt('blank','Create new service','plus','choice')+bt('validate','Validate JSON','review','choice')+bt('import','Replace with v2 JSON','folder','choice')+bt('reset','Restore checkout example','pulse','choice')}`)
 }
 function changeMode(mode,kind=o.kind){
- const keys=['previous','reference','asOf','proof','target','days','kind','good','total','source','exclude','gaps','used','history','volume','sla','contract','terms','alignment','approval','rationale','credit','fees'];
+ const keys=['evidenceMode','coverage','previous','reference','asOf','proof','target','days','kind','good','total','source','exclude','gaps','used','history','volume','sla','contract','terms','alignment','approval','rationale','credit','fees'];
  const drafts=o.drafts||={};
  drafts[o.mode+'|'+o.kind]=Object.fromEntries(keys.map(k=>[k,o[k]]));
  const autoName=!o.name.trim()||(o.name===o.kind&&o.named!=='yes');
@@ -897,9 +1038,11 @@ document.addEventListener('input',e=>{
  if($('dialog').open){draft[k]=v;return}
  if(k==='mode'){if(o.mode!==v)changeMode(v);return}
  if(k==='kind'){if(o.kind!==v)changeMode(o.mode,v);return}
+ if(k==='evidenceMode'&&o.evidenceMode!==v){archiveEvidence(state,o);invalidate(o,false);o.evidenceMode=v;draw();return}
+ if(k==='asOf'&&o.asOf!==v&&o.evidenceMode==='Observed'){o.coverage='Not assessed';const c=document.querySelector('[data-field=coverage]');if(c)c.value=o.coverage}
  if(k==='name')o.named='yes';
  if(o[k]!==v&&definitionKeys.includes(k))archiveEvidence(state,o);
- if(o[k]!==v&&observationKeys.includes(k)){o.confirmed='';o.bound=''}
+ if(o[k]!==v&&(observationKeys.includes(k)||['coverage','evidenceMode'].includes(k))){o.confirmed='';o.bound=''}
  if(o[k]!==v&&(designFields.includes(k)||observationKeys.includes(k))){
  invalidate(o,scopeFields.includes(k));
  const sel=document.querySelector('[data-field="alignment"]');if(sel&&k!=='alignment')sel.value=o.alignment
@@ -926,11 +1069,12 @@ document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-action]');if(!btn)return;
  let a=btn.dataset.action;
  const close=()=>$('dialog').close();
+ if(wizardAction(a))return;
  if(a==='home'){landing=true;draw();return}
  if(a==='resumeWork'){landing=false;draw();return}
  if(a==='homeLab'){openPractice(0,1);return}
  if(a==='homeWorked'){openPractice(0,0);return}
- if(a==='homeWalkthrough'){return show('Design your first SLO','<p>Begin with a real user journey, or use fictional representative data to practice. No production connection is required.</p><ol><li>Define service and customer outcome.</li><li>Choose good and eligible outcomes and a measurement source.</li><li>Enter a justified target, window and matching measurements.</li><li>Compare an optional SLA; explore alerts and policy.</li><li>Simulate a failure, review assumptions and export.</li></ol><p>Each step includes examples and the next action. You can skip optional sections and jump to any step.</p>'+bt('blank','Start guided design','arrow','primary')+bt('walkthroughExample','Explore worked Checkout','design','choice'))}
+ if(a==='homeWalkthrough'){return show('Design your first SLO','<p>Begin with a real user journey, or use fictional representative data to practice. No production connection is required.</p><ol><li>Define service and customer outcome.</li><li>Choose good and eligible outcomes and a measurement source.</li><li>Enter a justified target, window and matching measurements.</li><li>Compare an optional SLA; explore alerts and policy.</li><li>Simulate a failure, review assumptions and export.</li></ol><p>Each step includes examples and the next action. You can skip optional sections and jump to any step.</p>'+bt('homeAssistant','Start guided design','arrow','primary')+bt('walkthroughExample','Explore worked Checkout','design','choice'))}
  if(a==='walkthroughExample'){close();openPractice(0,0);return}
  const entryActions={homeLearn:'learn',homeMyths:'myths',homeQuiz:'quiz',homeDesign:'blank',homeGuide:'guide',homeGuideHeader:'guide',homeExamples:'examples',homeReturn:'returnDraft'};
  a=entryActions[a]||a;
@@ -988,7 +1132,7 @@ document.addEventListener('click',e=>{
  report=markdown(state);return show('Export design',`<p>Markdown includes scenarios and archived reviews. JSON also includes inactive drafts. Check for private information before sharing.</p><pre>${esc(report)}</pre><div class="line wrap">${bt('md','Markdown','download','primary')+bt('json','Project JSON','download')}</div>`)
  }
  if(a==='md')return download('reliability-review.md',report,'text/markdown');
- if(a==='json')return download('slo-studio-v2.5.json',JSON.stringify(state,null,2),'application/json');
+ if(a==='json')return download('slo-studio-v2.6.json',JSON.stringify(state,null,2),'application/json');
  if(a==='reset'||a==='remove')return show(a==='reset'?'Replace this draft?':'Remove this objective?',a==='remove'&&state.items.length===1?'<p>Add a second objective before removing this one.</p>':'<p>This cannot be undone. Export first to keep a copy.</p>'+(!state.sample?bt('backupDraft','Export existing JSON','download','choice'):'')+bt(a==='reset'?'restore':'delete','Confirm','','primary space')+bt('close','Cancel','','ghost'));
  if(a==='restore'){landing=false;state=sample();index=page=0;tab='Target';close()}
  else if(a==='delete'){state.items.splice(index,1);index=0;close()}

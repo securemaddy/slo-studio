@@ -5,8 +5,9 @@ const paths={design:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z',lab:'M
 const icon=k=>k?`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[k]}"/></svg>`:'';
 const bt=(action,label,ico='',cl='')=>`<button type="button" data-action="${action}" class="${cl}">${icon(ico)}${label}</button>`;
 const note=(s,c='')=>`<div class="note ${c}">${s}</div>`;
-const key='slo-studio.v2.5';
+const key='slo-studio.v2.6';
 let validateNext=false;
+let wizard=null,wizardStep=0;
 let landing=true;
 let state=sample(),index=0,page=0,tab='Target',o,report='',draft;
 function validate(x,imported=false){
@@ -19,6 +20,9 @@ function validate(x,imported=false){
  for(const k of ['proof','owners','reviewed','revision','signedRevision','expiry','minSample','sparsePolicy'])if(a[k]===undefined)a[k]=k==='proof'?'':m[k];
  if(!valid(a.revision,1,1e9)||!['Request review','Pause risky releases'].includes(a.sparsePolicy))throw Error();
  for(const k of ['asOf','reference','confirmed','bound','previous'])if(a[k]===undefined)a[k]='';
+ if(a.evidenceMode===undefined)a.evidenceMode=x.sample?'Illustrative':'Unspecified';
+ if(a.coverage===undefined)a.coverage='Not assessed';
+ if(!evidenceModes.includes(a.evidenceMode)||!coverageModes.includes(a.coverage))throw Error();
  if(typeof a.origin==='undefined')a.origin=x.sample?'Example':'Legacy import';
  if(!['Example','Manual','Imported','Legacy import'].includes(a.origin))throw Error();
  if(!a.records)a.records=[];
@@ -30,7 +34,7 @@ function validate(x,imported=false){
  a.bound='';a.confirmed='';
  if(imported&&a.origin==='Manual')a.origin='Imported';
  }
- if(x.sample)a.origin='Example';
+ if(x.sample){a.origin='Example';a.evidenceMode='Illustrative';a.coverage='Not assessed'}
  if(a.drafts!==undefined){
  if(!a.drafts||typeof a.drafts!=='object'||Array.isArray(a.drafts))throw Error();
  for(const [method,d] of Object.entries(a.drafts)){
@@ -43,7 +47,7 @@ function validate(x,imported=false){
  return x
 }
 const align=['Same scope and window','Calendar month','Different scope or exclusions','Independent measurement',pending];
-try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.4')||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
+try{const data=localStorage.getItem(key)||localStorage.getItem('slo-studio.v2.5')||localStorage.getItem('slo-studio.v2.4')||localStorage.getItem('slo-studio.v2.3');if(data)state=validate(JSON.parse(data))}catch{}
 function save(){
  if(practice){$('saved').textContent='Practice only · Your original draft is preserved';return}
  try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Saved in this browser · No telemetry'}catch{$('saved').textContent='Session only · Export to keep changes'}
@@ -88,7 +92,7 @@ function homeMarkup(){
  <h2 class="intentHeading">What would you like to do?</h2>
  <div class="intentGrid">
   <section class="intent learnIntent"><div class="intentIcon">${icon('book')}</div><h3>Learn reliability engineering</h3><p>Understand SLI, SLO, error budget and SLA through a simple pizza analogy, worked examples and a five-question quiz.</p><div class="intentActions">${bt('homeLearn','Learn with pizza','arrow','primary')}${bt('homeWorked','Walk through Checkout','','link')}${bt('homeMyths','Common myths','','link')}${bt('homeQuiz','Take the quiz','','link')}</div></section>
-  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>Define a customer outcome, choose a measurable indicator, set a target and window, and work through alerts, policy and review.</p><div class="intentActions">${bt('homeDesign','Design a service','arrow','primary')}${bt('homeGuide','Read the usage guide','','link')}${bt('homeWalkthrough','Guided walkthrough','','link')}</div></section>
+  <section class="intent designIntent"><div class="intentIcon">${icon('design')}</div><h3>Design my SLO</h3><p>New to SRE? Describe an API in plain language and get a suggested measurement plan. Experienced users can open the advanced designer.</p><div class="intentActions">${bt('homeAssistant','Help me design my first SLO','arrow','primary')}${bt('homeDesign','Design a service','','link')}${bt('homeGuide','Read the usage guide','','link')}${bt('homeWalkthrough','Guided walkthrough','','link')}</div></section>
   <section class="intent labIntent"><div class="intentIcon">${icon('lab')}</div><h3>Experiment with reliability</h3><p>Explore checkout, banking, Kubernetes, Kafka, Spark or AI inference. Change failures and response times to see their effect on the budget.</p><div class="intentActions">${bt('homeExamples','Browse service examples','arrow','primary')}${bt('homeLab','Try the incident lab','','link')}</div></section>
  </div>
  <div class="resumePanel row wrap"><div><b>${active}</b><p>${practice?'Resume your exercise or return to your original draft.':state.sample?'Open the supplied example, or create your own service.':'Continue working on your saved service design.'}</p></div><div class="line wrap">${practice?bt('homeReturn','Return to draft','','ghost'):''}${bt('resumeWork',practice?'Continue practice':state.sample?'Open workspace':'Resume my design','arrow','primary')}</div></div>
@@ -139,7 +143,7 @@ function summary(b,sim=false,baseline=false){
  if(b.error)return note('<b>Budget calculation pending</b><p>'+esc(b.error)+'</p><p>Open SLO &amp; budget and enter a justified target and complete measurements.</p>','warn');
  const stat=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
  return `<section class="dark"><div class="row"><h2>${icon('pie')}${baseline?'Baseline budget':sim?'Projected budget':'Error budget'}</h2><span class="tag ${b.left<0?'bad':b.left===0?'warn':''}">${b.status}</span></div>
- <div class="line space">${ring(b)}<div><small>${b.time?'Downtime':'Bad '+b.unit} allowed</small><b class="big">${b.show(b.cap)}</b><p>per ${o.days} days</p><p>${b.show(Math.abs(b.left))} ${b.left<0?'over budget':'left'}</p></div></div>
+ <p><small>${esc(sim?'Fixed-window scenario · not live status':evidenceLabel(state,o))}</small></p><div class="line space">${ring(b)}<div><small>${b.time?'Downtime':'Bad '+b.unit} allowed</small><b class="big">${b.show(b.cap)}</b><p>per ${o.days} days</p><p>${b.show(Math.abs(b.left))} ${b.left<0?'over budget':'left'}</p></div></div>
  <div class="stats divider">${stat('SLI',sliLabel(b))}${stat('Used',b.show(b.bad))}${stat('Consumed',num(100-b.remaining,9)+'%')}</div>
  ${bt(sim&&!baseline?'mathLab':'math','Show calculation','design','cta')}${sim?'':bt('page1','Simulate an incident','lab','cta')}</section>`;
 }
@@ -154,14 +158,15 @@ function editor(){
  let body='';
  if(tab==='Target')body=heading('Reliability target','Choose a target and a rolling period. Changing the period sets previous measurements aside.')+
  pair(n('target','SLO target (%)'),field('days','Rolling window (days)',daysList))+
+ (!state.sample&&o.origin!=='Example'?pair(field('evidenceMode','Data mode',evidenceModes),field('coverage','Telemetry coverage',coverageModes)):'')+
  '<details class="dataGuide" open><summary>Which data should I use?</summary><p><b>Observed:</b> aggregate matching good and eligible events from the same scope and completed UTC window. Use logs, metrics, traces or synthetic checks appropriate to your SLI.</p><p><b>Historical:</b> use complete representative windows for trend and feasibility. Avoid mixing different definitions, windows or duplicate retries.</p><p><b>Illustrative:</b> enter realistic assumed counts to explore trade-offs. Do not confirm hypothetical data or treat results as production status.</p></details>'+
  `<div class="chips">${['99','99.5','99.9','99.95','99.99','99.999'].map(t=>bt('set'+t,t+'%','',+o.target===+t?'on':'')).join('')}</div>`+
  `<div class="divider"><h3>Window measurements</h3><p>${o.mode==='Events'?'Include all eligible events, including failures.':o.mode==='Good minutes'?'Each one-minute interval receives one vote.':'Use elapsed unavailable seconds, including fractions.'}</p></div>`+
  pair(o.mode==='Events'?n('volume','Eligible events'):`<label>Window size<input disabled value="${num(o.days*(o.mode==='Good minutes'?1440:86400))} ${o.mode==='Good minutes'?'minutes':'seconds'}"></label>`,n('used',o.mode==='Events'?'Bad events':o.mode==='Good minutes'?'Bad minutes':'Downtime (seconds)'))+
  field('history','Prior comparable windows (%) · comma separated')+'<div id="history"></div>'+
  field('asOf','Last included day (UTC, optional)','date')+'<div id="datePanel"></div><div class="line wrap">'+bt('yesterday','Use last complete day')+bt('bands','Date guidance','design','link')+'</div><div id="comparison"></div>'+
- (state.sample||o.origin==='Example'?note('Training data · Change the date or measurements to explore another scenario.'):field('reference','Dashboard or query reference (optional)')+'<div id="verification"></div>'+bt('confirmCounts','Confirm source (optional)','check')+'<p>Only confirm observed counts and history after checking the source. Hypothetical inputs work without confirmation.</p>')+
- field('rationale','Why this target? Include any improvement plan.','area')+(state.sample||o.origin==='Example'?bt('blank','Start a new design','plus','primary'):'<div class="divider"><h3>Review notes</h3><p>Optional local snapshot. It records what you reviewed and grants no release permission.</p></div>'+pair(field('owners','Reviewer (optional)'),n('expiry','Review reminder (days)'))+'<div id="signoff"></div>'+bt('approve','Mark design as reviewed','check','primary'));
+ (state.sample||o.origin==='Example'?note('Training data · Change the date or measurements to explore another scenario.'):field('reference','Dashboard or query reference (optional)')+'<div id="verification"></div>'+bt('confirmCounts','Confirm source (optional)','check')+'<p>Only self-confirm observed counts after checking a completed UTC window, source and complete coverage. Use Illustrative mode for hypothetical inputs.</p>')+
+ field('rationale','Why this target? Include any improvement plan.','area')+(state.sample||o.origin==='Example'?bt('blank','Start a new design','plus','primary'):'<div class="divider"><h3>Review notes</h3><p>Optional self-review snapshot. Production readiness is not evaluated; this does not signify stakeholder approval or release permission.</p></div>'+pair(field('owners','Reviewer (optional)'),n('expiry','Review reminder (days)'))+'<div id="signoff"></div>'+bt('approve','Record draft review','check','primary'));
  if(tab==='Measurement')body=heading('Define the indicator','Count each eligible outcome once. Make the success condition observable.')+
  pair(field('name','Objective name'),field('kind','Indicator type',kinds))+field('mode','Accounting method',models)+
  field('good','Good outcome · numerator','area')+field('total','Eligible population · denominator','area')+field('source','Telemetry source')+field('proof',proofLabels[o.kind],'area')+
@@ -195,12 +200,13 @@ function update(){
  if(tab==='Target'){
  const h=priorResults(o);
  const status=approvalStatus(o);
+ const displayStatus=status==='Reviewed'?'Self-reviewed draft':status;
  if(!state.sample&&o.origin!=='Example'){
  const prev=o.previous?'<details class="space"><summary>Previous measurement · excluded</summary><p>'+esc(o.previous)+'</p></details>':'';
- $('verification').innerHTML=note(esc(isConfirmed(state,o)?'Confirmed '+o.confirmed:'Hypothetical inputs are fine. To confirm observed data, check the source and enter its reference and end date.'),isConfirmed(state,o)?'ok':'warn')+prev;
+ $('verification').innerHTML=note(esc(isConfirmed(state,o)?'Self-confirmed '+o.confirmed+' · not independently verified':'Unconfirmed. Select Observed and check complete coverage, source and completed UTC end date. Illustrative data remains a scenario.'),isConfirmed(state,o)?'ok':'warn')+prev;
  }
  if(!state.sample&&o.origin!=='Example'){
- $('signoff').innerHTML=note('Revision '+esc(o.revision)+' · '+status+(o.reviewed?' · Last reviewed '+esc(o.reviewed.slice(0,10))+' UTC for revision '+esc(o.signedRevision):''),status==='Reviewed'?'ok':'');
+ $('signoff').innerHTML=note('Revision '+esc(o.revision)+' · '+displayStatus+(o.reviewed?' · Last reviewed '+esc(o.reviewed.slice(0,10))+' UTC for revision '+esc(o.signedRevision):''),status==='Reviewed'?'ok':'');
  if(o.records?.length)$('signoff').innerHTML+='<details class="space"><summary>Review snapshots ('+o.records.length+')</summary>'+o.records.map(r=>'<details class="space"><summary>'+esc(recordText(r))+'</summary><pre>'+esc(r.snapshot||'Earlier version · Full definition unavailable.')+'</pre></details>').join('')+'</details>';
  }
  $('datePanel').innerHTML=datePanel();$('comparison').innerHTML=budgetLesson(o,b);
@@ -271,7 +277,7 @@ function simulate(b){
 function reviews(){
  return `<div class="stack"><section>${heading('Service design review','All outcomes are simulated. They cannot verify instrument accuracy, contractual obligations or deployment safety.')}
  <div class="space">${table(['Objective','Target','SLI','Budget left','Checks to review'],state.items.map(a=>{const b=budget(a);return [a.name,targetOK(a.target)?percent(a.target):'—',b.error?'—':sliLabel(b),b.error?'—':signedPct(b.remaining),review(state,a).length]}))}</div></section>
- ${state.items.map((a,i)=>`<section><div class="row"><h2>${esc(a.name||a.kind)}</h2>${bt('fix'+i+'-Measurement','Edit','edit','link')}</div><p><b>${esc(evidenceLabel(state,a))}</b> · ${esc(approvalStatus(a))}</p><p>${esc(a.good)} / ${esc(a.total)}</p>${findings(a,i)}<p>${esc(dateText(state,a))}</p><p>Simulated policy outcome · ${esc(decision(a,budget(a)))}</p></section>`).join('')}</div>`;
+ ${state.items.map((a,i)=>`<section><div class="row"><h2>${esc(a.name||a.kind)}</h2>${bt('fix'+i+'-Measurement','Edit','edit','link')}</div><p><b>${esc(evidenceLabel(state,a))}</b> · ${esc(approvalStatus(a)==='Reviewed'?'Self-reviewed draft':approvalStatus(a))} · Production readiness not evaluated</p><p>${esc(a.good)} / ${esc(a.total)}</p>${findings(a,i)}<p>${esc(dateText(state,a))}</p><p>Simulated policy outcome · ${esc(decision(a,budget(a)))}</p></section>`).join('')}</div>`;
 }
 function draw(){
  o=state.items[index];
@@ -304,7 +310,7 @@ function guide(){
  <h3>5 · Compare an SLA if applicable</h3><p>In SLA, enter the customer promise, scope and remedy. Confirm whether the accounting rules and window match before comparing. A different contract window requires separate evidence.</p>
  <h3>6 · Explore alerts and policy</h3><p>In Alerts, inspect paired burn rates. Both windows must exceed a pair's threshold. Backtest event counts with representative data. In Policy, document actions at low or exhausted budget, exceptions and recovery requirements. Alert thresholds and release decisions here are simulated.</p>
  <h3>7 · Simulate an incident</h3><p>Try Checkout replay in Incident lab with the original Availability inputs. At 10 requests/s, 25% affected, and 50% failures among affected events, detection of 2 minutes, mitigation of 8 minutes and recovery of about 2.667 minutes spend 110% of the budget. Reduce detection to 1 minute and mitigation to 7; 5% remains. Open Show calculation to see why. Explore the other cases and sparse traffic too.</p>
- <h3>8 · Review and export</h3><p>Open Design review and follow the checks back to the settings. For your own design, use Mark design as reviewed under Target to keep a local snapshot. Export Markdown for discussion and JSON for re-import via Project → Validate JSON. Review exports for sensitive information. Try Common myths and Quiz to check your understanding.</p>
+ <h3>8 · Review and export</h3><p>Open Design review and follow the checks back to the settings. For your own design, use Record draft review under Target to keep a local snapshot. Export Markdown for discussion and JSON for re-import via Project → Validate JSON. Review exports for sensitive information. Try Common myths and Quiz to check your understanding.</p>
  <p><b>Expected outcome:</b> a meaningful indicator, justified objective, understood error budget, alert candidates and a policy proposal to review with stakeholders. This tool has no production telemetry or deployment authority.</p>
  <h3>References</h3><p><a href="https://sre.google/workbook/implementing-slos/" target="_blank" rel="noopener">Google · Implementing SLOs</a> · <a href="https://sre.google/workbook/alerting-on-slos/" target="_blank" rel="noopener">Alerting</a> · <a href="https://sre.google/workbook/error-budget-policy/" target="_blank" rel="noopener">Example policy</a> · <a href="https://www.linkedin.com/blog/engineering/infrastructure/hodor-overload-scenarios-and-the-evolution-of-their-detection-a" target="_blank" rel="noopener">LinkedIn · Overload</a> · <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html" target="_blank" rel="noopener">AWS · SLO accounting</a></p><p>All templates and policies are illustrative. This independent tool runs locally. Avoid secrets and customer data.</p>`)
 }
@@ -313,7 +319,7 @@ function markdown(s){
  const lines=['# '+s.service+' — draft reliability review','Planning exercise only. No live monitoring, contractual determination or release authorisation.','Date bands in days · '+(s.bands||bandsDefault).join(' / '),s.sample?'Illustrative service. Replace example data before adoption.':'Validate inputs before adoption.','Owner — '+s.team,'Journey — '+s.journey,'Dependencies — '+s.deps,'Impact — '+s.impact];
  for(const a of s.items){
  const b=budget(a),x=incident(a,b);
- lines.push('## '+a.name+' · '+a.kind,'Evidence status — '+evidenceLabel(s,a),'Window end UTC — '+(a.asOf||'Unspecified')+' · Reference — '+(a.reference||'Unspecified')+' · Confirmed — '+(a.confirmed||'No'),dateText(s,a),'Method — '+a.mode,'Good — '+a.good,'Eligible — '+a.total,'Telemetry — '+a.source,'Evidence — '+a.proof,'Exclusions — '+a.exclude,'Gaps — '+a.gaps,'Target — '+a.target+'% over '+a.days+' rolling days','Historical windows (%) — '+a.history,'Rationale — '+a.rationale+' · '+approvalStatus(a),'Revision '+a.revision+' · Reviewer — '+a.owners+' · Last review — '+(a.reviewed||'Never')+' · Reviewed revision — '+a.signedRevision+' · Review interval — '+a.expiry+' days','Positive fractional budget policy — '+a.sparsePolicy,'Minimum incident sample — '+a.minSample);
+ lines.push('## '+a.name+' · '+a.kind,'Evidence status — '+evidenceLabel(s,a),'Coverage — '+a.coverage+' · Production readiness not evaluated','Measurement plan — Collect eligible and bad '+(a.mode==='Events'?'outcomes':'intervals or time')+' from the specified source; validate scope, missing telemetry and deduplication; review with the owner. Never mix synthetic and real-user counts silently.','Window end UTC — '+(a.asOf||'Unspecified')+' · Reference — '+(a.reference||'Unspecified')+' · Confirmed — '+(a.confirmed||'No'),dateText(s,a),'Method — '+a.mode,'Good — '+a.good,'Eligible — '+a.total,'Telemetry — '+a.source,'Evidence — '+a.proof,'Exclusions — '+a.exclude,'Gaps — '+a.gaps,'Target — '+a.target+'% over '+a.days+' rolling days','Historical windows (%) — '+a.history,'Rationale — '+a.rationale+' · '+(approvalStatus(a)==='Reviewed'?'Self-reviewed draft':approvalStatus(a)),'Revision '+a.revision+' · Reviewer — '+a.owners+' · Last review — '+(a.reviewed||'Never')+' · Reviewed revision — '+a.signedRevision+' · Review interval — '+a.expiry+' days','Positive fractional budget policy — '+a.sparsePolicy,'Minimum incident sample — '+a.minSample);
  if(b.error)lines.push(b.error);
  else lines.push('SLI '+sliLabel(b)+' · '+num(b.bad)+' bad of '+num(b.n)+' '+b.unit,'Allowed '+b.show(b.cap)+' · '+signedPct(b.remaining)+' left · '+b.status,'### Alert candidates · exceed both ratios',...alerts(a).map(r=>r.join(' / ')),'Validate with observed traffic, especially for sparse windows.');
  lines.push('SLA — '+(a.sla?a.sla+'% · '+a.alignment+' · '+a.contract+' · '+a.terms+' · '+agreement(a,b)+' '+credit(a):'None'),
@@ -337,7 +343,7 @@ function project(){
  show('Project',`<p>One local draft. Export before replacing it. Import Studio 2.x JSON. Review the evidence and SLA scope again after import.</p>${bt('export','Export current design','download','choice')+bt('blank','Create new service','plus','choice')+bt('validate','Validate JSON','review','choice')+bt('import','Replace with v2 JSON','folder','choice')+bt('reset','Restore checkout example','pulse','choice')}`)
 }
 function changeMode(mode,kind=o.kind){
- const keys=['previous','reference','asOf','proof','target','days','kind','good','total','source','exclude','gaps','used','history','volume','sla','contract','terms','alignment','approval','rationale','credit','fees'];
+ const keys=['evidenceMode','coverage','previous','reference','asOf','proof','target','days','kind','good','total','source','exclude','gaps','used','history','volume','sla','contract','terms','alignment','approval','rationale','credit','fees'];
  const drafts=o.drafts||={};
  drafts[o.mode+'|'+o.kind]=Object.fromEntries(keys.map(k=>[k,o[k]]));
  const autoName=!o.name.trim()||(o.name===o.kind&&o.named!=='yes');
@@ -355,9 +361,11 @@ document.addEventListener('input',e=>{
  if($('dialog').open){draft[k]=v;return}
  if(k==='mode'){if(o.mode!==v)changeMode(v);return}
  if(k==='kind'){if(o.kind!==v)changeMode(o.mode,v);return}
+ if(k==='evidenceMode'&&o.evidenceMode!==v){archiveEvidence(state,o);invalidate(o,false);o.evidenceMode=v;draw();return}
+ if(k==='asOf'&&o.asOf!==v&&o.evidenceMode==='Observed'){o.coverage='Not assessed';const c=document.querySelector('[data-field=coverage]');if(c)c.value=o.coverage}
  if(k==='name')o.named='yes';
  if(o[k]!==v&&definitionKeys.includes(k))archiveEvidence(state,o);
- if(o[k]!==v&&observationKeys.includes(k)){o.confirmed='';o.bound=''}
+ if(o[k]!==v&&(observationKeys.includes(k)||['coverage','evidenceMode'].includes(k))){o.confirmed='';o.bound=''}
  if(o[k]!==v&&(designFields.includes(k)||observationKeys.includes(k))){
  invalidate(o,scopeFields.includes(k));
  const sel=document.querySelector('[data-field="alignment"]');if(sel&&k!=='alignment')sel.value=o.alignment
@@ -384,11 +392,12 @@ document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-action]');if(!btn)return;
  let a=btn.dataset.action;
  const close=()=>$('dialog').close();
+ if(wizardAction(a))return;
  if(a==='home'){landing=true;draw();return}
  if(a==='resumeWork'){landing=false;draw();return}
  if(a==='homeLab'){openPractice(0,1);return}
  if(a==='homeWorked'){openPractice(0,0);return}
- if(a==='homeWalkthrough'){return show('Design your first SLO','<p>Begin with a real user journey, or use fictional representative data to practice. No production connection is required.</p><ol><li>Define service and customer outcome.</li><li>Choose good and eligible outcomes and a measurement source.</li><li>Enter a justified target, window and matching measurements.</li><li>Compare an optional SLA; explore alerts and policy.</li><li>Simulate a failure, review assumptions and export.</li></ol><p>Each step includes examples and the next action. You can skip optional sections and jump to any step.</p>'+bt('blank','Start guided design','arrow','primary')+bt('walkthroughExample','Explore worked Checkout','design','choice'))}
+ if(a==='homeWalkthrough'){return show('Design your first SLO','<p>Begin with a real user journey, or use fictional representative data to practice. No production connection is required.</p><ol><li>Define service and customer outcome.</li><li>Choose good and eligible outcomes and a measurement source.</li><li>Enter a justified target, window and matching measurements.</li><li>Compare an optional SLA; explore alerts and policy.</li><li>Simulate a failure, review assumptions and export.</li></ol><p>Each step includes examples and the next action. You can skip optional sections and jump to any step.</p>'+bt('homeAssistant','Start guided design','arrow','primary')+bt('walkthroughExample','Explore worked Checkout','design','choice'))}
  if(a==='walkthroughExample'){close();openPractice(0,0);return}
  const entryActions={homeLearn:'learn',homeMyths:'myths',homeQuiz:'quiz',homeDesign:'blank',homeGuide:'guide',homeGuideHeader:'guide',homeExamples:'examples',homeReturn:'returnDraft'};
  a=entryActions[a]||a;
@@ -446,7 +455,7 @@ document.addEventListener('click',e=>{
  report=markdown(state);return show('Export design',`<p>Markdown includes scenarios and archived reviews. JSON also includes inactive drafts. Check for private information before sharing.</p><pre>${esc(report)}</pre><div class="line wrap">${bt('md','Markdown','download','primary')+bt('json','Project JSON','download')}</div>`)
  }
  if(a==='md')return download('reliability-review.md',report,'text/markdown');
- if(a==='json')return download('slo-studio-v2.5.json',JSON.stringify(state,null,2),'application/json');
+ if(a==='json')return download('slo-studio-v2.6.json',JSON.stringify(state,null,2),'application/json');
  if(a==='reset'||a==='remove')return show(a==='reset'?'Replace this draft?':'Remove this objective?',a==='remove'&&state.items.length===1?'<p>Add a second objective before removing this one.</p>':'<p>This cannot be undone. Export first to keep a copy.</p>'+(!state.sample?bt('backupDraft','Export existing JSON','download','choice'):'')+bt(a==='reset'?'restore':'delete','Confirm','','primary space')+bt('close','Cancel','','ghost'));
  if(a==='restore'){landing=false;state=sample();index=page=0;tab='Target';close()}
  else if(a==='delete'){state.items.splice(index,1);index=0;close()}

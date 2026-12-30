@@ -1,5 +1,11 @@
 # How to use SLO Studio
 
+## First SLO? Use the API assistant
+
+From Home, choose **Guide me through my first SLO**. Describe the API and the user task, define successes and failures, select or plan the measurement source, choose evidence and an optional candidate target, then review and open the proposal in the advanced designer. A missing measurement source is a valid starting point: choose **No measurements yet** to create a plan without fabricating counts. Choose fictional counts for practice; choose observed counts only for a completed UTC window with explicitly complete coverage. Unknown or incomplete coverage does not count as healthy. A self-reviewed draft is not a production approval. Use the advanced designer for non-API services.
+
+
+
 [Launch SLO Studio](https://securemaddy.github.io/slo-studio/) · [Repository README](README.md)
 
 SLO Studio helps SREs, developers, platform engineers and service owners learn how to define reliability objectives and compare trade-offs before applying them to a service. It runs in your browser. All examples are fictional. You can also enter representative historical measurements or hypothetical counts from your own service.

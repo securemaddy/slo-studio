@@ -5,5 +5,5 @@ const html=read('shell.html')
  .replace('</style>',()=>read('pizza.css')+read('learning.css')+'\n</style>')
  .replace('<script>',()=>read('pizza.html').replace('ARTWORK_BASE64',png)+'\n<script>')
  .replace('/*MODEL*/',()=>read('model.js'))
- .replace('/*VIEW*/',()=>read('learning.js')+'\n'+read('view.js')+'\n'+read('pizza.js'));
+ .replace('/*VIEW*/',()=>read('learning.js')+'\n'+read('assistant.js')+'\n'+read('view.js')+'\n'+read('pizza.js'));
 writeFileSync('index.html',html);

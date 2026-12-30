@@ -102,8 +102,9 @@ function newService(){
  click('create');if(run('state.service')!=='Search API'||nodes.dialog.open)click('replaceService');
 }
 function enterEvidence(){
+ input('evidenceMode','Observed');
  for(const [k,v] of Object.entries({target:'99.9',volume:'1000000',used:'100',history:'99.98,99.99',asOf:'2025-10-30',reference:'Search query #10'}))input(k,v);
- click('confirmCounts');check('isConfirmed(state,o)',true)
+ input('coverage','Complete');click('confirmCounts');check('isConfirmed(state,o)',true)
 }
 function searchDesign(){
  newService();
@@ -217,7 +218,7 @@ console.log('Pizza illustration, 101 delivery cases, navigation and draft isolat
 const localDrafts=new Map();
 context.localStorage={setItem:(k,v)=>localDrafts.set(k,v),getItem:k=>localDrafts.get(k)};
 newService();input('name','My unpublished objective');click('tabPolicy');
-const home24=run('JSON.stringify([state,index,page,tab])'),stored24=localDrafts.get('slo-studio.v2.5');
+const home24=run('JSON.stringify([state,index,page,tab])'),stored24=localDrafts.get('slo-studio.v2.6');
 assert.ok(stored24.includes('My unpublished objective'));
 const lessonHas=text=>assert.ok(nodes.content.innerHTML.includes(text),'Missing lesson text '+text);
 click('examples');
@@ -248,7 +249,7 @@ for(const [i,cap,added] of [[0,1000,750],[1,50,42],[2,20,14],[3,30000,16200],[4,
  click('page2');click('examples');
 }
 click('close');click('files');click('import');lessonHas('Your original draft is safe');click('close');
-assert.ok(stored24===localDrafts.get('slo-studio.v2.5'));
+assert.ok(stored24===localDrafts.get('slo-studio.v2.6'));
 click('returnDraft');assert.ok(home24===run('JSON.stringify([state,index,page,tab])'));
 click('learn');click('pizzaCheckout');check('[practice.i,page]',[0,0]);
 click('returnDraft');assert.ok(home24===run('JSON.stringify([state,index,page,tab])'));
@@ -330,3 +331,32 @@ click('step-Target');assert.ok(nodes.workspace.innerHTML.includes('Which data sh
 click('home');click('homeWalkthrough');lessonHas('Start guided design');click('close');
 click('homeWorked');check('[practice.i,page]',[0,0]);click('returnDraft');check('state.service','Replacement API');
 console.log('2.5 guided journey, contextual evidence and safe draft replacement passed');
+
+// v2.6 guided API design, evidence selection, and completed-window safeguards.
+const oldDraft=run('JSON.stringify(state)');
+click('home');click('homeAssistant');click('wizard-next');check('wizardStep',0);
+input('service','Orders API');input('journey','Submit an order');input('team','Commerce');click('wizard-next');
+click('wizard-next');check('wizardStep',1);
+input('eligible','All valid order submission attempts');input('success','return a durable order acknowledgement');input('failures','Timeouts, overload and failed acknowledgements');click('wizard-next');
+click('wizard-next');check('wizardStep',3);
+click('wizard-data-Observed');click('wizard-next');check('wizardStep',3);
+click('wizard-data-Unavailable');click('wizard-next');check('wizardStep',4);
+assert.match(nodes.content.innerHTML,/No data yet/);
+click('wizard-open');assert.equal(run('JSON.stringify(state)'),oldDraft);
+click('wizard-return');click('wizard-open');click('wizard-replace');
+check('[state.service,o.evidenceMode,o.target,o.volume]',['Orders API','Unavailable','','']);
+assert.match(run('budget(o).error'),/No measurements yet/);
+assert.match(run('markdown(state)'),/Measurement plan/);
+click('home');click('homeAssistant');input('service','Orders API');input('journey','Submit an order');click('wizard-next');
+input('eligible','Valid submissions');input('success','return an acknowledgement');input('failures','Timeouts and errors');click('wizard-next');
+input('measurement','Application or gateway logs');input('location','Ingress');input('verification','Match order records');input('exclude','Exclude tests');input('gaps','Compare with independent counts');click('wizard-next');
+click('wizard-data-Illustrative');click('wizard-example');input('target','99.9');click('wizard-next');
+assert.match(nodes.content.innerHTML,/At limit/);click('wizard-open');click('wizard-replace');
+check('budget(o).cap',100);check('budget(o).status','At limit');check('isConfirmed(state,o)',false);
+input('evidenceMode','Observed');check('[o.volume,o.used,o.coverage]',['','','Not assessed']);
+input('volume','100000');input('used','100');input('asOf',run('utcDay(Date.now())'));input('reference','Ingress query');input('coverage','Complete');assert.match(run('budget(o).error'),/completed UTC window/);
+click('confirmCounts');check('isConfirmed(state,o)',false);click('close');
+input('asOf',run('utcDay(Date.now()-dayMs)'));check('o.coverage','Not assessed');
+input('coverage','Incomplete');assert.match(run('budget(o).error'),/Unknown data/);
+input('coverage','Complete');check('budget(o).status','At limit');click('confirmCounts');check('isConfirmed(state,o)',true);
+console.log('2.6 guided API design, safe replacement, no-data, illustrative and observed safeguards passed');

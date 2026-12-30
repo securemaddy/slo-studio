@@ -167,10 +167,47 @@ def practitioner(page,width):
     expect(page.locator('[data-field=volume]')).to_have_value('')
     fit(page,'replacement')
 
+def guided(page,width):
+    action(page,'homeAssistant')
+    expect(page.locator('#dialog')).to_contain_text('Describe your API')
+    action(page,'wizard-next')
+    expect(page.locator('#wizardError')).to_contain_text('Enter the service name')
+    for k,v in {'service':'Orders API','journey':'Submit an order','team':'Commerce'}.items(): fill(page,k,v)
+    fit(page,'guide service')
+    action(page,'wizard-next')
+    for k,v in {'eligible':'All valid submissions including timeouts','success':'return a durable acknowledgement','failures':'Timeouts, errors and overload'}.items(): fill(page,k,v)
+    action(page,'wizard-next')
+    select(page,'measurement','Application or gateway logs')
+    for k,v in {'location':'Ingress','verification':'Match to order records','exclude':'Exclude test traffic','gaps':'Compare independent counts'}.items(): fill(page,k,v)
+    action(page,'wizard-next')
+    action(page,'wizard-data-Illustrative')
+    action(page,'wizard-example')
+    fill(page,'target','99.9')
+    fit(page,'guide evidence')
+    action(page,'wizard-next')
+    expect(page.locator('#dialog')).to_contain_text('At limit')
+    fit(page,'guide preview')
+    screenshot(page,'guided-preview-'+str(width))
+    action(page,'wizard-open')
+    expect(page.locator('#intro')).to_contain_text('Orders API')
+    expect(page.locator('#right')).to_contain_text('At limit')
+    select(page,'evidenceMode','Observed')
+    fill(page,'volume','100000')
+    fill(page,'used','100')
+    fill(page,'asOf','2020-01-01')
+    fill(page,'reference','Ingress query')
+    select(page,'coverage','Incomplete')
+    expect(page.locator('#right')).to_contain_text('Unknown data')
+    select(page,'coverage','Complete')
+    expect(page.locator('#right')).to_contain_text('At limit')
+    action(page,'confirmCounts')
+    expect(page.locator('#workspace')).to_contain_text('self-confirmed')
+    fit(page,'guide observed evidence')
+
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
     for width in [1366,390,320]:
-        for name,journey in [('learner',learner),('practitioner',practitioner)]:
+        for name,journey in [('learner',learner),('practitioner',practitioner),('guided',guided)]:
             ctx=browser.new_context(viewport={'width':width,'height':900},accept_downloads=True)
             page=ctx.new_page()
             errors=[]

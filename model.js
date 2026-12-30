@@ -1,5 +1,7 @@
 // Model. Event and minute compliance uses integer arithmetic in 1/100000 percent.
 const models=['Events','Good minutes','Continuous time'];
+const evidenceModes=['Unspecified','Illustrative','Observed','Unavailable'];
+const coverageModes=['Not assessed','Complete','Incomplete'];
 const kinds=['Availability','Latency','Correctness','Freshness','Composite','Custom'];
 const examples=[
  ['Availability','Successful responses, including valid business declines','All valid checkout calls, including timeouts and overload rejections','Edge request log joined to application outcome','Exclude malformed and test calls. Count each request once.','99.9','1000000','250','99.94, 99.91, 99.97','99.8'],
@@ -11,7 +13,7 @@ const examples=[
 ];
 function make(i=0){
  const [name,good,total,source,exclude,target,volume,used,history,sla]=examples[i];
- return {origin:'Example',asOf:'',reference:'',confirmed:'',bound:'',previous:'',proof:proofs[i],owners:'',reviewed:'',revision:'1',signedRevision:'',expiry:'90',minSample:'10',sparsePolicy:'Request review',name,kind:kinds[i],mode:models[0],days:'30',good,total,source,exclude,target,volume,used,history,sla,
+ return {evidenceMode:'Illustrative',coverage:'Not assessed',origin:'Example',asOf:'',reference:'',confirmed:'',bound:'',previous:'',proof:proofs[i],owners:'',reviewed:'',revision:'1',signedRevision:'',expiry:'90',minSample:'10',sparsePolicy:'Request review',name,kind:kinds[i],mode:models[0],days:'30',good,total,source,exclude,target,volume,used,history,sla,
  gaps:i===5?'':'Check coverage against independent counts. Mark gaps unknown and alert the owner.',
  rationale:i<3?'Protect checkout completion during peak traffic.':'',approval:'Pending',alignment:sla?'Same scope and window':pending,
  terms:sla?'Review service credits for affected merchants.':'',contract:'',fees:'',credit:'',
@@ -30,7 +32,14 @@ function duration(sec){
  const sign=sec<0?'−':'',s=Math.abs(sec);
  return sign+[Math.floor(s/3600)+'h',Math.floor(s%3600/60)+'m',num(s%60,7)+'s'].filter(x=>!/^0[hms]$/.test(x)).join(' ')||'0s'
 }
+function completeWindow(a,now=Date.now()){
+ const end=Date.parse(a.asOf+'T00:00:00Z'),today=Math.floor(now/86400000)*86400000;
+ return /^\d{4}-\d{2}-\d{2}$/.test(a.asOf)&&Number.isFinite(end)&&end<today&&end>=Date.parse('0001-04-01T00:00:00Z')&&new Date(end).toISOString().slice(0,10)===a.asOf;
+}
 function budget(o){
+ if(o.evidenceMode==='Unavailable')return {error:'No measurements yet. Define the SLI and collect data, or explicitly choose illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&o.source?.startsWith('Not instrumented yet'))return {error:'No measurement source has been instrumented. Use an instrumentation plan or illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&(o.coverage!=='Complete'||!completeWindow(o)))return {error:'Observed full-window SLI requires a completed UTC window and complete telemetry coverage. Unknown data cannot be assumed healthy. Use illustrative mode for practice.'};
  const event=o.mode===models[0],minute=o.mode===models[1],time=o.mode===models[2];
  const n=event?+o.volume:o.days*(minute?1440:86400);
  if(!targetOK(o.target)||!daysList.includes(o.days)||!models.includes(o.mode))return {error:'Enter an SLO above 0 and below 100 with up to five decimals.'};
@@ -91,7 +100,9 @@ function review(s,o){
  const add=(tab,msg,level='Review')=>issues.push({tab,msg,level});
  const d=dateAdvice(s,o);
  if(d.band>0||d.age===0||d.label==='Check date')add('Target',d.label+' · '+d.tip);
- if(!s.sample&&!isConfirmed(s,o))add('Target','These inputs are hypothetical or unconfirmed. For observed data, record the window, source and counts.');
+ if(!s.sample&&!isConfirmed(s,o))add('Target','These inputs are hypothetical, unavailable or unconfirmed. For observed data, select Observed, check coverage and record a completed window, source and counts.');
+ if(o.evidenceMode==='Observed'&&o.source?.startsWith('Not instrumented yet'))return {error:'No measurement source has been instrumented. Use an instrumentation plan or illustrative inputs.'};
+ if(o.evidenceMode==='Observed'&&(o.coverage!=='Complete'||!completeWindow(o)))add('Target','Observed evidence is incomplete or the window is not complete. Do not treat unknown outcomes as good.','Fix');
  if(![s.team,s.service,s.journey,s.impact,s.deps].every(t=>t.trim()))add('Service','Document the owner, journey, business impact and dependencies.','Fix');
  if(![o.name,o.good,o.total,o.source,o.exclude,o.gaps].every(t=>t.trim()))add('Measurement','Complete the measurement definition, including exclusions and missing data.','Fix');
  const issue=evidenceIssue(o);
@@ -168,7 +179,7 @@ const proofs=['Count gateway timeouts, rejected overload and server failures.',
 'Compare event watermark with scheduled time. Maximum age 15 minutes.',
 'Join checkout ID to confirmed payment and verify elapsed time ≤ 5 s.',''];
 const scopeFields=['kind','mode','days','name','good','total','source','exclude','gaps','proof','contract','sla'];
-const designFields=['reference','asOf',...scopeFields,'alignment','target','rationale','history','terms','credit','fees','fast','slow','ticket','warn','caution','stop','resume','sparsePolicy','minSample','owners','expiry'];
+const designFields=['evidenceMode','coverage','reference','asOf',...scopeFields,'alignment','target','rationale','history','terms','credit','fees','fast','slow','ticket','warn','caution','stop','resume','sparsePolicy','minSample','owners','expiry'];
 function invalidate(a,scope){
  if(a.approval==='Reviewed')a.revision=String(+a.revision+1);
  a.approval='Pending';
@@ -206,27 +217,29 @@ const definitionKeys=['kind','mode','days','good','total','source','exclude','ga
 const observationKeys=['volume','used','history','asOf','reference'];
 function cleanObjective(i=5){
  const a=make(5);
- return {...a,name:i===5?'':kinds[i],kind:kinds[i],volume:'',used:'',origin:'Manual',target:'',alignment:pending}
+ return {...a,name:i===5?'':kinds[i],kind:kinds[i],volume:'',used:'',origin:'Manual',evidenceMode:'Unspecified',coverage:'Not assessed',target:'',alignment:pending}
 }
 function evidenceKey(s,a){
- return JSON.stringify([s.service,s.journey,...definitionKeys.map(k=>a[k]),...observationKeys.map(k=>a[k])])
+ return JSON.stringify([s.service,s.journey,a.evidenceMode,a.coverage,...definitionKeys.map(k=>a[k]),...observationKeys.map(k=>a[k])])
 }
 function isConfirmed(s,a){
- return !s.sample&&a.origin!=='Example'&&!!a.confirmed&&a.bound===evidenceKey(s,a)
+ return !s.sample&&a.origin!=='Example'&&a.evidenceMode==='Observed'&&a.coverage==='Complete'&&completeWindow(a)&&!!a.confirmed&&a.bound===evidenceKey(s,a)
 }
 function evidenceLabel(s,a){
  if(s.sample||a.origin==='Example')return 'Example · illustrative only';
- return a.origin+(isConfirmed(s,a)?' · confirmed by user':' · unconfirmed')
+ return (a.evidenceMode==='Unavailable'?'No measurements':a.evidenceMode==='Illustrative'?'Illustrative scenario':a.evidenceMode==='Observed'?'Observed inputs':'Unspecified scenario')+(isConfirmed(s,a)?' · self-confirmed':' · unconfirmed')
 }
 function requirements(s,a){
  if(s.sample||a.origin==='Example')return 'Examples are for training. Start a design to record your own measurements.';
+ if(a.evidenceMode!=='Observed'||a.coverage!=='Complete')return 'Select Observed data and explicitly confirm complete telemetry coverage. Do not confirm illustrative or unknown counts.';
+ if(!completeWindow(a))return 'Choose a completed UTC day before today. Partial days and future dates cannot be confirmed.';
  if(!s.service.trim()||!s.journey.trim())return 'Enter a service and critical user journey.';
  if(![a.good,a.total,a.source,a.proof,a.exclude,a.gaps].every(x=>x.trim())||evidenceIssue(a))return 'Finish the measurement definition and verification rule first.';
  if(budget(a).error)return budget(a).error;
  if(!priorResults(a))return 'Correct the historical percentages.';
  if(!a.reference.trim())return 'Enter a source reference for these counts, such as a dashboard or query name.';
  const date=new Date(a.asOf+'T00:00:00Z');
- if(dateAdvice(s,a).label==='Check date'||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==a.asOf||+date>Date.now())return 'Choose a valid UTC window end date no later than today.';
+ if(dateAdvice(s,a).label==='Check date'||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==a.asOf||!completeWindow(a))return 'Choose a completed UTC window end date before today.';
  return ''
 }
 function archiveEvidence(s,a){
@@ -236,7 +249,7 @@ function archiveEvidence(s,a){
  a.previous=view.join(' · ');
  }
  for(const k of observationKeys)a[k]='';
- a.confirmed='';a.bound='';
+ a.confirmed='';a.bound='';a.coverage='Not assessed';
 }
 
 // A selected date is the last included UTC calendar day. Thresholds are teaching defaults.
@@ -264,6 +277,6 @@ function dateText(s,a,now=Date.now()){
  return d.label+(d.period?' · '+d.period+' · '+d.age+' days old':'')+'. '+d.tip
 }
 function snapshot(s,a){
- const fields=['name','kind','mode','days','target','good','total','source','exclude','gaps','proof','volume','used','history','asOf','reference','origin','rationale','sla','alignment','contract','terms','fees','credit','fast','slow','ticket','minSample','warn','caution','sparsePolicy','stop','resume','expiry'];
+ const fields=['evidenceMode','coverage','name','kind','mode','days','target','good','total','source','exclude','gaps','proof','volume','used','history','asOf','reference','origin','rationale','sla','alignment','contract','terms','fees','credit','fast','slow','ticket','minSample','warn','caution','sparsePolicy','stop','resume','expiry'];
  return JSON.stringify({service:s.service,team:s.team,journey:s.journey,deps:s.deps,impact:s.impact,example:s.sample,windowAtReview:dateText(s,a),bands:s.bands||bandsDefault,...Object.fromEntries(fields.map(k=>[k,a[k]]))},null,2)
 }
