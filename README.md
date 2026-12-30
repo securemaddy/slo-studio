@@ -1,6 +1,6 @@
 # SLO Studio v2.4 · Learn, design and simulate
 
-[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
+[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
 SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
 
@@ -12,7 +12,9 @@ Open the link in a modern browser. No installation, account or backend is requir
 
 **Offline:** [Download the source ZIP](https://github.com/securemaddy/slo-studio/archive/refs/heads/main.zip), extract it and open `index.html` in your browser. Node.js and Python are only needed for development and automated tests.
 
-For your first session:
+For your first session, follow the [complete eight-step usage guide](USER-GUIDE.md), which explains every workspace and includes a worked Checkout API incident. The application also includes **How to use** in the main toolbar.
+
+Quick start:
 
 1. Select **Learn with pizza** to understand the four reliability concepts.
 2. Select **Service examples** and choose Checkout API, Kubernetes, Kafka or another practice case.

@@ -13,6 +13,6 @@
 #practiceBar .grow{min-width:0}#practiceBar p{color:#50488b}#practiceBar button{flex:none}
 .dark .cta+.cta{margin-top:9px}.dark .cta:first-of-type{background:white;color:#343065}
 @media(max-width:1100px){#start{display:block}#start p{max-width:none;margin-top:10px}}
-@media(max-width:600px){.caseGrid{grid-template-columns:1fr}#practiceBar{flex-wrap:wrap}#practiceBar .grow{flex-basis:100%}#start .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .line button{font-size:12px;white-space:normal;padding:9px 6px;text-align:left;justify-content:flex-start}#start .line button:last-child{grid-column:span 2;justify-content:center}.case{gap:6px}.dark .cta{font-size:14px}}
+@media(max-width:600px){.caseGrid{grid-template-columns:1fr}#practiceBar{flex-wrap:wrap}#practiceBar .grow{flex-basis:100%}#start .line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#start .line button{font-size:12px;white-space:normal;padding:9px 6px;text-align:left;justify-content:flex-start}#start .line button:last-child{justify-content:center}.case{gap:6px}.dark .cta{font-size:14px}}
 .scope{background:#f1efff;color:#433998;padding:8px 14px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
 .scope p{color:inherit;margin:4px 0}.case:focus-visible,.choice:focus-visible,.myth summary:focus-visible{outline:3px solid #796be4;outline-offset:2px}

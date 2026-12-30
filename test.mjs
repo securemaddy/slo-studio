@@ -274,3 +274,12 @@ check('calculationView({...make(),volume:"0"},false).includes("Zero traffic")',t
 check('calculationView({...make(),days:"7"},false).includes("10,080")',true);
 check('calculationView({...make(),alignment:pending},false).includes("Comparison paused")',true);
 console.log('2.4 passed · Six services, worked calculations, all quiz choices, myths, storage and draft isolation');
+
+// A discoverable, actionable usage guide should retain all eight steps.
+assert.ok(nodes.start.innerHTML.includes('How to use'));
+click('guide');
+assert.ok(nodes.content.innerHTML.includes('8 · Review and export'));
+assert.ok(nodes.content.innerHTML.includes('Checkout replay'));
+assert.ok(nodes.content.innerHTML.includes('Project → Validate JSON'));
+click('close');
+console.log('Usage guide checks passed');
