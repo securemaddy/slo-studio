@@ -201,7 +201,7 @@ def guided(page,width):
     select(page,'coverage','Complete')
     expect(page.locator('#right')).to_contain_text('At limit')
     action(page,'confirmCounts')
-    expect(page.locator('#workspace')).to_contain_text('self-confirmed')
+    expect(page.locator('#verification')).to_contain_text('Self-confirmed')
     fit(page,'guide observed evidence')
 
 with sync_playwright() as p:

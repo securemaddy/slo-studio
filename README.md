@@ -45,7 +45,7 @@ Design several objectives for one service, compare an SLA, investigate incidents
 
 ## New: guided API service design
 
-1. Choose **Guide me through my first SLO** and describe your service and user journey.
+1. Choose **Help me design my first SLO** and describe your service and user journey.
 2. Define the eligible attempts, successful outcomes and failures. For latency, set a threshold and boundary.
 3. Choose a telemetry source or mark it as not instrumented. Describe verification, exclusions and missing-data handling.
 4. Choose no measurements, fictional counts or observed counts. Observed calculations require a completed UTC window and explicitly complete coverage. Explore candidate targets; none is automatically recommended.
@@ -88,7 +88,7 @@ The default guidance is recent through 7 days, check for changes through 30 days
 
 The calculator uses manually entered inputs. Confirm the source only after checking a referenced dashboard or query. Changing the measurement definition, service, journey or period retires old measurements. Switching indicator or method preserves separate drafts. Previous counts may be viewed for reference.
 
-Mark design as reviewed stores a local snapshot of the objective, service details, target, period, evidence, alert settings, contract assumptions and policy. Historical records imported from previous versions may have only metadata. The default review reminder is 90 days, separate from measurement age. Editing counts or material settings returns the design to Draft. Simulating different incidents does not change the review. All policy outcomes are exercises. The tool has no live telemetry, identity checks, deployment controls or authority to determine contractual compliance.
+Record draft review stores a local snapshot of the objective, service details, target, period, evidence, alert settings, contract assumptions and policy. Historical records imported from previous versions may have only metadata. The default review reminder is 90 days, separate from measurement age. Editing counts or material settings returns the design to Draft. Simulating different incidents does not change the review. All policy outcomes are exercises. The tool has no live telemetry, identity checks, deployment controls or authority to determine contractual compliance.
 
 ## Try the checkout incident
 

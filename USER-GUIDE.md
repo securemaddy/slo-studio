@@ -2,7 +2,7 @@
 
 ## First SLO? Use the API assistant
 
-From Home, choose **Guide me through my first SLO**. Describe the API and the user task, define successes and failures, select or plan the measurement source, choose evidence and an optional candidate target, then review and open the proposal in the advanced designer. A missing measurement source is a valid starting point: choose **No measurements yet** to create a plan without fabricating counts. Choose fictional counts for practice; choose observed counts only for a completed UTC window with explicitly complete coverage. Unknown or incomplete coverage does not count as healthy. A self-reviewed draft is not a production approval. Use the advanced designer for non-API services.
+From Home, choose **Help me design my first SLO**. Describe the API and the user task, define successes and failures, select or plan the measurement source, choose evidence and an optional candidate target, then review and open the proposal in the advanced designer. A missing measurement source is a valid starting point: choose **No measurements yet** to create a plan without fabricating counts. Choose fictional counts for practice; choose observed counts only for a completed UTC window with explicitly complete coverage. Unknown or incomplete coverage does not count as healthy. A self-reviewed draft is not a production approval. Use the advanced designer for non-API services.
 
 
 
@@ -139,7 +139,7 @@ Treat these outcomes as illustrative scenarios. Constant traffic, linear recover
 
 Open **Design review** to compare objectives, inspect the checks and follow any finding back to its settings. Verify the underlying instrument, historical evidence and agreement terms with owners. Automated checks are prompts for review.
 
-For a custom design, **Target → Mark design as reviewed** creates a local revision snapshot. It does not grant production approval.
+For a custom design, **Target → Record draft review** creates a local revision snapshot. It does not grant production approval.
 
 Select **Export → Markdown** for review discussions or **Project JSON** for reusing the design. Inspect contents for sensitive information before sharing. Select **Project → Validate JSON** to reopen and review a saved file. Imported evidence requires reconfirmation.
 
