@@ -1,11 +1,33 @@
 # SLO Studio v2.4 · Learn, design and simulate
 
+[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
+
+SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
+
+## Access SLO Studio
+
+**Online:** [https://securemaddy.github.io/slo-studio/](https://securemaddy.github.io/slo-studio/)
+
+Open the link in a modern browser. No installation, account or backend is required.
+
+**Offline:** [Download the source ZIP](https://github.com/securemaddy/slo-studio/archive/refs/heads/main.zip), extract it and open `index.html` in your browser. Node.js and Python are only needed for development and automated tests.
+
+For your first session:
+
+1. Select **Learn with pizza** to understand the four reliability concepts.
+2. Select **Service examples** and choose Checkout API, Kubernetes, Kafka or another practice case.
+3. Adjust the SLO target and select **Show calculation** to see the error budget arithmetic.
+4. Open **Incident lab** to explore the impact of an outage and different response times.
+5. Select **Design a service** to create your own objective, then export JSON or Markdown to retain your work.
+
+Studio uses hypothetical or manually supplied measurements for education, planning and discussion. It does not connect to production telemetry or control deployments.
+
 Design several objectives for one service, compare an SLA, investigate incidents and export a review for the owning team. Everything runs client-side. Open index.html or use a static web server. No runtime dependencies or analytics.
 
 ## Start here
 
 - **Learn with pizza** opens the original “Reliability by the slice” illustration and an interactive lesson. Select the illustration to enlarge it. Move the slider or try 2, 3, 5 and 6 late orders. The poster stays fixed at the original three late deliveries. The exercise recalculates the SLI, target status, remaining allowance and credit outcome without changing your project. The 95% promise and remedy are fictional. Exactly 95% meets the promise.
-- **Try the Checkout API** opens the technical example. From a different service, you can open checkout in a temporary practice session. Training measurements are labelled in the workspace and exports. Renaming a training service keeps it in training mode. Start your own design to save review snapshots.
+- **Service examples → Checkout API** opens the technical example. From a different service, you can open checkout in a temporary practice session. Training measurements are labelled in the workspace and exports. Renaming a training service keeps it in training mode. Start your own design to save review snapshots.
 - **Design a service** starts a new local draft. Export your previous draft first. Choose a first indicator, enter the measurement definition, then set a target and rolling period. Counts, history, evidence and SLA start empty. Alert settings, policy text and incident parameters are editable planning defaults.
 - **Project → Validate JSON** opens a saved project in Design review. Imported measurements return to unconfirmed status. Older files may contain illustrative values. Check their origin before reuse. Prior review entries remain available as history.
 
@@ -72,7 +94,7 @@ See [CHANGES.md](CHANGES.md) for reproducible cases. Studio includes the followi
 
 Edit shell.html, model.js and view.js. Practice cases, explanations and the quiz live in learning.js and learning.css. The lesson uses pizza.html, pizza.css, pizza.js and reliability-by-the-slice.png. The build embeds the original PNG into index.html for offline use. Run `node build.mjs` to regenerate index.html and `node test.mjs` for simulated UI and calculation checks. Node 22+ recommended. For optional browser tests install Playwright for Python, run `python -m playwright install chromium`, then `python browser-test.py`. The included GitHub Actions workflow runs both test suites on pushes and pull requests.
 
-To publish, unpack at repository root including the hidden .github directory. Commit the built index.html to main. Select Settings → Pages → Deploy from a branch → main → /(root). Only index.html is required for the live app. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Choose licensing terms before distributing for community reuse.
+To publish, unpack at repository root including the hidden .github directory. Commit the built index.html to main. Select Settings → Pages → Deploy from a branch → main → /(root). Only index.html is required for the live app. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). SLO Studio is distributed under the [MIT License](LICENSE).
 
 ## Further reading
 
