@@ -1,0 +1,90 @@
+name: Update SLO Studio Wiki navigation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wiki-navigation.yml']
+permissions:
+  contents: write
+jobs:
+  navigation:
+    if: github.repository == 'securemaddy/slo-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Add Home navigation and sidebar while retaining existing content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone https://github.com/securemaddy/slo-studio.wiki.git wiki
+          cd wiki
+          python3 - <<'PY'
+          from pathlib import Path
+          base='https://github.com/securemaddy/slo-studio/wiki/'
+          groups=[
+          ('Start here',[('SLO-Studio-Guide','Field guide','Find a guide by task.'),('Getting-Started','Getting started','Try your first simulation with fictional data.'),('Reliability-Basics','SLI, SLO, error budget and SLA','Learn the four terms through pizza deliveries.'),('Your-First-SLO','Design your first SLO','Turn a user journey into a measurable objective.'),('Measurement-Data','Choose measurement data','Check dates, coverage and missing telemetry.')]),
+          ('Worked examples',[('API-Services','APIs and applications','Compare targets for an inventory lookup.'),('Kubernetes-Platforms','Kubernetes platforms','Count good deployment minutes across three zones.'),('Streams-and-Pipelines','Kafka and Spark','Measure event delivery and dataset freshness.')]),
+          ('Simulate and review',[('Error-Budgets','Error budgets and burn rates','Calculate the allowance and interpret alerts.'),('Incident-Simulation','Incident simulation','Replay a checkout failure and shorten recovery.'),('Design-Pitfalls','Design pitfalls','Check what your indicator might miss.'),('FAQ','Frequently asked questions','Troubleshoot calculations, drafts and exports.')]),
+          ('Community and resources',[('SRE-References','SRE references','Explore Google, LinkedIn and AWS engineering guidance.'),('Contributing-to-Studio','Contribute to SLO Studio','Suggest improvements and share examples.'),('Release-History','Release history and roadmap','See what changed and what is proposed.')])]
+          launch='[Open SLO Studio](https://securemaddy.github.io/slo-studio/)'
+          home=['# Welcome to SLO Studio','Design a reliability target for a service you own. Choose what counts as success, explore how many failures fit your target and see how an incident changes the result.', '**'+launch+'** · [Source code](https://github.com/securemaddy/slo-studio) · [Report an issue](https://github.com/securemaddy/slo-studio/issues)', '**New to SRE?** Open the app and choose **Learn with pizza**. If you already have an API in mind, select **Help me design my first SLO**. You can start without production measurements.']
+          side=['**[SLO Studio Home]('+base+'Home)**',launch]
+          for group,items in groups:
+              home.append('## '+group)
+              side.append('**'+group+'**')
+              rows=[]
+              links=[]
+              for slug,name,desc in items:
+                  assert Path(slug+'.md').is_file(),slug
+                  item='['+name+']('+base+slug+')'
+                  rows.append('- **'+item+'** — '+desc)
+                  links.append('- '+item)
+              home.append('\n'.join(rows))
+              side.append('\n'.join(links))
+          home.append('[Contribution guidelines](https://github.com/securemaddy/slo-studio/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/securemaddy/slo-studio/blob/main/CODE_OF_CONDUCT.md)')
+          for stem,parts in [('Home',home),('_Sidebar',side)]:
+              matches=[p for p in Path('.').iterdir() if p.stem.casefold()==stem.casefold()]
+              assert not matches or matches==[Path(stem+'.md')],matches
+              p=Path(stem+'.md')
+              old=p.read_text() if p.exists() else ''
+              print(stem,'previous non-whitespace characters',len(old.strip()))
+              marker='<!-- studio-navigation-v26 -->'
+              if marker not in old:
+                  p.write_text(marker+'\n\n'+'\n\n'.join(parts)+'\n\n'+('---\n\n'+old if old.strip() else ''))
+              assert all(base+slug in p.read_text() for _,items in groups for slug,_,_ in items)
+          PY
+          git add Home.md _Sidebar.md
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Welcome readers on Wiki Home and link all 15 guides in the sidebar'
+            git push origin HEAD
+          fi
+          git fetch origin HEAD
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          echo "Verified remote Wiki $(git rev-parse HEAD)"
+      - name: Verify public Wiki landing page
+        run: |
+          python3 - <<'PY'
+          import urllib.request,time
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Links(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  if tag=='a': links.add(dict(attrs).get('href',''))
+          url='https://github.com/securemaddy/slo-studio/wiki'
+          for i in range(5):
+              links=set()
+              with urllib.request.urlopen(url,timeout=15) as response:
+                  s=response.read().decode()
+                  print(response.status,response.url)
+              Links().feed(s)
+              import re
+              expected=set(re.findall(r'\]\((https://github.com/securemaddy/slo-studio/wiki/[^)]+)\)',Path('wiki/Home.md').read_text()))
+              print('Guide links found',len(expected & links),'of',len(expected))
+              if 'Welcome to SLO Studio' in s and 'https://securemaddy.github.io/slo-studio/' in links and len(expected & links)>=15 and 'wiki-rightbar' in s:
+                  print('Public Home, app link, guide navigation and sidebar verified')
+                  break
+              time.sleep(5)
+          else: raise RuntimeError('Rendered navigation could not be verified')
+          PY
