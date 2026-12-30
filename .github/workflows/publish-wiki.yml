@@ -1,0 +1,36 @@
+name: Publish SLO Studio v2.6 Wiki
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-wiki.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'securemaddy/slo-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Add missing guide pages and verify the remote Wiki
+        working-directory: .github/wiki-v26
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com
+          git clone https://github.com/securemaddy/slo-studio.wiki.git wiki-copy
+          python3 publish.py wiki-copy
+          cd wiki-copy
+          git add -- '*.md'
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add SLO Studio v2.6 field guide and worked examples'
+            git push origin HEAD
+          fi
+          git fetch origin HEAD
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
+          for file in ../pages/*.md; do git cat-file -e "FETCH_HEAD:$(basename "$file")"; done
+          echo "Verified 15 Wiki pages at $(git rev-parse HEAD)"
