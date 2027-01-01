@@ -177,5 +177,51 @@ with sync_playwright() as pw:
         assert not errors,errors
         print(f'PASS regression browser journey {width}px',flush=True)
         page.close()
+    for width in [1366,390,320]:
+        page=browser.new_page(viewport={'width':width,'height':900})
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(Path('index.html').resolve().as_uri())
+        with page.expect_popup() as opened:
+            page.locator('#home .httpExplore').click()
+        lab=opened.value
+        lab.on('pageerror',lambda e:errors.append(str(e)))
+        lab.wait_for_selector('.entry')
+        assert lab.locator('.entry').count()==64
+        def fit_lab():
+            assert lab.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),lab.url
+        fit_lab()
+        lab.locator('[data-family="4"]').click()
+        assert lab.locator('.entry.c5').count()==0
+        lab.locator('#q').fill('rate limit')
+        lab.locator('.entry[href="#429"]').click()
+        lab.wait_for_selector('#detail h1')
+        assert 'Too Many Requests' in lab.locator('#detail h1').inner_text()
+        fit_lab()
+        lab.locator('#detail a[href="#codes"]').click()
+        lab.locator('#clear').click()
+        lab.locator('#rate').uncheck()
+        assert lab.locator('#eligible').inner_text()=='999,100'
+        lab.locator('#initial').click()
+        assert lab.locator('#bad').inner_text()=='1,200'
+        lab.locator('#q').fill('504')
+        lab.locator('#q').press('Enter')
+        lab.wait_for_selector('#result')
+        fit_lab()
+        assert '504' in lab.locator('#result').inner_text()
+        lab.locator('#success').click()
+        assert '200 OK' in lab.locator('#result').inner_text()
+        lab.locator('#errors').press('End')
+        assert '-100%' in lab.locator('#left').inner_text()
+        lab.locator('#quiz button').nth(1).click()
+        assert 'Correct' in lab.locator('#answer').inner_text()
+        lab.locator('.brand').click()
+        lab.wait_for_selector('.entry')
+        lab.locator('header nav a[href="../index.html"]').click()
+        lab.wait_for_selector('#home .httpExplore')
+        assert not errors,errors
+        lab.close()
+        page.close()
+        print('PASS HTTP Explorer', width, flush=True)
     browser.close()
 

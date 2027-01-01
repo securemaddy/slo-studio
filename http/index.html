@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP Explorer · SLO Studio</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="explorer.css"></head>
+<body>
+<header><a class="brand" href="index.html"><span class="logo">&lt;/&gt;</span> HTTP Explorer</a><nav><a href="504.html">Timeout lab</a><a href="#budget">Budget lab</a><a href="../index.html">SLO Studio</a></nav></header>
+<main>
+<div id="catalog">
+<div class="hero intro"><div><div class="tag">SLO Studio / Field guide</div><h1>HTTP status codes</h1>
+<p>Find a response, investigate its cause and decide how it affects your SLO.</p>
+<form role="search" id="find"><input type="search" aria-label="Search HTTP status codes" id="q" placeholder="Search 504, timeout, rate limit…" autocomplete="off"><button>Search</button></form></div>
+<a class="featured" href="504.html"><small>Interactive lab</small><strong>504</strong><b>Gateway Timeout</b><span>Try the timeout simulator</span></a></div>
+<div id="filters" aria-label="Filter by HTTP family"></div>
+<div class="row tools"><h2 id="total" aria-live="polite"></h2><button id="clear">Clear filters</button></div>
+<div id="cards"></div></div>
+<div id="detail" hidden></div>
+<section id="budget"><small>Interactive exercise</small><h2>Which responses consume the budget?</h2>
+<p>One million fictional requests over 30 days. The SLO is 99.9%. All 500 server errors count as failures. Change the rules below to see how the same traffic can tell different stories.</p>
+<div class="lab"><div>
+<label class="check"><input id="rate" type="checkbox" checked>Count 600 rate-limited requests (429) as failures</label>
+<label class="check"><input id="miss" type="checkbox">Count 300 missing resources (404) as failures</label>
+<label class="check"><input id="wrong" type="checkbox" checked>Detect 100 wrong results returned as 200 OK</label>
+<p class="muted">Unchecked 4xx groups leave the eligible population. A status-only rule misses the incorrect 200 replies. These groups do not overlap.</p><button id="initial">Reset example</button></div>
+<div class="budget summary" aria-live="polite"><div class="metrics"><span>Eligible<b id="eligible"></b></span><span>Bad<b id="bad"></b></span></div><div class="metrics"><span>SLI<b id="ratio"></b></span><span>Budget left<b id="remaining"></b></span></div><div class="track"><div id="spent"></div></div><b id="outcome"></b><p id="whole"></p></div></div>
+<details><summary>Check the calculation</summary><p>SLI = good outcomes ÷ eligible outcomes. Exact allowance = eligible outcomes × 0.001. Remaining budget = 100 × (1 − bad outcomes ÷ exact allowance). Round down only for the number of whole failures allowed.</p><p>Agree on eligibility before reviewing the result. Include timeouts with no HTTP response where they affect the measured journey. The example stays separate from your saved design.</p></details>
+</section>
+<footer><a href="https://www.iana.org/assignments/http-status-codes/">IANA HTTP registry</a><a href="https://github.com/securemaddy/slo-studio/wiki">SLO Studio Wiki</a><a href="../index.html">Open SLO Studio</a></footer>
+</main><script src="codes.js"></script><script src="explorer.js"></script></body></html>

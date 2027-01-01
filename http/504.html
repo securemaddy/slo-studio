@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>504 Gateway Timeout · HTTP Explorer</title>
+<link rel="stylesheet" href="base.css">
+<header><a class=brand href="index.html"><span class=logo>&lt;/&gt;</span> HTTP Explorer</a><nav><a href="#lab">Timeout lab</a><a href="#diagnose">Troubleshooting</a><a href="#impact">SLO impact</a><a href="../index.html">SLO Studio</a></nav></header>
+<main><p><a href="index.html">All status codes</a> / 5xx / 504</p><div class=hero><div class=tag>HTTP / 5xx server error</div><h1><strong>504</strong> Gateway Timeout</h1><p>A gateway or proxy waited for an upstream server and didn't receive a response in time.</p><div class=clock aria-hidden=true><i class=hand></i><i class=hand></i><i class=hand></i></div></div>
+<div class=grid id=lab><section><small>Request lifecycle</small><h2>Where did the request stall?</h2>
+<div class=flow><div class=node><i>▤</i>Client</div><div class=wire></div><div class=node><i>⇄</i>Gateway</div><div class=wire></div><div class=node><i>{ }</i>Service</div></div>
+<div id=result class=result aria-live=polite></div><p class=muted>Think of a waiter taking your order. The kitchen may still be cooking when the waiter comes back to say the wait was too long.</p></section>
+<section><div class=row><small>Interactive lab</small><button id=reset>Reset</button></div><h2>Simulate the deadline</h2>
+<label class=row for=limit>Gateway timeout <output id=deadline></output></label><input type=range id=limit min=5 max=90 step=5 value=30>
+<label class=row for=latency>Upstream response time <output id=delay></output></label><input type=range id=latency min=1 max=120 value=45>
+<div class=row><button id=success>Try 200 OK</button><button id=failure>Try 504 Timeout</button></div>
+<p class=muted>Fixed deadline model. A response must arrive before the deadline and otherwise succeeds.</p></section></div>
+<div class=grid><section id=diagnose><small>On-call playbook</small><div class=row><h2>Investigate a 504</h2><output id=count></output></div>
+<div id=checks></div><details><summary>Common causes and signals</summary><p>Check for exhausted workers, slow database queries, connection pool waits, network delays or a dependency taking longer than the gateway allows. Compare affected and healthy routes over the same period.</p></details>
+<details><summary>Where to look by platform</summary><p><b>AWS ALB</b> — Compare load balancer and target status codes in access logs. Check target response times.</p><p><b>NGINX or Kong</b> — Compare upstream timings with proxy deadlines and error logs.</p><p><b>Kubernetes or Istio</b> — Check readiness, saturation, Envoy response flags and traces for the same request.</p></details>
+<details><summary>Is retrying safe?</summary><p>For idempotent operations, consider a limited retry with backoff and jitter within the caller's deadline. For a payment, check the transaction state before attempting another charge. A timed-out operation may still complete.</p></details></section>
+<section class=budget id=impact><small>Availability SLI</small><h2>What does it cost your SLO?</h2><p>One million eligible requests over 30 days. A 99.9% target allows 1,000 failed requests.</p><label for=errors class=row>504 failures <output id=num></output></label><input id=errors type=range min=0 max=2000 step=25 value=750>
+<div class=metrics><span>Measured SLI<b id=sli></b></span><span>Budget left<b id=left></b></span></div><div class=track><div id=bar></div></div><b id=status aria-live=polite></b><p class=muted>Assumes every 504 is a failed eligible request and all other requests succeed. Count each attempt once at the agreed boundary.</p><a href="../index.html">Explore more in SLO Studio</a></section></div>
+<section id=quiz><small>Quick check</small><h2>A payment returns 504. What do you do first?</h2><button>Submit it again</button><button>Check the transaction status</button><button>Increase the timeout</button><p id=answer aria-live=polite></p></section>
+<footer><a href="index.html#502">Compare 502</a><a href="index.html#503">Compare 503</a><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.5">RFC 9110 §15.6.5</a><a href="https://github.com/securemaddy/slo-studio/wiki">SLO Studio Wiki</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function sim(){let a=+el('limit').value,b=+el('latency').value,ok=b<a;el('deadline').value=a+' s';el('delay').value=b+' s';el('result').className='result'+(ok?' ok':'');el('result').innerHTML=ok?'<strong>200 OK</strong>Response received with '+(a-b)+' seconds to spare.':'<strong>504 Gateway Timeout</strong>The gateway stops waiting at '+a+' seconds. '+(b===a?'The reply arrives at the deadline.':'The upstream reply arrives '+(b-a)+' seconds too late.')}
+function preset(a,b){el('limit').value=a;el('latency').value=b;sim()}
+el('success').onclick=()=>preset(30,12);el('reset').onclick=el('failure').onclick=()=>preset(30,45);el('limit').oninput=el('latency').oninput=sim;sim();
+function impact(){let n=+el('errors').value;el('num').value=n.toLocaleString('en-US');el('sli').textContent=(100-n/10000).toFixed(3)+'%';el('left').textContent=(100-n/10)+'%';el('bar').style.width=Math.min(100,n/10)+'%';el('bar').style.background=n>1000?'#ff9486':'#b8acff';el('status').textContent=n/10+'% consumed · '+(n>1000?'SLO breached':n===1000?'Budget exhausted':'Within target')}
+el('errors').oninput=impact;impact();
+const tasks=['Identify the gateway that returned the 504.','Check affected endpoints, regions and users.','Match gateway timings to application traces.','Inspect queues, database calls and resource limits.','Compare recent changes with the start of the incident.','Verify recovery using user-facing metrics.'];
+el('checks').innerHTML=tasks.map(t=>'<label class=check><input type=checkbox>'+t+'</label>').join('');
+el('checks').onchange=()=>el('count').value=document.querySelectorAll('#checks :checked').length+' / '+tasks.length;el('checks').onchange();
+document.querySelectorAll('#quiz button').forEach((btn,i)=>btn.onclick=()=>el('answer').textContent=['A blind retry could duplicate the charge. Verify the payment first.','Correct. The charge may have succeeded even though the gateway timed out.','Changing the deadline cannot confirm whether the charge succeeded. Check the transaction first.'][i])
+</script></html>

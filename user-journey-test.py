@@ -232,6 +232,18 @@ with sync_playwright() as p:
         fit(live,'deployed home')
         screenshot(live,'deployed-home')
         print('PASS deployed Home smoke check',flush=True)
+        if live.locator('#home .httpExplore').count():
+            for path,selector in [('http/', '.entry'),('http/504.html','#result')]:
+                response=live.goto('https://securemaddy.github.io/slo-studio/'+path,timeout=20000)
+                assert response.status==200
+                live.wait_for_selector(selector,timeout=8000)
+                if path=='http/': assert live.locator('.entry').count()==64
+                else:
+                    live.locator('#success').click()
+                    expect(live.locator('#result')).to_contain_text('200 OK')
+                print('PASS deployed HTTP Explorer '+path,flush=True)
+        else:
+            print('Explorer link not deployed yet',flush=True)
     except Exception as exc:
         print(f'LIVE CHECK UNVERIFIED: {exc}',flush=True)
     browser.close()

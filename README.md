@@ -1,8 +1,16 @@
 # SLO Studio v2.6 · Guided API reliability design
 
-[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**Wiki field guide**](https://github.com/securemaddy/slo-studio/wiki/SLO-Studio-Guide) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
+[**🚀 Launch SLO Studio**](https://securemaddy.github.io/slo-studio/) · [**HTTP Explorer**](https://securemaddy.github.io/slo-studio/http/) · [**Wiki field guide**](https://github.com/securemaddy/slo-studio/wiki/SLO-Studio-Guide) · [**Step-by-step usage guide**](USER-GUIDE.md) · [MIT License](LICENSE) · [Report an issue or suggest an improvement](https://github.com/securemaddy/slo-studio/issues)
 
 SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
+
+## HTTP Explorer
+
+[Search HTTP status codes](https://securemaddy.github.io/slo-studio/http/) or open the [504 Gateway Timeout lab](https://securemaddy.github.io/slo-studio/http/504.html). Studio links to the explorer from Home and Learning resources. It opens separately so your draft and practice session stay in place.
+
+The catalog follows the [IANA registry](https://www.iana.org/assignments/http-status-codes/) as checked on 1 January 2027. It includes temporary, deprecated, unused and obsolete entries, with unassigned numbers and vendor extensions excluded. The guidance describes example SLI decisions. Choose eligibility using your service contract and actual user outcomes. The labs use fictional data and do not modify Studio.
+
+For offline use keep the `http/` folder next to `index.html`. Open `http/index.html` to browse. Edit `http/codes.js` to maintain the registry and explanatory notes, and run `node http/test.mjs` when changing them.
 
 ## Open-source community
 
@@ -123,7 +131,7 @@ See [CHANGES.md](CHANGES.md) for reproducible cases. Studio includes the followi
 
 Edit shell.html, model.js and view.js. Practice cases, explanations and the quiz live in learning.js and learning.css. The lesson uses pizza.html, pizza.css, pizza.js and reliability-by-the-slice.png. The build embeds the original PNG into index.html for offline use. Run `node build.mjs` to regenerate index.html and `node test.mjs` for simulated UI and calculation checks. Node 22+ recommended. For optional browser tests install Playwright for Python, run `python -m playwright install chromium`, then `python browser-test.py`. The included GitHub Actions workflow runs both test suites on pushes and pull requests.
 
-To publish, unpack at repository root including the hidden .github directory. Commit the built index.html to main. Select Settings → Pages → Deploy from a branch → main → /(root). Only index.html is required for the live app. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). SLO Studio is distributed under the [MIT License](LICENSE).
+To publish, unpack at repository root including the hidden .github directory. Commit the built index.html to main. Select Settings → Pages → Deploy from a branch → main → /(root). Keep the http/ directory beside index.html for the HTTP Explorer links. [Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). SLO Studio is distributed under the [MIT License](LICENSE).
 
 ## Further reading
 
