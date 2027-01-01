@@ -360,3 +360,6 @@ input('asOf',run('utcDay(Date.now()-dayMs)'));check('o.coverage','Not assessed')
 input('coverage','Incomplete');assert.match(run('budget(o).error'),/Unknown data/);
 input('coverage','Complete');check('budget(o).status','At limit');click('confirmCounts');check('isConfirmed(state,o)',true);
 console.log('2.6 guided API design, safe replacement, no-data, illustrative and observed safeguards passed');
+
+// Include companion HTTP labs in the existing CI regression suite.
+await import('./http/test.mjs');

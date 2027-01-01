@@ -237,8 +237,16 @@ with sync_playwright() as p:
                 response=live.goto('https://securemaddy.github.io/slo-studio/'+path,timeout=20000)
                 assert response.status==200
                 live.wait_for_selector(selector,timeout=8000)
-                if path=='http/': assert live.locator('.entry').count()==64
+                if path=='http/':
+                    assert live.locator('.entry').count()==64
+                    if live.locator('#retryCount').count():
+                        expect(live.locator('#last')).to_have_text('27')
+                        live.locator('#miss').select_option('good')
+                        expect(live.locator('#remaining')).to_have_text('-20.00%')
+                        print('LIVE HTTP Explorer v1.1 labs verified',flush=True)
                 else:
+                    if live.locator('#timeout-types').count():
+                        print('LIVE 504 timer guide verified',flush=True)
                     live.locator('#success').click()
                     expect(live.locator('#result')).to_contain_text('200 OK')
                 print('PASS deployed HTTP Explorer '+path,flush=True)

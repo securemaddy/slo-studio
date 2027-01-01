@@ -1,28 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HTTP Explorer · SLO Studio</title>
+<title>HTTP Explorer v1.1 · SLO Studio</title>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="explorer.css"></head>
 <body>
-<header><a class="brand" href="index.html"><span class="logo">&lt;/&gt;</span> HTTP Explorer</a><nav><a href="504.html">Timeout lab</a><a href="#budget">Budget lab</a><a href="../index.html">SLO Studio</a></nav></header>
+<header><a class="brand" href="index.html"><span class="logo">&lt;/&gt;</span> HTTP Explorer</a><nav><a href="504.html">Timeout lab</a><a href="#budget">Budget lab</a><a href="#retries">Retry lab</a><a href="../index.html">SLO Studio</a></nav></header>
 <main>
 <div id="catalog">
-<div class="hero intro"><div><div class="tag">SLO Studio / Field guide</div><h1>HTTP status codes</h1>
+<div class="hero intro"><div><div class="tag">SLO Studio / HTTP Explorer v1.1</div><h1>HTTP status codes</h1>
 <p>Find a response, investigate its cause and decide how it affects your SLO.</p>
 <form role="search" id="find"><input type="search" aria-label="Search HTTP status codes" id="q" placeholder="Search 504, timeout, rate limit…" autocomplete="off"><button>Search</button></form></div>
 <a class="featured" href="504.html"><small>Interactive lab</small><strong>504</strong><b>Gateway Timeout</b><span>Try the timeout simulator</span></a></div>
+<div class="jump"><a href="#budget">Classify responses</a><a href="#retries">Simulate retries</a><a href="#no-response">No HTTP response?</a></div>
 <div id="filters" aria-label="Filter by HTTP family"></div>
 <div class="row tools"><h2 id="total" aria-live="polite"></h2><button id="clear">Clear filters</button></div>
 <div id="cards"></div></div>
 <div id="detail" hidden></div>
 <section id="budget"><small>Interactive exercise</small><h2>Which responses consume the budget?</h2>
-<p>One million fictional requests over 30 days. The SLO is 99.9%. All 500 server errors count as failures. Change the rules below to see how the same traffic can tell different stories.</p>
+<p>Your service level objective (SLO) is the target. Your service level indicator (SLI) measures how often eligible attempts succeed. A 99.9% target allows one failure per 1,000 eligible attempts.</p><p>In this fictional 30-day window, 500 of one million attempts returned a 5xx response. All 500 count as bad here. The groups below are separate. Choose the rules that fit your service.</p>
 <div class="lab"><div>
-<label class="check"><input id="rate" type="checkbox" checked>Count 600 rate-limited requests (429) as failures</label>
-<label class="check"><input id="miss" type="checkbox">Count 300 missing resources (404) as failures</label>
-<label class="check"><input id="wrong" type="checkbox" checked>Detect 100 wrong results returned as 200 OK</label>
-<p class="muted">Unchecked 4xx groups leave the eligible population. A status-only rule misses the incorrect 200 replies. These groups do not overlap.</p><button id="initial">Reset example</button></div>
+<label for="rate"><b>429 · 600 rate-limited attempts</b></label>
+<select id="rate" aria-describedby="rateHint"><option value="bad">Bad</option><option value="good">Good</option><option value="excluded">Excluded</option></select><p class="choiceHint" id="rateHint"></p>
+<label for="miss"><b>404 · 300 missing resources</b></label>
+<select id="miss" aria-describedby="missHint"><option value="excluded">Excluded</option><option value="good">Good</option><option value="bad">Bad</option></select><p class="choiceHint" id="missHint"></p>
+<p class="muted">Good and bad both count toward eligible attempts. Excluded attempts leave the denominator. Count a correct denial as good only for an objective that explicitly measures policy enforcement.</p>
+<label class="check"><input id="wrong" type="checkbox" checked>Check business outcomes for 100 incorrect 200 OK replies</label>
+<p class="muted" id="blind"></p><button id="initial">Reset example</button></div>
 <div class="budget summary" aria-live="polite"><div class="metrics"><span>Eligible<b id="eligible"></b></span><span>Bad<b id="bad"></b></span></div><div class="metrics"><span>SLI<b id="ratio"></b></span><span>Budget left<b id="remaining"></b></span></div><div class="track"><div id="spent"></div></div><b id="outcome"></b><p id="whole"></p></div></div>
-<details><summary>Check the calculation</summary><p>SLI = good outcomes ÷ eligible outcomes. Exact allowance = eligible outcomes × 0.001. Remaining budget = 100 × (1 − bad outcomes ÷ exact allowance). Round down only for the number of whole failures allowed.</p><p>Agree on eligibility before reviewing the result. Include timeouts with no HTTP response where they affect the measured journey. The example stays separate from your saved design.</p></details>
+<details><summary>Check the calculation</summary><p>SLI = good outcomes ÷ eligible outcomes. Exact allowance = eligible outcomes × 0.001. Remaining budget = 100 × (1 − bad outcomes ÷ exact allowance). Round down only for the number of whole failures allowed.</p><p><a href="https://sre.google/workbook/implementing-slos/">Google SRE Workbook · Implementing SLOs</a></p><p>Agree on eligibility before reviewing the result. Include timeouts with no HTTP response where they affect the measured journey. The example stays separate from your saved design.</p></details>
 </section>
+<section id="retries"><small>Retry amplification lab</small><h2>How many attempts reach the last service?</h2>
+<p>One user submits one operation. Each layer calls a single downstream service. Assume every call fails and each layer exhausts its retries independently.</p>
+<div class="lab"><div>
+<label class="row" for="retryCount">Retries per layer <output id="retryValue"></output></label><input type="range" id="retryCount" min="0" max="4" value="2">
+<label class="row" for="depth">Retrying layers <output id="depthValue"></output></label><input type="range" id="depth" min="1" max="5" value="3">
+<button id="retryReset">Reset retries</button>
+</div><div class="summary budget" aria-live="polite"><div class="metrics"><span>All layers retry<b id="last"></b></span><span>Only one layer retries<b id="single"></b></span></div><div id="chain"></div><p id="formula"></p><p id="aggregate"></p></div></div>
+<p class="muted">These are worst-case attempt counts per original operation. Backoff, jitter, concurrency and deadlines affect the rate over time. The comparison keeps the same retries per layer but allows retries in only one place.</p>
+<details><summary>How do I avoid a retry storm?</summary><p>Coordinate retries at one layer where possible. Cap attempts and total elapsed time, use randomized backoff, and limit aggregate retries with a retry budget. A retry budget limits extra calls. An SLO error budget measures tolerated failures.</p>
+<p>LinkedIn’s Hodor could reject requests before application logic ran. The clients could then retry within limits. An arbitrary 429, 503 or 504 alone cannot establish whether a write ran. For payments, verify transaction state first. If the provider guarantees deduplication, reuse the original idempotency key within its validity window. A new key cannot prevent a duplicate charge.</p>
+<p><a href="https://sre.google/sre-book/addressing-cascading-failures/">Google SRE · Cascading failures</a> · <a href="https://www.linkedin.com/blog/engineering/data-management/hodor-detecting-and-addressing-overload-in-linkedin-microservic">LinkedIn Engineering · Hodor</a></p></details>
+</section>
+<section id="no-response"><small>Beyond HTTP status codes</small><h2>What if no response arrives?</h2>
+<p>A client can fail before a server records a status. Compare client events or synthetic probes with gateway logs, using a shared request identifier where available.</p>
+<div class="signals"><div><b>DNS or TLS failure</b><p>Check name resolution, certificate validation and handshake timing from the affected location.</p></div><div><b>Refused or reset connection</b><p>Inspect listener health, network paths and which peer closed the connection.</p></div><div><b>Client deadline</b><p>Compare client, gateway and upstream timings. The client may give up before a later 200 or 504.</p></div></div>
+<h3>One action, two different indicators</h3><p>A shopper gets a timeout, retries and completes checkout within the agreed deadline. An attempt SLI can show one success in two attempts (50%). A journey SLI can show one successful checkout in one operation (100%) if it completed exactly once. Correlate both attempts to the same operation and avoid counting one failure at several hops.</p>
+<p>For an end-to-end objective, count observed failures of eligible journeys even when no HTTP status exists. Missing telemetry alone leaves the outcome unknown. Investigate coverage before calculating the SLI.</p>
+<a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE · Monitoring distributed systems</a></section>
 <footer><a href="https://www.iana.org/assignments/http-status-codes/">IANA HTTP registry</a><a href="https://github.com/securemaddy/slo-studio/wiki">SLO Studio Wiki</a><a href="../index.html">Open SLO Studio</a></footer>
 </main><script src="codes.js"></script><script src="explorer.js"></script></body></html>

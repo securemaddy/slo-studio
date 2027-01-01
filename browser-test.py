@@ -200,15 +200,33 @@ with sync_playwright() as pw:
         fit_lab()
         lab.locator('#detail a[href="#codes"]').click()
         lab.locator('#clear').click()
-        lab.locator('#rate').uncheck()
+        lab.locator('#rate').select_option('excluded')
         assert lab.locator('#eligible').inner_text()=='999,100'
         lab.locator('#initial').click()
         assert lab.locator('#bad').inner_text()=='1,200'
+        lab.locator('#miss').select_option('good')
+        assert lab.locator('#eligible').inner_text()=='1,000,000'
+        assert lab.locator('#remaining').inner_text()=='-20.00%'
+        lab.locator('#wrong').uncheck()
+        assert 'misses 100' in lab.locator('#blind').inner_text()
+        lab.locator('#retryCount').press('End')
+        lab.locator('#depth').press('End')
+        assert lab.locator('#last').inner_text()=='3,125'
+        fit_lab()
+        lab.locator('#retryReset').click()
+        assert lab.locator('#last').inner_text()=='27'
+        lab.locator('.jump a[href="#no-response"]').click()
+        expect(lab.locator('#no-response h2')).to_be_in_viewport()
+        lab.locator('#q').fill('507')
+        lab.locator('#q').press('Enter')
+        expect(lab.locator('#detail')).to_contain_text('separate user action')
+        lab.locator('#detail a[href="#codes"]').click()
         lab.locator('#q').fill('504')
         lab.locator('#q').press('Enter')
         lab.wait_for_selector('#result')
         fit_lab()
         assert '504' in lab.locator('#result').inner_text()
+        expect(lab.locator('#timeout-types')).to_contain_text('Connection timeout')
         lab.locator('#success').click()
         assert '200 OK' in lab.locator('#result').inner_text()
         lab.locator('#errors').press('End')

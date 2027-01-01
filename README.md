@@ -4,7 +4,11 @@
 
 SLO Studio is a free, open-source learning and design tool for Site Reliability Engineering (SRE). Explore service level indicators (SLIs), service level objectives (SLOs), error budgets, burn rates and service level agreements (SLAs).
 
-## HTTP Explorer
+## HTTP Explorer v1.1
+
+- [Budget lab](https://securemaddy.github.io/slo-studio/http/#budget) — classify 404 and 429 outcomes as good, bad or excluded. Compare a status-only indicator with business validation.
+- [Retry lab](https://securemaddy.github.io/slo-studio/http/#retries) — compare layered retries with a single retrying layer. The worst case counts attempts for one operation, without forecasting traffic rates.
+- [Beyond HTTP](https://securemaddy.github.io/slo-studio/http/#no-response) — account for DNS, connection and client-side failures. Separate attempts from completed user journeys.
 
 [Search HTTP status codes](https://securemaddy.github.io/slo-studio/http/) or open the [504 Gateway Timeout lab](https://securemaddy.github.io/slo-studio/http/504.html). Studio links to the explorer from Home and Learning resources. It opens separately so your draft and practice session stay in place.
 

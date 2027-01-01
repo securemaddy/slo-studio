@@ -22,21 +22,31 @@ el('filters').onclick=e=>{if(e.target.dataset.family!==undefined){selected=+e.ta
 el('q').oninput=render;
 el('clear').onclick=()=>{selected=0;el('q').value='';render();el('q').focus()};
 el('find').onsubmit=e=>{e.preventDefault();const m=render();if(m.length===1)location.href=url(m[0][0]);else el('total').scrollIntoView({block:'center'})};
-const advice=['','Track the final response or handoff before deciding whether a retry is necessary.','Verify the application outcome before repeating a successful or accepted operation.','Check the destination, redirect limit and method semantics before following a redirect or replaying a write.','Correct the request or resolve the cause first. Avoid repeating writes unless duplicate effects are prevented.','Retry only transient failures when replay is safe. Respect Retry-After, use backoff with jitter and stay within the caller’s deadline.'];
+function reference(code,ref){
+ if(code===417)return 'https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1.1';
+ if(code===507)return 'https://www.rfc-editor.org/rfc/rfc4918.html#section-11.5';
+ if(code===451)return 'https://www.rfc-editor.org/rfc/rfc7725.html#section-4';
+ if(code===429)return 'https://www.rfc-editor.org/rfc/rfc6585.html#section-4';
+ return ref
+}
 function route(){
  const n=Number(location.hash.slice(1)),index=registry.findIndex(([code])=>code===n);
  if(n===504){location.replace('504.html');return}
  el('catalog').hidden=index>=0;el('detail').hidden=index<0;
- if(index<0){document.title='HTTP Explorer · SLO Studio';if(location.hash==='#budget')el('budget').scrollIntoView();else window.scrollTo(0,0);return}
+ if(index<0){document.title='HTTP Explorer v1.1 · SLO Studio';const anchor=location.hash.slice(1);if(['budget','retries','no-response'].includes(anchor))el(anchor).scrollIntoView();else window.scrollTo(0,0);return}
  const [,title,ref]=registry[index], [meaning,check,rule]=notes[n],f=family(n);
  document.title=n+' '+title+' · HTTP Explorer';
  const adjacent=[registry[index-1],registry[index+1]].filter(Boolean).map(([code,name])=>'<a href="'+url(code)+'">'+code+' '+name+'</a>').join(' ');
- el('detail').innerHTML='<p><a href="#codes">All status codes</a> / '+f+'xx / '+families[f]+'</p><section class="c'+f+'"><span class="code">'+n+'</span><h1 class="detailTitle" tabindex="-1">'+title+'</h1><p>'+meaning+'</p><h3>What to check</h3><p>'+check+'</p><h3>Should I retry?</h3><p>'+([305,306,418,510].includes(n)?'Check the implementation before taking any automatic action.':n===425?'Wait until the handshake is complete and avoid early data.':advice[f])+'</p><h3>Does it affect the SLO?</h3><p>'+rule+'</p><a href="'+ref+'">HTTP specification</a><a href="504.html">Try the timeout lab</a></section><p>'+adjacent+'</p>';
+ el('detail').innerHTML='<p><a href="#codes">All status codes</a> / '+f+'xx / '+families[f]+'</p><section class="c'+f+'"><span class="code">'+n+'</span><h1 class="detailTitle" tabindex="-1">'+title+'</h1><p>'+meaning+'</p><h3>What to check</h3><p>'+check+'</p><h3>Should I retry?</h3><p>'+retryAdvice[n]+'</p><h3>Does it affect the SLO?</h3><p>'+rule+'</p><a href="'+reference(n,ref)+'">HTTP reference</a><a href="#retries">Retry lab</a><a href="#budget">Budget lab</a><a href="504.html">Try the timeout lab</a></section><p>'+adjacent+'</p>';
  el('detail').querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
 }
 function budget(){
- const total=1000000-(el('rate').checked?0:600)-(el('miss').checked?0:300);
- const bad=500+(el('rate').checked?600:0)+(el('miss').checked?300:0)+(el('wrong').checked?100:0);
+ const rate=el('rate').value,miss=el('miss').value;
+ el('rateHint').textContent={bad:'A customer below the agreed quota was blocked.',good:'The service correctly enforced a limit and the objective measures policy enforcement.',excluded:'Over-quota attempts fall outside this service commitment.'}[rate];
+ el('missHint').textContent={bad:'The item should exist, but routing or storage failed.',good:'The requested item does not exist. A negative lookup is the correct answer.',excluded:'This group falls outside the agreed lookup population.'}[miss];
+ const total=1000000-(rate==='excluded'?600:0)-(miss==='excluded'?300:0);
+ const bad=500+(rate==='bad'?600:0)+(miss==='bad'?300:0)+(el('wrong').checked?100:0);
+ el('blind').textContent=el('wrong').checked?'The outcome check catches all 100 incorrect replies.':'A status-only SLI misses 100 real failures. With outcome checks, the SLI would be '+((total-bad-100)*100/total).toFixed(5)+'%.';
  const consumed=bad*100000/total;
  el('eligible').textContent=total.toLocaleString('en-US');el('bad').textContent=bad.toLocaleString('en-US');
  el('ratio').textContent=((total-bad)*100/total).toFixed(5)+'%';
@@ -46,5 +56,21 @@ function budget(){
  el('outcome').textContent=consumed.toFixed(2)+'% consumed · '+(bad*1000>total?'SLO breached':bad*1000===total?'At limit':'Within target');
  el('whole').textContent=Math.floor(total/1000).toLocaleString('en-US')+' whole failures allowed'
 }
-el('budget').onchange=budget;el('initial').onclick=()=>{el('rate').checked=el('wrong').checked=true;el('miss').checked=false;budget()};
+el('budget').onchange=budget;el('initial').onclick=()=>{el('rate').value='bad';el('miss').value='excluded';el('wrong').checked=true;budget()};
+function amplification(){
+ const retries=Number(el('retryCount').value),layers=Number(el('depth').value);
+ const attempts=1+retries,peak=attempts**layers;
+ el('retryValue').value=retries;el('depthValue').value=layers;
+ el('last').textContent=peak.toLocaleString('en-US');el('single').textContent=String(attempts);
+ el('chain').innerHTML=Array.from({length:layers},(_,i)=>{
+  const count=attempts**(i+1);
+  return '<div><span>Layer '+(i+1)+'</span><i aria-hidden="true"><em style="width:'+(count/peak*100)+'%"></em></i><b>'+count.toLocaleString('en-US')+'</b></div>'
+ }).join('');
+ const sum=Array.from({length:layers},(_,i)=>attempts**(i+1)).reduce((a,b)=>a+b,0);
+ el('aggregate').textContent='With retries at every layer, '+peak.toLocaleString('en-US')+' reach the last service. Total calls across all links: '+sum.toLocaleString('en-US')+'.';
+ el('formula').textContent='(1 initial call + '+retries+' '+(retries===1?'retry':'retries')+') raised to '+layers+' = '+peak.toLocaleString('en-US')+' downstream '+(peak===1?'attempt':'attempts')+'.';
+}
+el('retryCount').oninput=el('depth').oninput=amplification;
+el('retryReset').onclick=()=>{el('retryCount').value=2;el('depth').value=3;amplification()};
+amplification();
 window.addEventListener('hashchange',route);render();budget();route();
