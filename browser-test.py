@@ -182,8 +182,12 @@ with sync_playwright() as pw:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(Path('index.html').resolve().as_uri())
+        assert page.locator('#home .httpExplore').is_visible()
+        page.locator('#pages [data-action="page2"]').click()
+        assert page.locator('#pages').evaluate('(n)=>n.scrollWidth<=n.clientWidth+1 && [...n.children].every(c=>c.scrollWidth<=c.clientWidth+1)')
         with page.expect_popup() as opened:
-            page.locator('#home .httpExplore').click()
+            page.locator('#pages [data-action="page2"] + a.explorerNav').click()
+        assert page.locator('#pages [data-action="page2"].on').is_visible()
         lab=opened.value
         lab.on('pageerror',lambda e:errors.append(str(e)))
         lab.wait_for_selector('.entry')

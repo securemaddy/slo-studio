@@ -232,6 +232,15 @@ with sync_playwright() as p:
         fit(live,'deployed home')
         screenshot(live,'deployed-home')
         print('PASS deployed Home smoke check',flush=True)
+        nav_link=live.locator('#pages [data-action="page2"] + a.explorerNav')
+        if nav_link.count():
+            expect(nav_link).to_be_visible()
+            with live.expect_popup() as popup:
+                nav_link.click()
+            explorer=popup.value
+            expect(explorer.locator('.entry')).to_have_count(64)
+            explorer.close()
+            print('LIVE HTTP Explorer navigation verified',flush=True)
         if live.locator('#home .httpExplore').count():
             for path,selector in [('http/', '.entry'),('http/504.html','#result')]:
                 response=live.goto('https://securemaddy.github.io/slo-studio/'+path,timeout=20000)

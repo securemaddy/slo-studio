@@ -10,7 +10,7 @@ SLO Studio is a free, open-source learning and design tool for Site Reliability 
 - [Retry lab](https://securemaddy.github.io/slo-studio/http/#retries) — compare layered retries with a single retrying layer. The worst case counts attempts for one operation, without forecasting traffic rates.
 - [Beyond HTTP](https://securemaddy.github.io/slo-studio/http/#no-response) — account for DNS, connection and client-side failures. Separate attempts from completed user journeys.
 
-[Search HTTP status codes](https://securemaddy.github.io/slo-studio/http/) or open the [504 Gateway Timeout lab](https://securemaddy.github.io/slo-studio/http/504.html). Studio links to the explorer from Home and Learning resources. It opens separately so your draft and practice session stay in place.
+[Search HTTP status codes](https://securemaddy.github.io/slo-studio/http/) or open the [504 Gateway Timeout lab](https://securemaddy.github.io/slo-studio/http/504.html). Choose **HTTP Explorer** immediately after **Design review** in the main navigation. You can also open it from Home or Learning resources. It opens separately so your draft and practice session stay in place.
 
 The catalog follows the [IANA registry](https://www.iana.org/assignments/http-status-codes/) as checked on 1 January 2027. It includes temporary, deprecated, unused and obsolete entries, with unassigned numbers and vendor extensions excluded. The guidance describes example SLI decisions. Choose eligibility using your service contract and actual user outcomes. The labs use fictional data and do not modify Studio.
 
